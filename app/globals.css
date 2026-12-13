@@ -315,6 +315,26 @@ form,
 .pair img {
   width: 100%;
 }
+.devices {
+  position: relative;
+  padding: 5% 18% 19% 3%;
+}
+.devices img {
+  border: clamp(3px, 0.45vw, 6px) solid #111;
+  border-radius: 3% / 3.5%;
+}
+/* Only the phone from the original 1260 × 1160 mockup sits over the overview. */
+.devices::after {
+  content: "";
+  position: absolute;
+  right: 4%;
+  bottom: 8%;
+  width: 28%;
+  aspect-ratio: 352 / 744;
+  background: url("/art/devices.webp") 94.5% 77% / 357.95% auto no-repeat;
+  border-radius: 12% / 6%;
+  box-shadow: 0 8px 18px #042d2324;
+}
 li {
   position: relative;
   padding-left: 32px;
@@ -330,6 +350,11 @@ li:before {
 }
 .introduction {
   padding-block: 80px 60px;
+}
+/* Keep each animated clip on one line, including hyphenated words. */
+.intro-word {
+  display: inline-block;
+  white-space: nowrap;
 }
 .introduction .intro-muted {
   color: #868686;
@@ -920,16 +945,14 @@ footer a {
   border-radius: 16px;
 }
 @media (min-width: 961px) {
-  .pair:has(> img) {
+  .pair:has(> img, > .devices) {
     gap: 5%;
   }
   .pair:has(> img:last-child) {
     grid-template-columns: 45% 50%;
   }
-  .pair:has(> img:first-child) {
+  .pair:has(> img:first-child, > .devices) {
     grid-template-columns: 49% 45%;
-  }
-  .pair:has(> img:first-child) {
     padding-block: 72px;
   }
   .narrow:has(.jobs) .heading p {

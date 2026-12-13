@@ -38,8 +38,8 @@
   background: #bad43547;
 }
 @media (max-width: 960px) {
-  .frame {
-    aspect-ratio: auto;
+  .preview {
+    padding: 4px 4px 0;
   }
   .art button {
     display: none;

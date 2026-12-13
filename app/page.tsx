@@ -129,12 +129,15 @@ export default function Home() {
         </div>
       </section>
       <section className="wrap pair">
-        <Image
-          src="/art/devices.webp"
-          width={630}
-          height={580}
-          alt="Desktop and mobile member previews"
-        />
+        <div className="devices" data-illustration>
+          <Image
+            src="/art/member-overview.webp"
+            width={1440}
+            height={1222}
+            alt="OIKKO member dashboard on desktop and mobile"
+            unoptimized
+          />
+        </div>
         <div>
           <Heading label="Beyond Investment">
             <T>More Than Investors.</T>

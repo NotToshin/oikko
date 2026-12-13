@@ -96,7 +96,11 @@ function writeHero(line: HTMLElement) {
 
 function writeIntroduction(heading: HTMLElement) {
   // Reveal each word in place so Bengali vowel signs and conjuncts stay joined.
-  const split = SplitText.create(heading, { type: "words", tag: "span" });
+  const split = SplitText.create(heading, {
+    type: "words",
+    tag: "span",
+    wordsClass: "intro-word",
+  });
   const timeline = gsap.timeline({
     scrollTrigger: {
       trigger: heading,
