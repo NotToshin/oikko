@@ -118,6 +118,7 @@ export default function Nav() {
               <T>{label}</T>
             </Link>
           ))}
+          <LanguageSwitch />
         </div>
       </nav>
       <LanguageSwitch />

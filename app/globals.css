@@ -976,7 +976,7 @@ footer a {
   nav > .btn {
     order: 2;
   }
-  #links a:last-child {
+  #links a:last-of-type {
     display: none;
   }
 }

@@ -86,7 +86,7 @@ header nav img {
 header.compact nav img {
   width: min(32vw, 132px);
 }
-header .language {
+header > .language {
   position: absolute;
   left: calc(50% + min(50% - var(--gutter), 640px) + 9px);
   pointer-events: auto;
@@ -107,7 +107,7 @@ header .language:hover {
   header.compact nav.wrap {
     margin-right: 0;
   }
-  header .language {
+  header > .language {
     left: calc(100% - 58px);
   }
   header nav.wrap {
@@ -116,15 +116,6 @@ header .language:hover {
   }
 }
 @media (max-width: 550px) {
-  header nav.wrap {
-    width: calc(100% - 65px);
-    margin-right: 45px;
-  }
-  header .language {
-    left: calc(100% - 49px);
-    min-width: 40px;
-    font-size: 12px;
-  }
   header nav .btn {
     padding-inline: 6px;
   }
@@ -195,6 +186,9 @@ header .language:hover {
   transform: scaleX(var(--progress, 0));
 }
 @media (min-width: 961px) {
+  #links .language {
+    display: none;
+  }
   header.compact nav {
     height: 62px;
   }
@@ -217,8 +211,16 @@ header .language:hover {
   }
 }
 @media (max-width: 960px) {
-  .language {
-    order: 0;
+  header > .language {
+    display: none;
+  }
+  header nav.wrap {
+    width: calc(100% - 28px);
+    margin-right: 0;
+  }
+  #links .language {
+    margin: 0;
+    min-height: 44px;
   }
   #links.open {
     inset: calc(100% + 8px) 5.5% auto;
@@ -227,12 +229,6 @@ header .language:hover {
   }
 }
 @media (max-width: 430px) {
-  .language {
-    font-size: 12px;
-    min-width: 39px;
-    min-height: 34px;
-    margin-inline: 3px;
-  }
   nav img {
     width: clamp(74px, 23vw, 98px);
   }

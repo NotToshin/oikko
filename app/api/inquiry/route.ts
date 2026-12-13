@@ -52,11 +52,20 @@ export async function POST(request: Request) {
       socketTimeout: 15000,
     });
     const result = await smtp.sendMail({
-      from,
+      from: { name: `${name.trim()} via OIKKO`, address: from },
       to,
       replyTo: email,
       subject: "OIKKO " + type + " — " + subject,
-      text: [name, email, phone, type, subject, "", message].join("\n"),
+      text: [
+        `Name: ${name.trim()}`,
+        `Email: ${email}`,
+        `Phone Num: ${phone.trim()}`,
+        `Inquiry Type: ${type}`,
+        `Subject: ${subject.trim()}`,
+        "",
+        "Message:",
+        message,
+      ].join("\n"),
     });
     return result.accepted.length
       ? new Response(null, { status: 204 })

@@ -25,10 +25,6 @@ const targets: Target[] = [
   ["Total withdrawn", "মোট উত্তোলন", 1146, 120, 258, 170],
   ["Monthly investments", "মাসিক বিনিয়োগ", 304, 310, 540, 352],
   ["Pending actions", "অপেক্ষমাণ কাজ", 864, 310, 540, 360],
-  ["Investment slots", "বিনিয়োগের তালিকা", 304, 694, 696, 508],
-  ["Capital allocation", "মূলধন বরাদ্দ", 1018, 694, 386, 508],
-  ["Help center", "সহায়তা কেন্দ্র", 16, 956, 225, 190],
-  ["Profile and settings", "প্রোফাইল ও সেটিংস", 10, 1150, 235, 70],
 ];
 
 export default function Dashboard() {
@@ -37,10 +33,9 @@ export default function Dashboard() {
   return (
     <div className={styles.preview}>
       <div
-        className={styles.scroll}
+        className={styles.frame}
         role="region"
         aria-label={bn ? "সদস্য ড্যাশবোর্ডের নমুনা" : "Member dashboard preview"}
-        tabIndex={0}
       >
         <div className={styles.art}>
           <Image
@@ -69,11 +64,6 @@ export default function Dashboard() {
             />
           ))}
         </div>
-      </div>
-      <div className={styles.hint}>
-        {bn
-          ? "পুরো ড্যাশবোর্ড দেখতে উপরে-নিচে ও পাশে সোয়াইপ করুন"
-          : "Swipe up, down or sideways to explore the dashboard"}
       </div>
       <dialog
         ref={dialog}
