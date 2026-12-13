@@ -1,4 +1,6 @@
 "use client";
+import { T, useTranslate } from "../language";
+
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
@@ -15,6 +17,7 @@ export function InquiryFields({
   job?: string;
   loading?: boolean;
 }) {
+  const translate = useTranslate();
   const [busy, setBusy] = useState(false),
     [notice, setNotice] = useState("");
   return (
@@ -54,78 +57,84 @@ export function InquiryFields({
       }}
     >
       <label className="full">
-        Full name
+        <T>Full name</T>
         <input
           required
           name="name"
           autoComplete="name"
-          placeholder="Enter your name"
+          placeholder={translate("Enter your name")}
           maxLength={100}
           pattern=".*\S.*"
         />
       </label>
       <label>
-        Email address
+        <T>Email address</T>
         <input
           required
           name="email"
           type="email"
           autoComplete="email"
-          placeholder="Enter your email address"
+          placeholder={translate("Enter your email address")}
           maxLength={254}
         />
       </label>
       <label>
-        Mobile number
+        <T>Mobile number</T>
         <input
           required
           name="phone"
           type="tel"
           autoComplete="tel"
-          placeholder="Enter your mobile number"
+          placeholder={translate("Enter your mobile number")}
           pattern="[+]?[0-9 ]{7,20}"
-          title="Use 7–20 digits or spaces with optional leading +"
+          title={translate("Use 7–20 digits or spaces with optional leading +")}
         />
       </label>
       <label>
-        Inquiry Type
+        <T>Inquiry Type</T>
         <select name="type" required defaultValue={job ? "Career" : ""}>
           <option disabled value="">
-            Select inquiry type
+            <T>Select inquiry type</T>
           </option>
           {types.map((t) => (
-            <option key={t}>{t}</option>
+            <option value={t} key={t}>
+              <T>{t}</T>
+            </option>
           ))}
         </select>
       </label>
       <label>
-        Subject
+        <T>Subject</T>
         <input
           required
           name="subject"
           maxLength={150}
-          placeholder="Enter your subject"
+          placeholder={translate("Enter your subject")}
           defaultValue={job ? "Application for " + job : ""}
         />
       </label>
       <label className="full">
-        Message
+        <T>Message</T>
         <textarea
           required
           name="message"
           maxLength={3000}
-          placeholder="Tell us how we can help..."
+          placeholder={translate("Tell us how we can help...")}
         />
       </label>
       <button className="btn green" disabled={busy || loading}>
         <span className="submit-label">
-          <span aria-hidden="true">Submit Inquiry</span>
-          <span>{busy ? "Sending…" : "Submit Inquiry"}</span>
+          <span aria-hidden="true">
+            <T>Submit Inquiry</T>
+          </span>
+          <span>
+            <T>{busy ? "Sending…" : "Submit Inquiry"}</T>
+          </span>
         </span>
         <ArrowUpRight />
       </button>
       <div role="status" data-success={notice.startsWith("Your inquiry")}>
-        {notice}
+        <T>{notice}</T>
       </div>
     </form>
   );

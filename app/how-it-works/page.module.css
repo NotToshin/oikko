@@ -62,7 +62,7 @@
   border-radius: 5px;
   background: var(--line);
 }
-@media (hover:hover) and (pointer:fine) {
+@media (hover: hover) and (pointer: fine) {
   .steps button:hover span {
     background: #d6f0e6;
   }
@@ -300,4 +300,37 @@
   .withdrawal li:first-child:before {
     background: var(--green);
   }
+}
+.steps[data-tracking] > div {
+  min-height: max(260px, 42vh);
+}
+.steps[data-tracking] + .phone {
+  align-self: start;
+  min-height: min(75vh, 48vw, 690px);
+  grid-column: 1;
+  grid-row: 1;
+}
+.steps[data-tracking] {
+  grid-column: 2;
+  grid-row: 1;
+}
+.steps[data-tracking] + .phone .screen {
+  animation: preview-in 0.35s ease-out;
+}
+@keyframes preview-in {
+  from {
+    opacity: 0.25;
+  }
+}
+
+/* Registration shows only the phone status row. */
+.appBar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  aspect-ratio: 393/34;
+  background: #004b37 url("/art/track.webp") center top / 100% auto no-repeat;
+}
+.phone .screen img.review {
+  margin-top: -15%;
 }

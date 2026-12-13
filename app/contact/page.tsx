@@ -1,27 +1,33 @@
+import { T } from "../language";
 import { Suspense } from "react";
 import { Heading, Hero } from "../ui";
-import { meta, phone, address, email } from "../site";
+import { meta, phone, phoneHref, address, email } from "../site";
 import Form, { InquiryFields } from "./form";
 import { Save } from "lucide-react";
 export const metadata = meta(
   "/contact",
-  "Contact Us",
+  "Contact Our Membership Team in Mirpur Dhaka",
   "Contact the OIKKO team in Mirpur, Dhaka about membership, investments or career opportunities.",
 );
 export default function Contact() {
   return (
     <>
       <Hero title="Let’s Connect." accent="Let’s Grow Together.">
-        Have questions about OIKKO, membership or collective investment
-        opportunities? Connect with our team to learn more about our platform
-        and the possibilities of growing together.
+        <T>
+          Have questions about OIKKO, membership or collective investment
+          opportunities? Connect with our team to learn more about our platform
+          and the possibilities of growing together.
+        </T>
       </Hero>
       <section className="wrap center narrow">
         <Heading
           label="Get In Touch"
           desc="Becoming part of OIKKO begins with understanding our collective investment model, membership responsibilities and ethical business philosophy."
         >
-          How Can <em>We Help You?</em>
+          <T>How Can</T>{" "}
+          <em>
+            <T>We Help You?</T>
+          </em>
         </Heading>
         <div id="inquiry">
           <Suspense fallback={<InquiryFields loading />}>
@@ -33,7 +39,7 @@ export default function Contact() {
             ["Visit Our Office", address],
             [
               "Call Our Team",
-              <a key="phone" href="tel:+8801732253471">
+              <a key="phone" href={phoneHref}>
                 {phone}
               </a>,
             ],
@@ -49,8 +55,10 @@ export default function Contact() {
               <span className="icon">
                 <Save />
               </span>
-              <h3>{label}</h3>
-              {content}
+              <h3>
+                <T>{label}</T>
+              </h3>
+              <T>{content}</T>
             </article>
           ))}
         </div>

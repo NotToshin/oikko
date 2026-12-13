@@ -1,34 +1,44 @@
+import { T } from "../language";
 import { Cards, Heading, Hero, FAQ } from "../ui";
 import { meta } from "../site";
 export const metadata = meta(
   "/resources",
-  "Resources",
+  "Investor Guide and Collective Savings FAQs",
   "Read the investor guide and answers to common questions about OIKKO membership, contributions and risk.",
 );
 export default function Resources() {
   return (
     <>
       <Hero wide title="Knowledge Builds Confidence." accent="Stay Informed.">
-        Explore helpful guides, answers to frequently asked questions and
-        important updates to better understand collective investment, ethical
-        business practices and the OIKKO membership journey.
+        <T>
+          Explore helpful guides, answers to frequently asked questions and
+          important updates to better understand collective investment, ethical
+          business practices and the OIKKO membership journey.
+        </T>
       </Hero>
       <section className="wrap">
         <div className="pair">
           <Heading label="Investor Guide">
-            Everything You Need
-            <br /> to <em>Begin Your Investment Journey.</em>
+            <T>Everything You Need</T>
+            <br /> <T>to</T>{" "}
+            <em>
+              <T>Begin Your Investment Journey.</T>
+            </em>
           </Heading>
           <p>
-            Understanding how collective investment works is an important part
-            of responsible financial participation. Our investor guide
-            introduces OIKKO’s business model, contribution structure,
-            investment philosophy and the responsibilities associated with
-            membership.
+            <T>
+              Understanding how collective investment works is an important part
+              of responsible financial participation. Our investor guide
+              introduces OIKKO’s business model, contribution structure,
+              investment philosophy and the responsibilities associated with
+              membership.
+            </T>
             <br />
-            Whether you are new to investing or exploring collective business
-            opportunities, this guide is designed to help you make informed
-            decisions.
+            <T>
+              Whether you are new to investing or exploring collective business
+              opportunities, this guide is designed to help you make informed
+              decisions.
+            </T>
           </p>
         </div>
         <Cards
@@ -74,8 +84,11 @@ export default function Resources() {
           label="News & Insights"
           desc="Explore insights into collective savings, ethical investment, entrepreneurship and sustainable business development. Stay informed about ideas and opportunities shaping the future of community-powered economic growth."
         >
-          Ideas, Knowledge and
-          <br /> Perspectives <em>for Collective Growth.</em>
+          <T>Ideas, Knowledge and</T>
+          <br /> <T>Perspectives</T>{" "}
+          <em>
+            <T>for Collective Growth.</T>
+          </em>
         </Heading>
         <div className="tiles news">
           {[
@@ -83,25 +96,36 @@ export default function Resources() {
               "Financial Education",
               "The Power of Small Savings: Building Collective Capital",
               "Discover how consistent individual contributions can help create meaningful collective financial resources.",
+              "At the proposed monthly minimum of ৳5,000, twelve payments add up to ৳60,000. This is the amount contributed before any profit or loss. Ask for the withdrawal terms before committing funds.",
             ],
             [
               "Ethical Investment",
               "Understanding Mudarabah and Musharakah",
               "Explore the foundations of Islamic partnership-based investment and the importance of fair financial arrangements.",
+              "In Mudarabah, one party provides capital and another manages the venture. In Musharakah, partners contribute capital. Ask who bears losses, how profit is calculated and which terms apply to your agreement.",
             ],
             [
               "Business & Entrepreneurship",
               "Why a Strong Customer Network Matters for Business",
               "Learn how organized communities can connect customers, entrepreneurs and distribution networks.",
+              "A potential customer is not a confirmed sale. When reviewing a project, ask about repeat orders, delivery costs and how much revenue comes from its largest buyer.",
             ],
-          ].map(([label, title, body]) => (
+          ].map(([label, title, body, explanation]) => (
             <div key={title}>
-              <div className="placeholder" />
-              <small>{label}</small>
-              <h3>{title}</h3>
-              <p>{body}</p>
+              <small>
+                <T>{label}</T>
+              </small>
+              <h3>
+                <T>{title}</T>
+              </h3>
+              <p>
+                <T>{body}</T>
+              </p>
               <details>
-                <summary>Read Article ↗</summary>Full article coming soon.
+                <summary>
+                  <T>Read more</T>
+                </summary>
+                <T>{explanation}</T>
               </details>
             </div>
           ))}

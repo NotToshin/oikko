@@ -5,7 +5,7 @@ import { CustomEase } from "gsap/CustomEase";
 import { MorphSVGPlugin } from "gsap/MorphSVGPlugin";
 import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
-import { writing } from "./writing";
+export { writing } from "./writing";
 
 gsap.registerPlugin(
   ScrollTrigger,
@@ -139,7 +139,7 @@ function menuMorph() {
   return () => ctx.revert();
 }
 
-function arrows() {
+function pointerEffects() {
   const context = gsap.context(() => {
     const handlers = new AbortController();
     document.querySelectorAll<HTMLElement>(".btn").forEach((button) => {
@@ -180,6 +180,39 @@ function arrows() {
         button.addEventListener(event, sync, { signal: handlers.signal });
       }
     });
+    const targets = document.querySelectorAll<HTMLElement>(
+      ".btn, .tiles article, .sectors article, .jobs article",
+    );
+    targets.forEach((node) => {
+      const reset = () => {
+        for (const key of ["--mx", "--my", "--spot-x", "--spot-y", "--tilt"])
+          node.style.removeProperty(key);
+      };
+      node.addEventListener(
+        "pointermove",
+        (event) => {
+          const rect = node.getBoundingClientRect();
+          const x = event.clientX - rect.left;
+          const y = event.clientY - rect.top;
+          const dx = x / rect.width - 0.5,
+            dy = y / rect.height - 0.5;
+          if (node.matches(".btn")) {
+            node.style.setProperty("--mx", dx * 13 + "px");
+            node.style.setProperty("--my", dy * 10 + "px");
+          } else {
+            node.style.setProperty("--spot-x", x + "px");
+            node.style.setProperty("--spot-y", y + "px");
+            node.style.setProperty(
+              "--tilt",
+              dy + " " + -dx + " 0 " + Math.hypot(dx, dy) * 9 + "deg",
+            );
+          }
+        },
+        { signal: handlers.signal },
+      );
+      node.addEventListener("pointerleave", reset, { signal: handlers.signal });
+      handlers.signal.addEventListener("abort", reset);
+    });
     return () => handlers.abort();
   });
   return () => context.revert();
@@ -208,14 +241,14 @@ export function enhanceLayout() {
 
 export function enhancePage() {
   const hover = matchMedia("(pointer:fine) and (hover:hover)");
-  let stopArrows: (() => void) | undefined;
+  let stopPointer: (() => void) | undefined;
   const update = () => {
-    stopArrows?.();
-    stopArrows = hover.matches ? arrows() : undefined;
+    stopPointer?.();
+    stopPointer = hover.matches ? pointerEffects() : undefined;
   };
   update();
   hover.addEventListener("change", update);
-  const stopWriting = writing();
+  const stopScenes = scrollScenes();
   const frame = requestAnimationFrame(() => {
     ScrollTrigger.refresh();
     alignPage();
@@ -223,7 +256,79 @@ export function enhancePage() {
   return () => {
     cancelAnimationFrame(frame);
     hover.removeEventListener("change", update);
-    stopWriting?.();
-    stopArrows?.();
+    stopScenes();
+    stopPointer?.();
+  };
+}
+
+function scrollScenes() {
+  const journey = document.querySelector<HTMLElement>("[data-journey]");
+  const media = gsap.matchMedia();
+  const context = gsap.context(() => {
+    const footer = document.querySelector("footer");
+    if (footer)
+      gsap.from(footer, {
+        y: -48,
+        clipPath: "inset(48px 0 0)",
+        ease: "none",
+        scrollTrigger: {
+          trigger: footer,
+          start: "top bottom",
+          end: "top 70%",
+          scrub: true,
+        },
+      });
+    if (document.querySelector(".report-chart")) {
+      gsap.fromTo(
+        ".report-chart i",
+        { scaleY: 1 },
+        {
+          scaleY: 0,
+          duration: 0.75,
+          stagger: 0.09,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: ".report-chart",
+            start: "top 78%",
+            once: true,
+          },
+        },
+      );
+    }
+    if (!journey) return;
+    media.add("(min-width: 961px) and (min-height: 580px)", () => {
+      const phone = journey.nextElementSibling as HTMLElement;
+      const rows = Array.from(journey.children);
+      journey.dataset.tracking = "true";
+      let active = -1;
+      // Match the smoother's transformed content without a fixed-position layer.
+      const travel = () => journey.offsetHeight - phone.offsetHeight;
+      gsap.to(phone, {
+        y: travel,
+        ease: "none",
+        scrollTrigger: {
+          trigger: journey,
+          start: () => "top " + (innerHeight - phone.offsetHeight) / 2,
+          end: () => "+=" + travel(),
+          scrub: true,
+          invalidateOnRefresh: true,
+          onUpdate: ({ progress }) => {
+            const index = Math.round(progress * (rows.length - 1));
+            if (index === active) return;
+            active = index;
+            journey.dispatchEvent(
+              new CustomEvent("preview", { detail: index }),
+            );
+          },
+        },
+      });
+      return () => {
+        delete journey.dataset.tracking;
+      };
+    });
+  });
+  return () => {
+    media.revert();
+    context.revert();
   };
 }

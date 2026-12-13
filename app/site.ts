@@ -10,20 +10,39 @@ export const links = [
 ];
 export function meta(path: string, title: string, description: string) {
   title += " | OIKKO";
+  const image = domain + "/art/oikko-social.jpg";
   return {
     title,
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image],
+    },
     description,
     alternates: { canonical: domain + path },
     openGraph: {
       title,
       description,
       url: domain + path,
-      images: [domain + "/art/dashboard.webp"],
+      type: "website",
+      locale: "en_BD",
+      siteName: "OIKKO",
+      images: [
+        {
+          url: image,
+          width: 1200,
+          height: 630,
+          alt: "OIKKO collective savings in Bangladesh",
+        },
+      ],
     },
   };
 }
 export const address =
   "Khan Plaza, 8th Floor, Plot No. 6, Road No. 1, Mirpur 10, Dhaka-1216, Bangladesh.";
-export const email = "oikko.bd@gmail.com";
-export const phone = "+880 1732-253471";
+export const email = "info@bdoikko.com";
+export const phone = "01332541019";
+export const internationalPhone = "+880" + phone.slice(1);
+export const phoneHref = "tel:" + internationalPhone;
 export const types = ["Membership", "Investment", "Career", "General inquiry"];

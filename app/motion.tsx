@@ -1,13 +1,15 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { useBengali } from "./language";
+
 import { useEffect } from "react";
 
 // Only decorate elements as they enter. Nothing depends on JS for visibility.
 const targets = [
   ".heading h2",
-  ".heading p",
-  ".pair > p",
+  "main p:not(.hero p)",
+  "[data-paragraph]",
+  "footer p",
   ".muted .pair > div:last-child",
   ".pair ul > li",
   ".tiles > *",
@@ -25,7 +27,7 @@ const targets = [
   "footer .wrap > div",
 ].join(",");
 
-function enable(scope: "enhanceLayout" | "enhancePage") {
+function enable(scope: "enhanceLayout" | "enhancePage" | "writing") {
   const query = matchMedia("(prefers-reduced-motion: no-preference)");
   let dispose: (() => void) | undefined;
   const controller = new AbortController();
@@ -48,9 +50,14 @@ function enable(scope: "enhanceLayout" | "enhancePage") {
 }
 
 export default function Motion() {
-  const path = usePathname();
   useEffect(() => enable("enhanceLayout"), []);
-  useEffect(() => enable("enhancePage"), [path]);
+  return null;
+}
+
+// Render inside each route so animations never modify server markup before hydration.
+export function PageMotion() {
+  const bengali = useBengali();
+  useEffect(() => enable("enhancePage"), [bengali]);
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -91,6 +98,13 @@ export default function Motion() {
       reduced.removeEventListener("change", setup);
       clear();
     };
-  }, [path]);
+  }, [bengali]);
   return null;
+}
+
+// Start only after React has hydrated the heading. SplitText replaces its text nodes.
+export function Introduction({ children }: { children: React.ReactNode }) {
+  const bengali = useBengali();
+  useEffect(() => enable("writing"), [bengali]);
+  return <h2 key={String(bengali)}>{children}</h2>;
 }

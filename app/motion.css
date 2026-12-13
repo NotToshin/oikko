@@ -3,7 +3,7 @@
   --micro: 170ms;
   --action: 240ms;
   --panel: 310ms;
-  --reveal: 600ms;
+  --reveal: 740ms;
   --picture: 840ms;
   --stagger: 80ms;
   --rise: 24px;
@@ -12,7 +12,7 @@
   :root {
     --rise: 14px;
     --stagger: 55ms;
-    --reveal: 460ms;
+    --reveal: 590ms;
     --picture: 600ms;
     --panel: 240ms;
   }
@@ -54,12 +54,6 @@
 }
 .intro-label {
   white-space: nowrap;
-}
-.introduction .writing::after {
-  background: var(--green);
-  height: 0.95em;
-  width: 0.045em;
-  margin-left: 0.015em;
 }
 .menu[data-morph] svg:first-child {
   opacity: 1;
@@ -170,13 +164,6 @@ form [data-success="true"]:not(:empty) {
     opacity: 1;
   }
 }
-@keyframes settle {
-  from {
-    opacity: 0.74;
-    scale: 1.035;
-    translate: 0 var(--rise);
-  }
-}
 @keyframes unveil {
   from {
     clip-path: inset(0 0 24%);
@@ -203,11 +190,6 @@ form [data-success="true"]:not(:empty) {
 @keyframes draw-down {
   from {
     scale: 1 0;
-  }
-}
-@keyframes dashboard-drift {
-  to {
-    transform: translateY(16px);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -237,10 +219,6 @@ form [data-success="true"]:not(:empty) {
   }
   .home .actions {
     animation-delay: calc(5 * var(--stagger));
-  }
-  .dashboard {
-    animation: settle var(--picture) var(--ease-out) calc(3 * var(--stagger))
-      backwards;
   }
   [data-enter] {
     --delay: calc(var(--order) * var(--stagger));
@@ -405,19 +383,20 @@ form [data-success="true"]:not(:empty) {
     animation-name: draw-down;
   }
 }
-@media (prefers-reduced-motion: no-preference) and (min-width: 1101px) and (hover: hover) and (pointer: fine) {
-  @supports (animation-timeline: scroll(root)) {
-    .home {
-      overflow: clip;
-    }
-    .dashboard {
-      animation:
-        settle var(--picture) var(--ease-out) 240ms backwards,
-        dashboard-drift linear;
-      animation-timeline: auto, scroll(root);
-      animation-range:
-        normal,
-        0px 900px;
-    }
-  }
+.home {
+  overflow: clip;
+}
+.report-chart {
+  position: relative;
+}
+.report-chart img {
+  width: 100%;
+}
+.report-chart i {
+  position: absolute;
+  width: 5.3%;
+  bottom: 28.6%;
+  background: white;
+  transform-origin: top;
+  transform: scaleY(0);
 }

@@ -1,10 +1,9 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 import { Flip } from "gsap/Flip";
 
-gsap.registerPlugin(ScrollTrigger, SplitText, ScrambleTextPlugin, Flip);
+gsap.registerPlugin(ScrollTrigger, SplitText, Flip);
 
 // Keep the original line in normal flow for wrapping and assistive technology.
 // Only the visual copy changes, and its untyped letters reserve their space.
@@ -95,94 +94,48 @@ function writeHero(line: HTMLElement) {
   };
 }
 
-function writeIntroduction(heading: HTMLElement, label: HTMLElement) {
-  const original = label.textContent!;
-  const labelWidth = label.getBoundingClientRect().width;
-  const split = SplitText.create(heading, {
-    type: "chars",
-    tag: "span",
-    smartWrap: false,
-    deepSlice: false,
+function writeIntroduction(heading: HTMLElement) {
+  // Reveal each word in place so Bengali vowel signs and conjuncts stay joined.
+  const split = SplitText.create(heading, { type: "words", tag: "span" });
+  const timeline = gsap.timeline({
+    scrollTrigger: {
+      trigger: heading,
+      start: "top 87%",
+      end: "bottom 38%",
+      scrub: 0.16,
+    },
   });
-  // SplitText promotes nested text to inline-block. Keep both sentences
-  // flowing on the same line as they did in the server-rendered heading.
-  heading
-    .querySelector<HTMLElement>(".intro-muted")
-    ?.style.removeProperty("display");
-  const letters = split.chars;
-  let tip: Element | undefined;
-  const timeline = gsap.timeline({ paused: true });
-  const restore = () => {
-    split.revert();
-    label.textContent = original;
-    label.style.removeProperty("width");
-    label.removeAttribute("aria-label");
-  };
-  label.style.width = labelWidth + "px";
-  label.setAttribute("aria-label", original);
-  timeline.to(
-    label,
-    {
-      duration: 0.55,
-      scrambleText: { text: original, chars: "introduct", speed: 0.45 },
-      ease: "none",
-    },
-    0,
-  );
-  // Fade the ink across several adjacent letters, keeping both text tones intact.
-  const ink = { index: 0 };
-  timeline.fromTo(
-    letters,
-    { opacity: 0 },
-    {
-      opacity: 1,
-      duration: 0.11,
-      ease: "oikko",
-      stagger: { amount: 4.05, ease: "none" },
-    },
-    0.08,
-  );
-  timeline.to(
-    ink,
-    {
-      index: letters.length - 1,
-      duration: 4.05,
-      ease: "none",
-      onUpdate: () => {
-        const next = letters[Math.floor(ink.index)];
-        if (next === tip) return;
-        tip?.classList.remove("writing");
-        tip = next;
-        tip.classList.add("writing");
+  const segmenter = new Intl.Segmenter(document.documentElement.lang, {
+    granularity: "grapheme",
+  });
+  for (const word of split.words) {
+    const length = Array.from(segmenter.segment(word.textContent || "")).length;
+    timeline.fromTo(
+      word,
+      { clipPath: "inset(-20% 100% -20% 0)" },
+      {
+        clipPath: "inset(-20% 0% -20% 0)",
+        duration: length,
+        ease: "steps(" + length + ")",
       },
-    },
-    0.12,
-  );
-  timeline.eventCallback("onComplete", restore);
-  const trigger = ScrollTrigger.create({
-    trigger: heading,
-    scroller: window,
-    start: "top 94%",
-    once: true,
-    onEnter: () => timeline.play(),
-    onLeave: () => timeline.progress(1),
-  });
+    );
+  }
   return () => {
-    trigger.kill();
+    timeline.scrollTrigger?.kill();
     timeline.kill();
-    restore();
+    split.revert();
   };
 }
 
 export function writing() {
   const line = document.querySelector<HTMLElement>(".type-line");
   const heading = document.querySelector<HTMLElement>(".introduction > h2");
-  const label = document.querySelector<HTMLElement>(".intro-label");
-  if (!line || !heading || !label) return;
-  const stopHero = writeHero(line);
-  const stopIntro = writeIntroduction(heading, label);
+  if (!line || !heading) return;
+  const stopHero =
+    document.documentElement.lang === "bn" ? undefined : writeHero(line);
+  const stopIntro = writeIntroduction(heading);
   return () => {
-    stopHero();
+    stopHero?.();
     stopIntro();
   };
 }

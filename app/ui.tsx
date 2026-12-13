@@ -1,3 +1,6 @@
+import Dashboard from "./dashboard";
+import { PageMotion } from "./motion";
+import { T } from "./language";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Save } from "lucide-react";
@@ -13,7 +16,7 @@ export function Button({
   tone?: string;
 }) {
   return (
-    <Link className={"btn " + tone} href={href}>
+    <Link prefetch={false} className={"btn " + tone} href={href}>
       {children}
       <ArrowUpRight />
     </Link>
@@ -36,32 +39,40 @@ export function Hero({
 }) {
   return (
     <div className={home ? "hero home" : wide ? "hero wide" : "hero"}>
+      <PageMotion />
       <div className="wrap">
         <h1>
-          <span>{title}</span>{" "}
+          <span>
+            <T>{title}</T>
+          </span>{" "}
           <span className={home ? "type-line" : undefined}>
-            {home && "Through "}
-            {prefix}
-            <em>{accent}</em>
+            {home && (
+              <>
+                <T>Through</T>{" "}
+              </>
+            )}
+            {prefix && (
+              <>
+                <T>{prefix.trim()}</T>{" "}
+              </>
+            )}
+            <em>
+              <T>{accent}</T>
+            </em>
           </span>
         </h1>
         <p>{children}</p>
         {home && (
           <>
             <div className="actions justify-center">
-              <Button href={membership}>Become a Member</Button>
+              <Button href={membership}>
+                <T>Become a Member</T>
+              </Button>
               <Button href="/how-it-works" tone="white">
-                Discover How It Works
+                <T>Discover How It Works</T>
               </Button>
             </div>
-            <Image
-              className="dashboard"
-              src="/art/dashboard.webp"
-              width={1265}
-              height={477}
-              alt="Preview of balances, investments and pending actions"
-              preload
-            />
+            <Dashboard />
           </>
         )}
       </div>
@@ -79,9 +90,15 @@ export function Heading({
 }) {
   return (
     <div className="heading">
-      <span className="tag">{label}</span>
+      <span className="tag">
+        <T>{label}</T>
+      </span>
       <h2>{children}</h2>
-      {desc && <p>{desc}</p>}
+      {desc && (
+        <p>
+          <T>{desc}</T>
+        </p>
+      )}
     </div>
   );
 }
@@ -97,8 +114,12 @@ export function Cards({ items }: { items: string[][] }) {
           <span className="icon">
             <Save size={30} />
           </span>
-          <h3>{title}</h3>
-          <p>{body}</p>
+          <h3>
+            <T>{title}</T>
+          </h3>
+          <p>
+            <T>{body}</T>
+          </p>
         </article>
       ))}
     </div>
@@ -131,8 +152,12 @@ export function Model() {
             src={"/art/" + img + ".webp"}
             alt=""
           />
-          <h3>{title}</h3>
-          <p>{body}</p>
+          <h3>
+            <T>{title}</T>
+          </h3>
+          <p>
+            <T>{body}</T>
+          </p>
         </article>
       ))}
     </div>
@@ -145,9 +170,11 @@ export function FAQ() {
         label="Frequently Asked Questions"
         desc="Have questions about collective savings, investment opportunities, or membership? Find answers to common questions and learn how OIKKO works."
       >
-        Everything You Need to Know
+        <T>Everything You Need to Know</T>
         <br />
-        <em>About OIKKO.</em>
+        <em>
+          <T>About OIKKO.</T>
+        </em>
       </Heading>
       <div className="questions">
         {[
@@ -158,8 +185,11 @@ export function FAQ() {
           [
             "How can I become an OIKKO member?",
             <>
-              Use the <a href={membership}>membership application</a> or contact
-              our team for help with eligibility.
+              <T>Use the</T>{" "}
+              <a href={membership}>
+                <T>membership application</T>
+              </a>{" "}
+              <T>or contact our team for help with eligibility.</T>
             </>,
           ],
           [
@@ -177,16 +207,21 @@ export function FAQ() {
           [
             "Can I pay for someone else’s investment on OIKKO?",
             <>
-              Please <Link href="/contact#inquiry">check with our team</Link>{" "}
-              before making a contribution on behalf of another person.
+              <T>Please</T>{" "}
+              <Link prefetch={false} href="/contact#inquiry">
+                <T>check with our team</T>
+              </Link>{" "}
+              <T>before making a contribution on behalf of another person.</T>
             </>,
           ],
         ].map(([q, a], i) => (
           <details key={i} name="faq" open={!i}>
             <summary>
-              0{i + 1}. {q}
+              0{i + 1}. <T>{q}</T>
             </summary>
-            <p>{a}</p>
+            <p>
+              <T>{a}</T>
+            </p>
           </details>
         ))}
       </div>

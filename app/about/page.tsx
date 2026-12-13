@@ -1,47 +1,62 @@
+import { T } from "../language";
 import Image from "next/image";
 import { Button, Cards, Heading, Hero } from "../ui";
 import { meta } from "../site";
 export const metadata = meta(
   "/about",
-  "About Us",
+  "About OIKKO and Our Collective Savings Model",
   "Learn about OIKKO’s mission, values, leadership and collective savings targets.",
 );
 export default function About() {
   return (
     <>
       <Hero title="United by Purpose." accent="Growing Together.">
-        OIKKO brings individuals, collective capital and business opportunities
-        together to build a more inclusive, ethical and sustainable economic
-        future.
+        <T>
+          OIKKO brings individuals, collective capital and business
+          opportunities together to build a more inclusive, ethical and
+          sustainable economic future.
+        </T>
       </Hero>
       <div className="muted">
         <section className="wrap">
           <div className="pair">
             <div>
               <Heading label="Who We Are">
-                Transforming Individual Savings{" "}
-                <em>into Collective Strength.</em>
+                <T>Transforming Individual Savings</T>{" "}
+                <em>
+                  <T>into Collective Strength.</T>
+                </em>
               </Heading>
-              <Button href="/contact">Contact us</Button>
+              <Button href="/contact">
+                <T>Contact us</T>
+              </Button>
             </div>
             <div>
-              OIKKO is a member-based investment and business development
-              initiative designed to transform small individual savings into
-              meaningful collective capital.
+              <T>
+                OIKKO is a member-based investment and business development
+                initiative designed to transform small individual savings into
+                meaningful collective capital.
+              </T>
               <br />
-              We believe that financial opportunities should not be limited to
-              individuals with substantial resources. Through organized
-              participation, responsible investment and a shared business
-              network, OIKKO aims to create opportunities that may be difficult
-              to achieve individually.
+              <T>
+                We believe that financial opportunities should not be limited to
+                individuals with substantial resources. Through organized
+                participation, responsible investment and a shared business
+                network, OIKKO aims to create opportunities that may be
+                difficult to achieve individually.
+              </T>
               <br />
-              Our approach brings together investors, customers, entrepreneurs
-              and business partners within a unified economic ecosystem, guided
-              by Shariah principles, transparency and accountability.
+              <T>
+                Our approach brings together investors, customers, entrepreneurs
+                and business partners within a unified economic ecosystem,
+                guided by Shariah principles, transparency and accountability.
+              </T>
               <br />
-              By combining financial resources with people, knowledge and
-              business experience, we aim to build a sustainable platform for
-              long-term collective growth.
+              <T>
+                By combining financial resources with people, knowledge and
+                business experience, we aim to build a sustainable platform for
+                long-term collective growth.
+              </T>
             </div>
           </div>
           <div className="stats">
@@ -52,8 +67,10 @@ export default function About() {
               ["৳30 Cr.", "Potential Annual Capital"],
             ].map(([n, t]) => (
               <div key={t}>
-                <strong>{n}</strong>
-                {t}
+                <strong>
+                  <T>{n}</T>
+                </strong>
+                <T>{t}</T>
               </div>
             ))}
           </div>
@@ -62,9 +79,14 @@ export default function About() {
       <section className="wrap mission">
         <div>
           <Heading label="What Drives Us">
-            A Shared Vision for a <em>Stronger Tomorrow.</em>
+            <T>A Shared Vision for a</T>{" "}
+            <em>
+              <T>Stronger Tomorrow.</T>
+            </em>
           </Heading>
-          <Button href="#values">Learn more</Button>
+          <Button href="#values">
+            <T>Learn more</T>
+          </Button>
         </div>
         <Image
           src="/art/mission.webp"
@@ -74,20 +96,28 @@ export default function About() {
         />
         <div>
           <details open name="mission">
-            <summary>Our Mission</summary>
+            <summary>
+              <T>Our Mission</T>
+            </summary>
             <p>
-              To empower individuals through structured savings, collective
-              investment and ethical business opportunities, creating a platform
-              where small contributions can lead to meaningful economic
-              participation.
+              <T>
+                To empower individuals through structured savings, collective
+                investment and ethical business opportunities, creating a
+                platform where small contributions can lead to meaningful
+                economic participation.
+              </T>
             </p>
           </details>
           <details name="mission">
-            <summary>Our Vision</summary>
+            <summary>
+              <T>Our Vision</T>
+            </summary>
             <p>
-              To bring individuals, collective capital and business
-              opportunities together to build a more inclusive, ethical and
-              sustainable economic future.
+              <T>
+                To bring individuals, collective capital and business
+                opportunities together to build a more inclusive, ethical and
+                sustainable economic future.
+              </T>
             </p>
           </details>
         </div>
@@ -97,7 +127,10 @@ export default function About() {
           label="Our Core Values"
           desc="Our values shape every decision we make, guiding us towards ethical investment, transparent partnerships and sustainable growth through collective strength."
         >
-          Driven by <em>Shared Principles.</em>
+          <T>Driven by</T>{" "}
+          <em>
+            <T>Shared Principles.</T>
+          </em>
         </Heading>
         <Cards
           items={[
@@ -133,19 +166,12 @@ export default function About() {
           label="Our Leadership"
           desc="OIKKO leadership philosophy is built on responsible governance, ethical decision-making and long-term value creation. Our vision is to bring experienced professionals and business leaders together to guide the platform towards sustainable collective growth."
         >
-          Guided by Experience.
+          <T>Guided by Experience.</T>
           <br />
-          <em>Driven by Responsibility.</em>
+          <em>
+            <T>Driven by Responsibility.</T>
+          </em>
         </Heading>
-        <div className="tiles">
-          {["Chairman", "Managing Director", "Director"].map((t) => (
-            <div key={t}>
-              <div className="placeholder" />
-              <h3>Director’s Name</h3>
-              <p>{t}</p>
-            </div>
-          ))}
-        </div>
       </section>
     </>
   );

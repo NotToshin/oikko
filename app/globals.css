@@ -156,10 +156,45 @@ h1 {
 }
 .hero.home {
   padding: 194px 0 0;
-  background:
-    radial-gradient(ellipse at 0 77%, #bad43521, transparent 38%),
-    radial-gradient(ellipse at 99% 100%, #bad43526, transparent 41%),
-    var(--dark);
+  position: relative;
+  isolation: isolate;
+  background: var(--dark);
+}
+.hero.home::before,
+.hero.home::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  width: 84%;
+  height: 126%;
+  background: radial-gradient(ellipse, #bad43580, transparent 70%);
+}
+.hero.home::before {
+  left: -43%;
+  bottom: -38%;
+}
+.hero.home::after {
+  right: -46%;
+  bottom: -58%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero.home::before {
+    animation: lime-drift 9s ease-in-out infinite alternate;
+  }
+  .hero.home::after {
+    animation: lime-drift 12s ease-in-out -5s infinite alternate-reverse;
+  }
+}
+@keyframes lime-drift {
+  from {
+    opacity: 0.7;
+    transform: translateY(5%) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-7%) scale(1.09);
+  }
 }
 .home em {
   color: var(--lime);
@@ -167,9 +202,6 @@ h1 {
 .home p,
 .hero.wide p {
   max-width: 860px;
-}
-.dashboard {
-  margin: 61px auto 0;
 }
 .center {
   text-align: center;
@@ -214,8 +246,7 @@ form {
 .sectors {
   margin-top: 64px;
 }
-.tiles article,
-.placeholder {
+.tiles article {
   background: var(--pale);
   border-radius: var(--radius);
 }
@@ -314,6 +345,10 @@ details {
 }
 .intro article:first-child {
   background: url("/art/shop.webp") center 25% / cover;
+  background-image: image-set(
+    url("/art/shop-small.webp") 1x,
+    url("/art/shop.webp") 2x
+  );
   padding: 16px;
 }
 .intro article:first-child div {
@@ -412,13 +447,6 @@ details a {
   display: block;
   font-size: 48px;
   color: #111;
-}
-.placeholder {
-  aspect-ratio: 1/1.04;
-  margin-bottom: 20px;
-}
-.news .placeholder {
-  aspect-ratio: 1.38;
 }
 .news h3 {
   margin-top: 6px;
@@ -684,9 +712,6 @@ footer a {
   .hero {
     min-height: 410px;
   }
-  .dashboard {
-    margin-top: 50px;
-  }
   .tiles,
   .mission {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -785,9 +810,6 @@ footer a {
   }
   .actions .btn {
     width: 100%;
-  }
-  .dashboard {
-    margin-top: 36px;
   }
   .tiles,
   .pair,

@@ -1,4 +1,6 @@
 "use client";
+import { T, LanguageSwitch, useTranslate } from "./language";
+
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -6,9 +8,37 @@ import { useEffect, useRef, useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { links, membership } from "./site";
 export default function Nav() {
+  const translate = useTranslate();
   const toggle = useRef<HTMLButtonElement>(null);
   const path = usePathname(),
     [open, set] = useState(false);
+  const expanded = useRef(false);
+  const [compact, setCompact] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const node = header.current!;
+    const update = () => {
+      const range = document.documentElement.scrollHeight - innerHeight;
+      node.style.setProperty(
+        "--progress",
+        String(range > 0 ? Math.min(1, Math.max(0, scrollY / range)) : 0),
+      );
+      if (scrollY <= 32) expanded.current = false;
+      const compact =
+        !expanded.current &&
+        scrollY > (node.classList.contains("compact") ? 32 : 90);
+      if (compact && !node.classList.contains("compact")) set(false);
+      setCompact(compact);
+    };
+    const resize = new ResizeObserver(update);
+    resize.observe(document.body);
+    update();
+    window.addEventListener("scroll", update);
+    return () => {
+      resize.disconnect();
+      window.removeEventListener("scroll", update);
+    };
+  }, [path]);
   useEffect(() => {
     if (!open) return;
     const close = () => set(false);
@@ -28,6 +58,8 @@ export default function Nav() {
   }, [open]);
   return (
     <header
+      ref={header}
+      className={compact ? "compact" : undefined}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) set(false);
       }}
@@ -39,7 +71,19 @@ export default function Nav() {
       }}
     >
       <nav className="wrap flex items-center justify-between" aria-label="Main">
-        <Link href="/" onClick={() => set(false)}>
+        <Link
+          prefetch={false}
+          href="/"
+          aria-label={compact ? translate("Toggle navigation") : undefined}
+          onClick={(event) => {
+            if (compact) {
+              event.preventDefault();
+              expanded.current = true;
+              setCompact(false);
+              set(matchMedia("(max-width:960px)").matches);
+            } else set(false);
+          }}
+        >
           <Image
             src="/art/logo-header.svg"
             width={156}
@@ -49,14 +93,14 @@ export default function Nav() {
           />
         </Link>
         <a className="btn" href={membership}>
-          Become a Member <ArrowUpRight />
+          <T>Become a Member</T> <ArrowUpRight />
         </a>
         <button
           ref={toggle}
           className="menu"
           aria-expanded={open}
           aria-controls="links"
-          aria-label="Toggle navigation"
+          aria-label={translate("Toggle navigation")}
           onClick={() => set(!open)}
         >
           <Menu />
@@ -65,16 +109,19 @@ export default function Nav() {
         <div id="links" className={open ? "open" : ""}>
           {links.map(([label, url]) => (
             <Link
+              prefetch={false}
               key={url}
               href={url}
               aria-current={path === url ? "page" : undefined}
               onClick={() => set(false)}
             >
-              {label}
+              <T>{label}</T>
             </Link>
           ))}
         </div>
       </nav>
+      <LanguageSwitch />
+      <div className="progress" aria-hidden="true" />
     </header>
   );
 }

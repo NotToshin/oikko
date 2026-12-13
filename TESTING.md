@@ -1,4 +1,11 @@
-# OIKKO verification — 13 December 2026
+# Release checks on 14 December 2026
+
+The local Node 24 production build passed TypeScript, ESLint and the seven-page metadata checks. Run the commands in README.md to reproduce. The responsive Chromium run covered 70 combinations of routes and widths, invalid form submissions, and the unconfigured SMTP response. No real email was sent. Confirm inbox delivery and the membership host from the live installation.
+
+The [audit](docs/audit/OIKKO-SEO.pdf) contains the Lighthouse results and limitations. The scores are local lab observations. Run PageSpeed Insights after deployment.
+
+## Historical testing on 13 December 2026
+
 
 Local Windows run with Node 24.14, Next.js 16.5.1 and headless Chrome.
 

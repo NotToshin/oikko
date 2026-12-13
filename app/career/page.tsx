@@ -1,27 +1,32 @@
+import { T } from "../language";
 import { MapPin, Clock } from "lucide-react";
 import { Button, Heading, Hero } from "../ui";
 import { meta } from "../site";
 export const metadata = meta(
   "/career",
-  "Career",
+  "Careers in Finance and Business Development in Dhaka",
   "Explore roles in investment, business development, marketing and member support in Dhaka.",
 );
 export default function Career() {
   return (
     <>
       <Hero title="Build Your Career." accent="Be Part of Something Greater.">
-        Join a purpose-driven team working to transform individual contributions
-        into collective opportunities and build a stronger, more sustainable
-        economic future.
+        <T>
+          Join a purpose-driven team working to transform individual
+          contributions into collective opportunities and build a stronger, more
+          sustainable economic future.
+        </T>
       </Hero>
       <section className="wrap center narrow">
         <Heading
           label="Current Opportunities"
           desc="Explore available positions and take the next step towards building your career with OIKKO."
         >
-          Find Your Next
+          <T>Find Your Next</T>
           <br />
-          <em>Career Opportunity.</em>
+          <em>
+            <T>Career Opportunity.</T>
+          </em>
         </Heading>
         <div className="tiles two jobs">
           {[
@@ -31,18 +36,20 @@ export default function Career() {
             ["Member & Investor Support", "Investor Support Executive"],
           ].map(([team, title]) => (
             <article key={team}>
-              {team}
-              <h3>{title}</h3>
+              <T>{team}</T>
+              <h3>
+                <T>{title}</T>
+              </h3>
               <small className="flex items-center gap-2">
                 <MapPin size={15} />
-                Dhaka, Bangladesh <Clock size={15} />
-                Full-time
+                <T>Dhaka, Bangladesh</T> <Clock size={15} />
+                <T>Full-time</T>
               </small>
               <Button
                 tone="green"
                 href={"/contact?job=" + encodeURIComponent(title) + "#inquiry"}
               >
-                Apply
+                <T>Apply</T>
               </Button>
             </article>
           ))}

@@ -1,5 +1,5 @@
 import nodemailer from "nodemailer";
-import { types } from "../../site";
+import { types, email as publicEmail } from "../../site";
 export async function POST(request: Request) {
   const error = (status: number) => new Response(null, { status });
   if (!request.headers.get("content-type")?.startsWith("application/json"))
@@ -37,7 +37,7 @@ export async function POST(request: Request) {
     SMTP_USER: user,
     SMTP_PASSWORD: pass,
     SMTP_FROM: from,
-    INQUIRY_TO: to,
+    INQUIRY_TO: to = publicEmail,
   } = process.env;
   const port = Number(SMTP_PORT);
   if (!host || !port || !user || !pass || !from || !to) return error(503);

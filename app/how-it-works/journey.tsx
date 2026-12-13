@@ -1,5 +1,7 @@
 "use client";
-import { useState } from "react";
+import { T } from "../language";
+
+import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import styles from "./page.module.css";
 const steps = [
@@ -64,11 +66,19 @@ const steps = [
   },
 ];
 export default function Journey() {
-  const [current, setCurrent] = useState(2);
+  const [current, setCurrent] = useState(0);
+  const list = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const node = list.current!;
+    const preview = (event: Event) =>
+      setCurrent((event as CustomEvent<number>).detail);
+    node.addEventListener("preview", preview);
+    return () => node.removeEventListener("preview", preview);
+  }, []);
   const { src, alt, width, height, framed } = steps[current];
   return (
     <div className={styles.journey}>
-      <div className={styles.steps} data-journey="">
+      <div ref={list} className={styles.steps} data-journey="">
         {steps.map(({ title, detail }, i) => (
           <div key={title}>
             <button
@@ -78,10 +88,10 @@ export default function Journey() {
               onClick={() => setCurrent(i)}
             >
               <span>{i + 1}</span>
-              {title}
+              <T>{title}</T>
             </button>
             <p hidden={current !== i} id={"detail-" + i}>
-              {detail}
+              <T>{detail}</T>
             </p>
           </div>
         ))}
@@ -95,7 +105,9 @@ export default function Journey() {
           role="region"
           aria-label={alt + " preview"}
         >
+          {current < 2 && <div className={styles.appBar} aria-hidden="true" />}
           <Image
+            className={current === 1 ? styles.review : undefined}
             src={src}
             alt={alt}
             width={width}

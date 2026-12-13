@@ -1,9 +1,10 @@
+import { T } from "../language";
 import { Cards, Heading, Hero, Model } from "../ui";
 import { meta } from "../site";
 import Carousel from "./carousel";
 export const metadata = meta(
   "/investments",
-  "Investments",
+  "Collective Investment Opportunities and Risks",
   "Explore OIKKO’s proposed investment model, business sectors, potential benefits and risk of capital loss.",
 );
 export default function Investments() {
@@ -15,18 +16,22 @@ export default function Investments() {
         title="Invest Together."
         accent="Greater Possibilities."
       >
-        Discover a collective approach to investment that combines individual
-        contributions, ethical business principles and productive economic
-        opportunities to build long-term value.
+        <T>
+          Discover a collective approach to investment that combines individual
+          contributions, ethical business principles and productive economic
+          opportunities to build long-term value.
+        </T>
       </Hero>
       <section className="wrap center">
         <Heading
           label="Our Investment Model"
           desc="OIKKO’s model harnesses individual savings to build collective capital. With 5,000 members contributing ৳5,000 monthly, it aims to invest in lawful businesses. Returns are partnership-based, reflecting actual business performance."
         >
-          Small Contributions. Collective Capital.
+          <T>Small Contributions. Collective Capital.</T>
           <br />
-          <em>Meaningful Opportunities.</em>
+          <em>
+            <T>Meaningful Opportunities.</T>
+          </em>
         </Heading>
         <Model />
       </section>
@@ -35,10 +40,10 @@ export default function Investments() {
           label="Explore the Possibilities"
           desc="OIKKO pools capital to fund businesses that drive economic value and support entrepreneurs. By linking investments with a strong customer and distribution network, it creates opportunities for investors and business owners alike."
         >
-          Connecting Capital with{" "}
+          <T>Connecting Capital with</T>{" "}
           <em>
-            Productive
-            <br /> Business Opportunities.
+            <T>Productive</T>
+            <br /> <T>Business Opportunities.</T>
           </em>
         </Heading>
         <Cards
@@ -73,14 +78,18 @@ export default function Investments() {
       <section className="wrap industries">
         <div className="pair">
           <Heading label="Our Potential Business Sectors">
-            Diverse Industries.
+            <T>Diverse Industries.</T>
             <br />
-            <em>Shared Opportunities.</em>
+            <em>
+              <T>Shared Opportunities.</T>
+            </em>
           </Heading>
           <p>
-            Our long-term vision is to explore productive industries that
-            address everyday consumer needs, support sustainable businesses and
-            create meaningful opportunities within the OIKKO community.
+            <T>
+              Our long-term vision is to explore productive industries that
+              address everyday consumer needs, support sustainable businesses
+              and create meaningful opportunities within the OIKKO community.
+            </T>
           </p>
         </div>
         <Carousel />
@@ -90,9 +99,11 @@ export default function Investments() {
           label="Investment Benefits & Risks"
           desc="Make informed investment decisions by understanding the potential benefits of collective growth and the associated risks of business participation."
         >
-          Explore the Opportunities.
+          <T>Explore the Opportunities.</T>
           <br />
-          <em>Understand the Risks.</em>
+          <em>
+            <T>Understand the Risks.</T>
+          </em>
         </Heading>
         <div className="comparison">
           {[
@@ -120,10 +131,14 @@ export default function Investments() {
             ],
           ].map(([title, ...items]) => (
             <div key={title}>
-              <h3>{title}</h3>
+              <h3>
+                <T>{title}</T>
+              </h3>
               <ul>
                 {items.map((t) => (
-                  <li key={t}>{t}</li>
+                  <li key={t}>
+                    <T>{t}</T>
+                  </li>
                 ))}
               </ul>
             </div>

@@ -2,7 +2,11 @@ import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import sharp from "sharp";
 const base = process.env.QA_URL || "http://127.0.0.1:45082";
-const browser = await chromium.launch({ channel: "chrome" });
+const browser = await chromium.launch(
+  process.env.CHROME_PATH
+    ? { executablePath: process.env.CHROME_PATH }
+    : { channel: "chrome" },
+);
 const errors = [];
 try {
   for (const width of [1440, 390]) {
@@ -12,8 +16,10 @@ try {
     });
     page.on("pageerror", (e) => errors.push(e.message));
     page.on("console", (m) => {
-      if (m.type() === "error" && !m.location().url.includes("/api/inquiry"))
-        errors.push(m.text());
+      if (m.type() === "error" && !m.location().url.includes("/api/inquiry")) {
+        console.error(m.location().url, m.text());
+        errors.push(m.location().url + " " + m.text());
+      }
     });
     await page.addInitScript(() => {
       window.metrics = { lcp: 0, cls: 0, events: 0 };
@@ -41,6 +47,30 @@ try {
         window.starts.push(e.animationName),
       );
     });
+    // The router restores position and ScrollSmoother measures content after navigation.
+    // Re-target the page edge when the document changes during that transition.
+    const scrollTo = async (bottom) => {
+      await page.waitForTimeout(500);
+      await page.waitForFunction(
+        (end) => {
+          const target = end
+            ? document.documentElement.scrollHeight - innerHeight
+            : 0;
+          if (Math.abs(scrollY - target) > 1) {
+            window.scrollTo({ top: target, behavior: "instant" });
+            return false;
+          }
+          return end
+            ? Math.abs(
+                document.querySelector("footer").getBoundingClientRect()
+                  .bottom - innerHeight,
+              ) < 2
+            : !document.querySelector("header.compact");
+        },
+        bottom,
+        { timeout: 10000, polling: 250 },
+      );
+    };
     for (const path of [
       "",
       "about",
@@ -81,12 +111,19 @@ try {
           { timeout: 8000 },
         );
         await page.mouse.wheel(0, width === 390 ? 570 : 920);
-        await intro.locator(".writing").waitFor({ timeout: 5000 });
-        await page.waitForFunction(
-          () => !document.querySelector(".introduction > h2[aria-label]"),
-          null,
-          { timeout: 6000 },
+        await intro.evaluate((el) =>
+          el.scrollIntoView({ block: "center", behavior: "instant" }),
         );
+        await page.waitForFunction(() => {
+          const words = document.querySelectorAll(
+            ".introduction > h2 span[style]",
+          );
+          return (
+            words.length > 2 &&
+            words[0].style.clipPath.startsWith("inset(-20% 0%") &&
+            words[words.length - 1].style.clipPath.includes("100%")
+          );
+        });
         assert.equal(await intro.evaluate((el) => el.offsetHeight), initial);
         assert.match(
           await intro.innerText(),
@@ -104,26 +141,19 @@ try {
         .png()
         .toFile(file + "-motion.png");
       for (const section of await page.locator("section,aside,footer").all()) {
-        await section.evaluate((el) =>
-          el.scrollIntoView({
-            behavior: "instant",
-            block: el.matches("footer") ? "end" : "center",
-          }),
-        );
+        await section.evaluate((el) => {
+          // Measure the actual page end, independent of the moving footer.
+          if (el.matches("footer")) {
+            window.scrollTo({
+              top: document.documentElement.scrollHeight,
+              behavior: "instant",
+            });
+          } else el.scrollIntoView({ behavior: "instant", block: "center" });
+        });
         await page.waitForTimeout(55);
       }
       await page.locator("footer [data-enter]").first().waitFor();
-      // ScrollSmoother continues moving after the native scroll event.
-      await page.waitForFunction(
-        () => {
-          const bottom = document
-            .querySelector("footer")
-            .getBoundingClientRect().bottom;
-          return bottom <= innerHeight + 2;
-        },
-        null,
-        { timeout: 4000 },
-      );
+      await scrollTo(true);
       // The final intersection can arrive after a snapshot of getAnimations().
       await page.waitForFunction(
         () =>
@@ -158,28 +188,6 @@ try {
         );
       }
     }
-    const scrollTo = async (bottom) => {
-      await page.evaluate(
-        (end) =>
-          window.scrollTo({
-            top: end ? document.body.scrollHeight : 0,
-            behavior: "instant",
-          }),
-        bottom,
-      );
-      await page.waitForFunction(
-        (end) =>
-          end
-            ? document.querySelector("footer").getBoundingClientRect().bottom <=
-              innerHeight + 2
-            : Math.abs(
-                document.querySelector("header").getBoundingClientRect().top -
-                  document.querySelector("header").offsetTop,
-              ) < 2,
-        bottom,
-        { timeout: 4000 },
-      );
-    };
     await scrollTo(false);
     if (width === 390) {
       await page.locator(".menu").tap();

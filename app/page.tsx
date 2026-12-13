@@ -1,3 +1,5 @@
+import { T } from "./language";
+import { Introduction } from "./motion";
 import { Hero, Heading, FAQ, Button, Model } from "./ui";
 import Image from "next/image";
 import { meta } from "./site";
@@ -14,51 +16,73 @@ export default function Home() {
         title="Building Greater Opportunities"
         accent="Collective Savings"
       >
-        OIKKO is a member-based initiative focused on organizing individual
-        savings into collective capital to support productive business
-        enterprises and long-term economic growth.
+        <T>
+          OIKKO is a member-based initiative focused on organizing individual
+          savings into collective capital to support productive business
+          enterprises and long-term economic growth.
+        </T>
       </Hero>
       <section className="wrap introduction">
         <span className="tag">
-          <span className="intro-label">Introduction</span>
-        </span>
-        <h2>
-          OIKKO is a member-based investment platform that brings people,
-          collective savings, and business opportunities together.{" "}
-          <span className="intro-muted">
-            Through organized participation, transparent financial practices,
-            and responsible business principles, we aim to turn individual
-            contributions into greater possibilities for everyone.
+          <span className="intro-label">
+            <T>Introduction</T>
           </span>
-        </h2>
+        </span>
+        <Introduction>
+          <T>
+            OIKKO is a member-based investment platform that brings people,
+            collective savings, and business opportunities together.
+          </T>{" "}
+          <span className="intro-muted">
+            <T>
+              Through organized participation, transparent financial practices,
+              and responsible business principles, we aim to turn individual
+              contributions into greater possibilities for everyone.
+            </T>
+          </span>
+        </Introduction>
         <div className="tiles intro">
           <article>
             <div>
-              <h2>50+</h2>
+              <h2>
+                <T>50+</T>
+              </h2>
               <p>
-                Already onboard, growing together through collective
-                opportunities.
+                <T>
+                  Already onboard, growing together through collective
+                  opportunities.
+                </T>
               </p>
             </div>
           </article>
           <article>
-            <p>Our Commitment</p>
-            <h3>Built on Trust</h3>
+            <p>
+              <T>Our Commitment</T>
+            </p>
+            <h3>
+              <T>Built on Trust</T>
+            </h3>
             <Image src="/art/trust.webp" width={185} height={57} alt="" />
             <strong>
-              “Collective growth begins with transparency, responsible business,
-              and trust among members.”
+              <T>
+                “Collective growth begins with transparency, responsible
+                business, and trust among members.”
+              </T>
             </strong>
           </article>
           <article>
             <Image src="/art/logo.svg" width={144} height={144} alt="OIKKO" />
-            <h3>Trust &amp; Fairness</h3>
+            <h3>
+              <T>Trust &amp; Fairness</T>
+            </h3>
             <p>
-              Our business philosophy emphasizes responsible, interest-free
-              arrangements.
+              <T>
+                Our business philosophy emphasizes responsible, interest-free
+                arrangements.
+              </T>
             </p>
             <Button tone="green" href="/contact">
-              Contact Us
+              <T>Contact Us</T>
             </Button>
           </article>
         </div>
@@ -66,11 +90,13 @@ export default function Home() {
       <section className="wrap center" id="how-it-works">
         <Heading
           label="How It Works"
-          desc="Discover how OIKKO’s five-stage model connects individual savings with planned business activities."
+          desc="See how individual savings are pooled and allocated to planned business activities."
         >
-          From Small Savings to
+          <T>From Small Savings to</T>
           <br />
-          <em>Collective Opportunities.</em>
+          <em>
+            <T>Collective Opportunities.</T>
+          </em>
         </Heading>
         <Model />
       </section>
@@ -79,16 +105,28 @@ export default function Home() {
           label="Transparency & Accountability"
           desc="Stay informed about your financial participation through organized digital tracking and transparent reporting. OIKKO aims to provide members with clear access to monthly contributions, total investments, business project status and actual profit-and-loss reports, supporting accountability through responsible financial management and audit reporting."
         >
-          Your Investment. Your Information.
+          <T>Your Investment. Your Information.</T>
           <br />
-          <em>Complete Clarity.</em>
+          <em>
+            <T>Complete Clarity.</T>
+          </em>
         </Heading>
-        <Image
-          src="/art/chart.webp"
-          width={710}
-          height={435}
-          alt="Monthly investment and project reporting preview"
-        />
+        <div className="report-chart">
+          <Image
+            src="/art/chart.webp"
+            width={710}
+            height={435}
+            alt="Monthly investment and project reporting preview"
+          />
+          {/* Masks follow the original chart grid, below the overlapping report. */}
+          {[53, 48.5, 45, 39, 62, 63].map((top, i) => (
+            <i
+              key={i}
+              aria-hidden="true"
+              style={{ left: 11.6 + i * 10.74 + "%", top: top + "%" }}
+            />
+          ))}
+        </div>
       </section>
       <section className="wrap pair">
         <Image
@@ -99,9 +137,11 @@ export default function Home() {
         />
         <div>
           <Heading label="Beyond Investment">
-            More Than Investors.
+            <T>More Than Investors.</T>
             <br />
-            <em>Partners in Growth.</em>
+            <em>
+              <T>Partners in Growth.</T>
+            </em>
           </Heading>
           <ul>
             {[
@@ -111,7 +151,9 @@ export default function Home() {
               "Opportunities to become an entrepreneur or business partner.",
               "A long-term ecosystem built on ethical business principles.",
             ].map((t) => (
-              <li key={t}>{t}</li>
+              <li key={t}>
+                <T>{t}</T>
+              </li>
             ))}
           </ul>
         </div>

@@ -1,5 +1,7 @@
 # Quiet Confidence
 
+The language switch stores the selected language locally. Bengali text is in app/bn.json, keyed by English copy. The dashboard is served as optimized WebP. Its source is in docs/source. The first two phone screens have a status row. The session loader and 404 share the animated mark. React ViewTransition animates the main region where supported. The glass navigation stays outside the scrolling wrapper. Desktop pointer effects and the footer reveal use the same reduced-motion settings as the other GSAP effects.
+
 ## Plan by section
 
 Keep the shared navigation available from first paint. Use masked hero lines, then supporting copy, with a longer dashboard and button sequence on Home. Finish each page with a staggered membership banner and footer.
@@ -14,15 +16,15 @@ Keep the shared navigation available from first paint. Use masked hero lines, th
 | Career | Staggered vacancies and Apply feedback |
 | Contact | Heading, form focus and submission feedback, contact cards |
 
-Use native page entry, one viewport observer per route and CSS interaction states. Keep disclosures native and financial amounts literal. Preserve manual step selection throughout scrolling.
+Use native page entry, one viewport observer per route and CSS interaction states. Keep disclosures native and financial amounts literal. Manual selection stays active until the next scroll step.
 
 ## Implementation
 
-The shared layout mounts one client component. It observes existing elements, assigns sibling stagger order when a group enters, then stops observing each revealed element. Route changes and motion preference changes disconnect the observer and clear its attributes. All content defaults to visible. The hero starts through CSS at first paint. Two line groups follow the existing explicit break, so mobile wrapping remains natural. The homepage uses a temporary visual copy for typing, hidden from assistive technology.
+Each page mounts PageMotion after hydration. It observes existing elements, assigns sibling stagger order when a group enters, then stops observing each revealed element. Route changes and motion preference changes disconnect the observer and clear its attributes. All content defaults to visible. The hero starts through CSS at first paint. Two line groups follow the existing explicit break, so mobile wrapping remains natural. The homepage uses a temporary visual copy for typing, hidden from assistive technology.
 
 The menu morphs between its existing icons, reveals links in sequence and dismisses on selection, outside press, focus exit, history traversal or Escape. It remains a nonmodal dropdown with native page scrolling. Link underlines, arrow shifts, subtle press feedback, interactive card elevation, focus rings and form states share CSS timing. The contact form reserves space with an inert copy of the same fields while query parameters resolve. Submission still uses the existing SMTP handler.
 
-At 960px and below, reveal travel drops from 24px to 14px and stagger from 80ms to 55ms. Hover effects require a fine hover-capable pointer. Only desktop browsers above 1100px with scroll timeline support get 16px of dashboard movement. Reduced motion disables animations, transitions and smooth scrolling. Focused controls stay readable. Disclosure height transitions use native details support where available and fall back to instant disclosure elsewhere.
+At 960px and below, reveal travel drops from 24px to 14px and stagger from 80ms to 55ms. Hover effects require a fine hover-capable pointer. The member preview uses the supplied overview SVG with keyboard-accessible buttons that open a membership invitation. The introduction types as the reader scrolls. The former sector diagram has been removed. Masks reveal the bars in the existing chart artwork. On screens at least 961px wide and 580px high, the phone stays centered while scrolling through six steps. Smaller screens retain manual controls. Reduced motion disables animations, transitions and smooth scrolling. Focused controls stay readable. Disclosure height transitions use native details support where available and fall back to instant disclosure elsewhere.
 
 ## Scope and files
 
@@ -31,14 +33,14 @@ At 960px and below, reveal travel drops from 24px to 14px and stagger from 80ms 
 - Updated app/how-it-works/journey.tsx, app/how-it-works/page.tsx, app/how-it-works/page.module.css, app/investments/carousel.tsx, app/contact/form.tsx and app/contact/page.tsx for local interactions.
 - Updated qa.mjs, next.config.ts, package.json and package-lock.json. A concurrent change selected Webpack for production. Its output lacked Tailwind utilities under the Turbopack-only rule. The matching @tailwindcss/postcss 4.3.3 development dependency now processes Tailwind across both builds.
 
-CSS and IntersectionObserver handle the shared entrances. Page transitions use the incoming hero so route changes, anchors and browser history never wait for an exit sequence. There is no pinned scrolling or automatic replacement of the step chosen by the visitor. Risk and benefit lists remain static. Leadership and article art are still placeholders. Financial projections and mock dashboard values never count up.
+CSS and IntersectionObserver handle the shared entrances. Page transitions use the incoming hero so route changes, anchors and browser history never wait for an exit sequence. The desktop walkthrough tracks scroll position. Risk and benefit lists remain readable. The public pages omit unverified leadership cards and show short educational notes. Financial projections and mock dashboard values never count up.
 
 ## GSAP follow-up
 
 The site now uses GSAP 3.15.1. The previous verification below describes the initial CSS implementation.
 
 - In app/writing.ts, the hero erases “Collective Savings”, types “Ethical Investing” and “Shared Growth”, then returns to the original phrase. It runs one cycle, pauses offscreen and keeps the original accessible heading. Flip eases the position of “Through” between phrases.
-- ScrollTrigger starts the introduction once. SplitText reveals the existing paragraph over roughly four seconds with CustomEase and a moving caret. The original HTML returns on completion. ScrambleText briefly animates only the Introduction label.
+- ScrollTrigger controls the introduction in both languages. SplitText keeps each word intact, and the reveal takes one step per grapheme. The heading stays readable without JavaScript.
 - In app/enhance.ts, ScrollSmoother runs on desktop above 1100px with a fine hover pointer. The shared wrapper persists across route changes. Mobile and reduced-motion visitors retain native scrolling. Reduced motion also keeps both text blocks static.
 - DrawSVG and MotionPath animate existing button arrows on fine-pointer hover and keyboard focus. MorphSVG turns the menu strokes into the close icon. Flip moves the investment sector cards while excluding the card that wraps around.
 - The browser checks in motion-qa.mjs cover the new hero text, writing progress, restored paragraph height and completion of scroll effects. Run them against the local production server, along with qa.mjs for reduced-motion coverage.

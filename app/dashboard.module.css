@@ -1,0 +1,106 @@
+.preview {
+  max-width: 1258px;
+  margin: clamp(36px, 5.2vw, 75px) auto 0;
+  padding: 7px 7px 0;
+  background: #ffffff16;
+  border: 1px solid #ffffffdc;
+  border-bottom: 0;
+  border-radius: 17px 17px 0 0;
+}
+.scroll {
+  height: clamp(300px, 32vw, 462px);
+  max-height: 58svh;
+  overflow: auto;
+  border-radius: 14px 14px 0 0;
+  scrollbar-width: thin;
+  scrollbar-color: #82a99c #ecf2ef;
+}
+.scroll:focus-visible {
+  outline-offset: 2px;
+}
+.art {
+  position: relative;
+  min-width: 820px;
+}
+.art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.art button {
+  position: absolute;
+  cursor: pointer;
+  border-radius: 12px;
+  transition:
+    background-color 0.22s,
+    box-shadow 0.22s;
+}
+.art button:is(:hover, :focus-visible) {
+  background: #bad43524;
+  box-shadow: inset 0 0 0 2px #a3c42c;
+  outline: none;
+}
+.art button:active {
+  background: #bad43547;
+}
+.hint {
+  display: none;
+  font-size: 12px;
+  margin: 10px auto 2px;
+}
+@media (max-width: 960px) {
+  .hint {
+    display: block;
+  }
+}
+.invite {
+  margin: auto;
+  padding: 0;
+  width: min(440px, 92vw);
+  border: none;
+  border-radius: 26px;
+  color: var(--dark);
+  background: white;
+  text-align: center;
+}
+.invite::backdrop {
+  background: #00261ecd;
+  backdrop-filter: blur(5px);
+}
+.invite > div {
+  padding: 38px 26px;
+}
+.invite span {
+  font-size: 46px;
+}
+.invite h2 {
+  font-size: 29px;
+  margin-top: 12px;
+  line-height: 1.2;
+}
+.invite.invite p {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--copy);
+  margin: 16px 0 24px;
+  animation: none;
+}
+.close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 10px;
+  background: #eef5ee;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .invite[open] {
+    animation: welcome 0.32s ease-out;
+  }
+  @keyframes welcome {
+    from {
+      transform: translateY(14px) scale(0.97);
+      opacity: 0.4;
+    }
+  }
+}

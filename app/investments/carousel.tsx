@@ -1,4 +1,6 @@
 "use client";
+import { T, useTranslate } from "../language";
+
 import { useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { Flip } from "gsap/Flip";
@@ -22,6 +24,7 @@ const sectors = [
   ["Healthcare Essentials", "Exploring opportunities in healthcare products."],
 ];
 export default function Carousel() {
+  const translate = useTranslate();
   const [start, set] = useState(1);
   const grid = useRef<HTMLDivElement>(null);
   const before = useRef<Flip.FlipState | null>(null);
@@ -57,7 +60,7 @@ export default function Carousel() {
         {[-1, 1].map((d) => (
           <button
             key={d}
-            aria-label={d === 1 ? "Next sector" : "Previous sector"}
+            aria-label={translate(d === 1 ? "Next sector" : "Previous sector")}
             onClick={() => move(d)}
           >
             {d === 1 ? <ChevronRight /> : <ChevronLeft />}
@@ -75,14 +78,18 @@ export default function Carousel() {
                 sizes="420px"
                 alt=""
               />
-              <h3>{sectors[i][0]}</h3>
-              <p>{sectors[i][1]}</p>
+              <h3>
+                <T>{sectors[i][0]}</T>
+              </h3>
+              <p>
+                <T>{sectors[i][1]}</T>
+              </p>
             </article>
           );
         })}
       </div>
       <span className="sr-only" aria-live="polite">
-        {sectors[start][0]}
+        <T>{sectors[start][0]}</T>
       </span>
     </>
   );

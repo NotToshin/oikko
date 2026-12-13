@@ -2,7 +2,11 @@ import { chromium } from "playwright";
 import sharp from "sharp";
 import assert from "node:assert/strict";
 const base = process.env.QA_URL || "http://127.0.0.1:45082";
-const browser = await chromium.launch({ channel: "chrome" });
+const browser = await chromium.launch(
+  process.env.CHROME_PATH
+    ? { executablePath: process.env.CHROME_PATH }
+    : { channel: "chrome" },
+);
 const errors = new Set();
 try {
   const page = await browser.newPage({ reducedMotion: "reduce" });
@@ -127,6 +131,11 @@ try {
   await page.waitForURL("**/about#values");
   await page.locator("aside a.white").click();
   await page.waitForURL("**/contact#inquiry");
+  // The first logo click on a compact header expands navigation in place.
+  if (await page.locator("header.compact").count()) {
+    await page.locator("nav a").first().click();
+    await page.locator("#links").waitFor();
+  }
   await page.locator("nav a").first().click();
   await page.waitForURL(base + "/");
   await page.locator(".home .white").click();
