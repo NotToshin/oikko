@@ -20,11 +20,11 @@ try {
     "career",
     "contact",
   ];
-  for (const width of [1440, 1280, 1024, 768, 375, 320]) {
+  for (const width of [1920, 1440, 1280, 1024, 768, 430, 390, 360, 375, 320]) {
     await page.setViewportSize({ width, height: 900 });
     for (const path of routes) {
       assert.equal((await page.goto(base + "/" + path)).status(), 200);
-      if (path === "contact") await page.waitForSelector("form");
+      if (path === "contact") await page.waitForSelector("form:not([inert])");
       const check = await page.evaluate(async () => {
         await Promise.all(
           [...document.images].map((img) => {
@@ -46,8 +46,10 @@ try {
         ];
       });
       if (path === "how-it-works") {
-        const label = page.getByText("Withdrawal Process", {exact:true});
-        assert.ok(await label.evaluate((el) => el.scrollHeight <= el.clientHeight + 2));
+        const label = page.getByText("Withdrawal Process", { exact: true });
+        assert.ok(
+          await label.evaluate((el) => el.scrollHeight <= el.clientHeight + 2),
+        );
       }
       if (check[1] > width)
         errors.add(path + " overflows " + width + " to " + check[1]);
@@ -67,7 +69,13 @@ try {
         await sharp(await page.screenshot({ fullPage: true }))
           .resize(width === 1440 ? 330 : 140)
           .png()
-          .toFile(".next/" + (path || "home") + width + ".png");
+          .toFile(
+            ".next/" +
+              (process.env.QA_PREFIX || "") +
+              (path || "home") +
+              width +
+              ".png",
+          );
       }
     }
   }
@@ -81,7 +89,7 @@ try {
   );
   await page.locator("footer a[href='/career']").click();
   await page.locator(".jobs a").first().click();
-  await page.waitForSelector("form");
+  await page.waitForSelector("form:not([inert])");
   assert.match(await page.locator("[name=subject]").inputValue(), /Analyst/);
   assert.equal(
     await page.locator("form").evaluate((f) => f.checkValidity()),
@@ -141,4 +149,3 @@ try {
 } finally {
   await browser.close();
 }
-

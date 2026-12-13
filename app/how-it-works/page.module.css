@@ -62,8 +62,10 @@
   border-radius: 5px;
   background: var(--line);
 }
-.steps button:hover span {
-  background: #d6f0e6;
+@media (hover:hover) and (pointer:fine) {
+  .steps button:hover span {
+    background: #d6f0e6;
+  }
 }
 .steps button[aria-expanded="true"] span {
   background: var(--green);

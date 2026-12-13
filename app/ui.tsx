@@ -38,11 +38,12 @@ export function Hero({
     <div className={home ? "hero home" : wide ? "hero wide" : "hero"}>
       <div className="wrap">
         <h1>
-          {title}
-          <br />
-          {home && "Through "}
-          {prefix}
-          <em>{accent}</em>
+          <span>{title}</span>{" "}
+          <span className={home ? "type-line" : undefined}>
+            {home && "Through "}
+            {prefix}
+            <em>{accent}</em>
+          </span>
         </h1>
         <p>{children}</p>
         {home && (

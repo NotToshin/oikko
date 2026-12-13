@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { Heading, Hero } from "../ui";
 import { meta, phone, address, email } from "../site";
-import Form from "./form";
+import Form, { InquiryFields } from "./form";
 import { Save } from "lucide-react";
 export const metadata = meta(
   "/contact",
@@ -24,7 +24,7 @@ export default function Contact() {
           How Can <em>We Help You?</em>
         </Heading>
         <div id="inquiry">
-          <Suspense fallback={<p>Loading inquiry form…</p>}>
+          <Suspense fallback={<InquiryFields loading />}>
             <Form />
           </Suspense>
         </div>

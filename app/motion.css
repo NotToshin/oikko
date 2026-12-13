@@ -1,0 +1,423 @@
+:root {
+  --ease-out: cubic-bezier(0.2, 0.75, 0.22, 1);
+  --micro: 170ms;
+  --action: 240ms;
+  --panel: 310ms;
+  --reveal: 600ms;
+  --picture: 840ms;
+  --stagger: 80ms;
+  --rise: 24px;
+}
+@media (max-width: 960px) {
+  :root {
+    --rise: 14px;
+    --stagger: 55ms;
+    --reveal: 460ms;
+    --picture: 600ms;
+    --panel: 240ms;
+  }
+}
+.hero h1 > span {
+  display: block;
+}
+.type-line {
+  position: relative;
+}
+.type-line:has(.type-copy),
+.home .type-line:has(.type-copy) > em {
+  color: transparent;
+}
+.type-copy {
+  position: absolute;
+  inset: 0;
+  color: white;
+  pointer-events: none;
+  user-select: none;
+}
+.type-copy > span {
+  display: inline-block;
+}
+.type-copy em {
+  white-space: pre-line;
+}
+.writing {
+  position: relative;
+}
+.writing::after {
+  content: "";
+  position: absolute;
+  height: 0.85em;
+  width: 2px;
+  bottom: 0.14em;
+  background: currentColor;
+  margin-left: 0.06em;
+}
+.intro-label {
+  white-space: nowrap;
+}
+.introduction .writing::after {
+  background: var(--green);
+  height: 0.95em;
+  width: 0.045em;
+  margin-left: 0.015em;
+}
+.menu[data-morph] svg:first-child {
+  opacity: 1;
+  rotate: none;
+}
+.menu[data-morph] svg:last-child {
+  opacity: 0;
+}
+.menu {
+  position: relative;
+}
+.menu svg:last-child {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  opacity: 0;
+  rotate: -45deg;
+}
+.menu[aria-expanded="true"] svg:first-child {
+  opacity: 0;
+  rotate: 45deg;
+}
+.menu[aria-expanded="true"] svg:last-child {
+  opacity: 1;
+  rotate: 0deg;
+}
+@media (max-width: 960px) {
+  #links.open {
+    max-height: calc(100dvh - 120px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+.submit-label {
+  display: grid;
+}
+.submit-label > span {
+  grid-area: 1/1;
+}
+.submit-label > [aria-hidden] {
+  visibility: hidden;
+}
+form :disabled {
+  opacity: 0.68;
+  cursor: wait;
+}
+form :is(input, textarea, select):user-valid {
+  border-color: var(--green);
+}
+form :is(input, textarea, select):user-invalid {
+  border-color: #cd231f;
+  outline-color: #cd231f;
+}
+form [role="status"]:not(:empty) {
+  color: #ae201c;
+}
+form [data-success="true"]:not(:empty) {
+  color: var(--green);
+}
+@media (hover: hover) and (pointer: fine) {
+  #links a,
+  footer a:not(:has(img)),
+  .contact a {
+    background: linear-gradient(currentColor, currentColor) left bottom / 0 1px
+      no-repeat;
+    width: fit-content;
+  }
+  #links a:hover,
+  footer a:not(:has(img)):hover,
+  .contact a:hover {
+    background-size: 100% 1px;
+    text-decoration: none;
+  }
+  .btn:not(:disabled):hover,
+  .controls button:hover {
+    filter: brightness(0.94);
+    text-decoration: none;
+    box-shadow: 0 5px 15px #042d2321;
+  }
+  form :is(input, textarea, select):not(:focus, :user-invalid):hover {
+    border-color: var(--copy);
+  }
+  .news > div:has(summary:hover) h3,
+  .contact a:hover {
+    color: var(--green);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0.58;
+    translate: 0 var(--rise);
+  }
+}
+@keyframes enter-page {
+  from {
+    opacity: 0.88;
+  }
+}
+@keyframes heading-line {
+  from {
+    clip-path: inset(0 -8% 80%);
+    translate: 0 var(--rise);
+    opacity: 0.5;
+  }
+  to {
+    clip-path: inset(-15% -8% -18%);
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0.74;
+    scale: 1.035;
+    translate: 0 var(--rise);
+  }
+}
+@keyframes unveil {
+  from {
+    clip-path: inset(0 0 24%);
+    opacity: 0.74;
+    scale: 1.035;
+  }
+  to {
+    clip-path: inset(0);
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes icon-in {
+  from {
+    scale: 0.88;
+    opacity: 0.7;
+  }
+}
+@keyframes draw {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes draw-down {
+  from {
+    scale: 1 0;
+  }
+}
+@keyframes dashboard-drift {
+  to {
+    transform: translateY(16px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero {
+    animation: enter-page var(--panel) var(--ease-out);
+  }
+  .hero h1 > span {
+    animation: heading-line var(--reveal) var(--ease-out) backwards;
+  }
+  .hero h1 > span + span {
+    animation-delay: var(--stagger);
+  }
+  .hero p,
+  .hero .actions {
+    --rise: 10px;
+    animation: appear var(--reveal) var(--ease-out) calc(2 * var(--stagger))
+      backwards;
+  }
+  .home h1 > span:first-child {
+    animation-delay: var(--stagger);
+  }
+  .home h1 > span + span {
+    animation-delay: calc(2 * var(--stagger));
+  }
+  .home p {
+    animation-delay: calc(4 * var(--stagger));
+  }
+  .home .actions {
+    animation-delay: calc(5 * var(--stagger));
+  }
+  .dashboard {
+    animation: settle var(--picture) var(--ease-out) calc(3 * var(--stagger))
+      backwards;
+  }
+  [data-enter] {
+    --delay: calc(var(--order) * var(--stagger));
+    animation: appear var(--reveal) var(--ease-out) var(--delay) backwards;
+  }
+  :is(.heading, aside) p[data-enter],
+  .questions[data-enter],
+  .contact [data-enter] {
+    --rise: 10px;
+  }
+  img[data-enter],
+  [data-illustration][data-enter] {
+    animation-name: unveil;
+    animation-duration: var(--picture);
+  }
+  [data-enter] > .icon {
+    animation: icon-in var(--panel) var(--ease-out)
+      calc(var(--delay) + var(--stagger)) backwards;
+  }
+  /* Keep the original timeline running so blur cannot replay an entrance. */
+  :is([data-enter], .hero .actions):focus-within,
+  #links.open a:focus {
+    opacity: 1 !important;
+    translate: none !important;
+  }
+  [data-journey]:has(> [data-enter])::before,
+  [data-journey] button[aria-expanded="true"]::after {
+    transform-origin: top;
+    animation: draw-down var(--reveal) var(--ease-out);
+  }
+  [data-timeline] li[data-enter]::before {
+    transform-origin: left;
+    animation: draw var(--reveal) var(--ease-out) var(--delay) backwards;
+  }
+  [data-journey] button span {
+    transition:
+      background-color var(--action),
+      color var(--action);
+  }
+  [data-journey] p:not([hidden]),
+  [data-framed] img,
+  form [role="status"]:not(:empty) {
+    --rise: 8px;
+    animation: appear var(--action) var(--ease-out);
+  }
+  .menu svg,
+  summary::after {
+    transition:
+      rotate var(--action) var(--ease-out),
+      opacity var(--micro);
+  }
+  #links a,
+  footer a,
+  .contact a {
+    transition:
+      background-size var(--action) var(--ease-out),
+      color var(--micro);
+  }
+  .btn,
+  .controls button {
+    transition:
+      scale var(--micro),
+      filter var(--action),
+      box-shadow var(--action);
+  }
+  .btn svg,
+  .controls svg,
+  .contact .icon {
+    transition: translate var(--action) var(--ease-out);
+  }
+  :is(.btn, .controls button, .menu):not(:disabled):active {
+    scale: 0.98;
+  }
+  .jobs article,
+  .news > div,
+  .intro article:has(.btn) {
+    transition:
+      transform var(--panel) var(--ease-out),
+      box-shadow var(--panel);
+  }
+  .news h3,
+  form :is(input, textarea, select) {
+    transition:
+      color var(--micro),
+      border-color var(--micro),
+      outline-color var(--micro);
+  }
+  .news summary {
+    transition: translate var(--action);
+  }
+  details {
+    transition: min-height var(--panel) var(--ease-out);
+    min-height: 0;
+  }
+  details[open] summary::after {
+    rotate: 180deg;
+  }
+  @supports (interpolate-size: allow-keywords) and
+    selector(details::details-content) {
+    details::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      opacity: 0;
+      transition:
+        block-size var(--panel) var(--ease-out),
+        opacity var(--action),
+        content-visibility var(--panel) allow-discrete;
+    }
+    details[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .controls button:first-child:hover svg {
+    translate: -3px;
+  }
+  .controls button:last-child:hover svg,
+  .news summary:hover {
+    translate: 3px;
+  }
+  .contact article:has(a:hover) .icon {
+    translate: 0 -3px;
+  }
+  .jobs article:has(a:hover),
+  .intro article:has(a:hover),
+  .news > div:has(summary:hover) {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px #042d2312;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 960px) {
+  #links.open {
+    --rise: -10px;
+    animation: appear var(--action) var(--ease-out);
+  }
+  #links.open a {
+    --rise: 6px;
+    animation: appear var(--action) var(--ease-out) backwards;
+  }
+  #links.open a:nth-child(2) {
+    animation-delay: 50ms;
+  }
+  #links.open a:nth-child(3) {
+    animation-delay: 100ms;
+  }
+  #links.open a:nth-child(4) {
+    animation-delay: 150ms;
+  }
+  #links.open a:nth-child(5) {
+    animation-delay: 200ms;
+  }
+  #links.open a:nth-child(6) {
+    animation-delay: 250ms;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 740px) {
+  [data-timeline] li[data-enter]::before {
+    transform-origin: top;
+    animation-name: draw-down;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 1101px) and (hover: hover) and (pointer: fine) {
+  @supports (animation-timeline: scroll(root)) {
+    .home {
+      overflow: clip;
+    }
+    .dashboard {
+      animation:
+        settle var(--picture) var(--ease-out) 240ms backwards,
+        dashboard-drift linear;
+      animation-timeline: auto, scroll(root);
+      animation-range:
+        normal,
+        0px 900px;
+    }
+  }
+}

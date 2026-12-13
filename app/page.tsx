@@ -19,11 +19,13 @@ export default function Home() {
         enterprises and long-term economic growth.
       </Hero>
       <section className="wrap introduction">
-        <span className="tag">Introduction</span>
+        <span className="tag">
+          <span className="intro-label">Introduction</span>
+        </span>
         <h2>
           OIKKO is a member-based investment platform that brings people,
           collective savings, and business opportunities together.{" "}
-          <span>
+          <span className="intro-muted">
             Through organized participation, transparent financial practices,
             and responsible business principles, we aim to turn individual
             contributions into greater possibilities for everyone.

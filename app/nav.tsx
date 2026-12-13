@@ -2,13 +2,30 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { links, membership } from "./site";
 export default function Nav() {
   const toggle = useRef<HTMLButtonElement>(null);
   const path = usePathname(),
     [open, set] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const close = () => set(false);
+    const outside = (event: PointerEvent) => {
+      if (!toggle.current?.closest("nav")?.contains(event.target as Node))
+        close();
+    };
+    const desktop = matchMedia("(min-width: 961px)");
+    desktop.addEventListener("change", close);
+    document.addEventListener("pointerdown", outside);
+    window.addEventListener("popstate", close);
+    return () => {
+      desktop.removeEventListener("change", close);
+      document.removeEventListener("pointerdown", outside);
+      window.removeEventListener("popstate", close);
+    };
+  }, [open]);
   return (
     <header
       onBlur={(e) => {
@@ -42,7 +59,8 @@ export default function Nav() {
           aria-label="Toggle navigation"
           onClick={() => set(!open)}
         >
-          {open ? <X /> : <Menu />}
+          <Menu />
+          <X />
         </button>
         <div id="links" className={open ? "open" : ""}>
           {links.map(([label, url]) => (

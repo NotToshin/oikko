@@ -1,7 +1,10 @@
 "use client";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
+import { Flip } from "gsap/Flip";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
+gsap.registerPlugin(Flip);
 const sectors = [
   ["Garments & Textiles", "Exploring textile production and manufacturing."],
   [
@@ -20,6 +23,34 @@ const sectors = [
 ];
 export default function Carousel() {
   const [start, set] = useState(1);
+  const grid = useRef<HTMLDivElement>(null);
+  const before = useRef<Flip.FlipState | null>(null);
+  const move = (direction: number) => {
+    if (
+      grid.current &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      const cards = Array.from(grid.current.children);
+      Flip.killFlipsOf(cards, true);
+      // The card wrapping around the edge must not travel across the row.
+      before.current = Flip.getState(
+        direction > 0 ? cards.slice(1) : cards.slice(0, -1),
+      );
+    }
+    set((previous) => (previous + direction + sectors.length) % sectors.length);
+  };
+  useLayoutEffect(() => {
+    if (!before.current) return;
+    const animation = Flip.from(before.current, {
+      duration: 0.46,
+      ease: "power3.out",
+      scale: true,
+    });
+    before.current = null;
+    return () => {
+      animation.progress(1).kill();
+    };
+  }, [start]);
   return (
     <>
       <div className="controls">
@@ -27,13 +58,13 @@ export default function Carousel() {
           <button
             key={d}
             aria-label={d === 1 ? "Next sector" : "Previous sector"}
-            onClick={() => set((start + d + 5) % 5)}
+            onClick={() => move(d)}
           >
             {d === 1 ? <ChevronRight /> : <ChevronLeft />}
           </button>
         ))}
       </div>
-      <div className="sectors" aria-live="polite">
+      <div ref={grid} className="sectors">
         {[-1, 0, 1, 2, 3].map((offset) => {
           const i = (start + offset + 5) % 5;
           return (
@@ -50,6 +81,9 @@ export default function Carousel() {
           );
         })}
       </div>
+      <span className="sr-only" aria-live="polite">
+        {sectors[start][0]}
+      </span>
     </>
   );
 }

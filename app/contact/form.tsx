@@ -5,13 +5,27 @@ import { ArrowUpRight } from "lucide-react";
 import { types, email } from "../site";
 export default function Form() {
   const job = useSearchParams().get("job")?.slice(0, 100);
+  return <InquiryFields job={job} />;
+}
+
+export function InquiryFields({
+  job,
+  loading = false,
+}: {
+  job?: string;
+  loading?: boolean;
+}) {
   const [busy, setBusy] = useState(false),
     [notice, setNotice] = useState("");
   return (
     <form
       key={job}
+      aria-busy={busy || loading}
+      inert={loading}
+      onInvalid={() => setNotice("")}
       onSubmit={async (e) => {
         e.preventDefault();
+        if (busy) return;
         const form = e.currentTarget;
         setBusy(true);
         setNotice("");
@@ -103,11 +117,16 @@ export default function Form() {
           placeholder="Tell us how we can help..."
         />
       </label>
-      <button className="btn green" disabled={busy}>
-        {busy ? "Sending…" : "Submit Inquiry"}
+      <button className="btn green" disabled={busy || loading}>
+        <span className="submit-label">
+          <span aria-hidden="true">Submit Inquiry</span>
+          <span>{busy ? "Sending…" : "Submit Inquiry"}</span>
+        </span>
         <ArrowUpRight />
       </button>
-      <div role="status">{notice}</div>
+      <div role="status" data-success={notice.startsWith("Your inquiry")}>
+        {notice}
+      </div>
     </form>
   );
 }

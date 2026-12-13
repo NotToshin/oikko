@@ -68,7 +68,7 @@ export default function Journey() {
   const { src, alt, width, height, framed } = steps[current];
   return (
     <div className={styles.journey}>
-      <div className={styles.steps}>
+      <div className={styles.steps} data-journey="">
         {steps.map(({ title, detail }, i) => (
           <div key={title}>
             <button

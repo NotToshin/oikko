@@ -73,7 +73,7 @@ export default function HowItWorks() {
         />
       </section>
       <section className={"wrap " + styles.monthly}>
-        <div className={styles.phone}>
+        <div className={styles.phone} data-illustration="">
           <Image
             src="/art/contribute.webp"
             width={350}
@@ -123,7 +123,7 @@ export default function HowItWorks() {
             ethical business principles and risk-conscious capital management.
           </p>
         </div>
-        <div className={styles.phone}>
+        <div className={styles.phone} data-illustration="">
           <Image
             src="/art/deposits.webp"
             width={350}
@@ -175,7 +175,7 @@ export default function HowItWorks() {
             .
           </div>
         </div>
-        <ol>
+        <ol data-timeline="">
           {[
             "Submit Request",
             "Review Eligibility",
