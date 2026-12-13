@@ -1,0 +1,135 @@
+import { Cards, Heading, Hero, Model } from "../ui";
+import { meta } from "../site";
+import Carousel from "./carousel";
+export const metadata = meta(
+  "/investments",
+  "Investments",
+  "Explore OIKKO’s proposed investment model, business sectors, potential benefits and risk of capital loss.",
+);
+export default function Investments() {
+  return (
+    <>
+      <Hero
+        wide
+        prefix="Create "
+        title="Invest Together."
+        accent="Greater Possibilities."
+      >
+        Discover a collective approach to investment that combines individual
+        contributions, ethical business principles and productive economic
+        opportunities to build long-term value.
+      </Hero>
+      <section className="wrap center">
+        <Heading
+          label="Our Investment Model"
+          desc="OIKKO’s model harnesses individual savings to build collective capital. With 5,000 members contributing ৳5,000 monthly, it aims to invest in lawful businesses. Returns are partnership-based, reflecting actual business performance."
+        >
+          Small Contributions. Collective Capital.
+          <br />
+          <em>Meaningful Opportunities.</em>
+        </Heading>
+        <Model />
+      </section>
+      <section className="wrap center">
+        <Heading
+          label="Explore the Possibilities"
+          desc="OIKKO pools capital to fund businesses that drive economic value and support entrepreneurs. By linking investments with a strong customer and distribution network, it creates opportunities for investors and business owners alike."
+        >
+          Connecting Capital with{" "}
+          <em>
+            Productive
+            <br /> Business Opportunities.
+          </em>
+        </Heading>
+        <Cards
+          items={[
+            [
+              "Own Brand Development",
+              "Explore opportunities to develop and grow member-supported brands and products.",
+            ],
+            [
+              "Manufacturing & Production",
+              "Support productive business activities that create goods, employment and economic value.",
+            ],
+            [
+              "Distribution Networks",
+              "Build organized channels connecting producers, distributors and customers.",
+            ],
+            [
+              "Digital Business Platforms",
+              "Explore technology-driven businesses and digital service opportunities.",
+            ],
+            [
+              "Entrepreneurial Ventures",
+              "Create opportunities for members to participate in new business initiatives.",
+            ],
+            [
+              "Commercial Projects",
+              "Explore sustainable business, property and development projects.",
+            ],
+          ]}
+        />
+      </section>
+      <section className="wrap industries">
+        <div className="pair">
+          <Heading label="Our Potential Business Sectors">
+            Diverse Industries.
+            <br />
+            <em>Shared Opportunities.</em>
+          </Heading>
+          <p>
+            Our long-term vision is to explore productive industries that
+            address everyday consumer needs, support sustainable businesses and
+            create meaningful opportunities within the OIKKO community.
+          </p>
+        </div>
+        <Carousel />
+      </section>
+      <section className="wrap center">
+        <Heading
+          label="Investment Benefits & Risks"
+          desc="Make informed investment decisions by understanding the potential benefits of collective growth and the associated risks of business participation."
+        >
+          Explore the Opportunities.
+          <br />
+          <em>Understand the Risks.</em>
+        </Heading>
+        <div className="comparison">
+          {[
+            [
+              "Benefits",
+              "Greater capital through collective savings.",
+              "Shariah-oriented investment opportunities.",
+              "Access to potential business and entrepreneurial opportunities.",
+              "A target network of 5,000 potential customers.",
+              "Greater collective purchasing power.",
+              "Planned digital investment tracking and reporting.",
+              "Business networking and partnership opportunities.",
+              "Long-term value creation through reinvestment.",
+            ],
+            [
+              "Risks",
+              "No fixed or guaranteed financial returns.",
+              "Possibility of partial or total capital loss.",
+              "Uncertainty in business performance.",
+              "Exposure to market and economic fluctuations.",
+              "Limited access to invested capital.",
+              "Potential operational and management challenges.",
+              "Variability in profit and loss distribution.",
+              "Withdrawal limitations based on investment terms.",
+            ],
+          ].map(([title, ...items]) => (
+            <div key={title}>
+              <h3>{title}</h3>
+              <ul>
+                {items.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}
