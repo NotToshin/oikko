@@ -1,8 +1,8 @@
 import { meta, PageSchema } from "../seo";
 import { T } from "../language";
 import { Suspense } from "react";
-import { Heading, Hero } from "../ui";
-import { phone, phoneHref, address, email } from "../site";
+import { Heading, Hero, OfficeAddress } from "../ui";
+import { phone, phoneHref, email } from "../site";
 import Form, { InquiryFields } from "./form";
 import { CardArt } from "../card-art";
 export const metadata = meta("/contact");
@@ -34,7 +34,7 @@ export default function Contact() {
         </div>
         <div className="tiles two contact">
           {[
-            ["Visit Our Office", address],
+            ["Visit Our Office", <OfficeAddress key="office" />],
             [
               "Call Our Team",
               <a key="phone" href={phoneHref}>

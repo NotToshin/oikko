@@ -5,8 +5,22 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { CardArt } from "./card-art";
-import { membership } from "./site";
+import { address, membership } from "./site";
 type Node = React.ReactNode;
+
+export function OfficeAddress() {
+  return (
+    <a
+      href="https://share.google/KDciAlE6158VVwa33"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="underline underline-offset-4"
+    >
+      <T>{address}</T>
+    </a>
+  );
+}
+
 export function Button({
   href,
   children,

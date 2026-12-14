@@ -8,9 +8,8 @@ import Image from "next/image";
 import Nav from "./nav";
 import { StoreBadges, SocialIcons } from "./footer-channels";
 import { JsonLd } from "./seo";
-import { Button } from "./ui";
+import { Button, OfficeAddress } from "./ui";
 import {
-  address,
   streetAddress,
   email,
   membership,
@@ -195,7 +194,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                       <T>Contact</T>
                     </h3>
                     <address>
-                      <T>{address}</T>
+                      <OfficeAddress />
                     </address>
                     <a href={phoneHref}>{phone}</a>
                     <a href={"mailto:" + email}>{email}</a>
