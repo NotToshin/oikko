@@ -136,7 +136,6 @@ form [data-success="true"]:not(:empty) {
   form :is(input, textarea, select):not(:focus, :user-invalid):hover {
     border-color: var(--copy);
   }
-  .news > div:has(summary:hover) h3,
   .contact a:hover {
     color: var(--green);
   }
@@ -284,21 +283,16 @@ form [data-success="true"]:not(:empty) {
     scale: 0.98;
   }
   .jobs article,
-  .news > div,
   .intro article:has(.btn) {
     transition:
       transform var(--panel) var(--ease-out),
       box-shadow var(--panel);
   }
-  .news h3,
   form :is(input, textarea, select) {
     transition:
       color var(--micro),
       border-color var(--micro),
       outline-color var(--micro);
-  }
-  .news summary {
-    transition: translate var(--action);
   }
   details {
     transition: min-height var(--panel) var(--ease-out);
@@ -329,16 +323,14 @@ form [data-success="true"]:not(:empty) {
   .controls button:first-child:hover svg {
     translate: -3px;
   }
-  .controls button:last-child:hover svg,
-  .news summary:hover {
+  .controls button:last-child:hover svg {
     translate: 3px;
   }
   .contact article:has(a:hover) .icon {
     translate: 0 -3px;
   }
   .jobs article:has(a:hover),
-  .intro article:has(a:hover),
-  .news > div:has(summary:hover) {
+  .intro article:has(a:hover) {
     transform: translateY(-4px);
     box-shadow: 0 10px 24px #042d2312;
   }

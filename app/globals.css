@@ -499,17 +499,27 @@ details a {
   font-size: 48px;
   color: #111;
 }
+.news > div {
+  display: flex;
+  flex-direction: column;
+}
 .news h3 {
   margin-top: 6px;
 }
 .news details {
+  margin-top: auto;
   background: white;
   padding: 16px 0;
 }
 .news summary {
+  width: fit-content;
+  text-underline-offset: 5px;
   font-size: 14px;
   color: var(--green);
   justify-content: start;
+}
+.news summary:is(:hover, :focus-visible) {
+  text-decoration: underline;
 }
 .news summary:after {
   display: none;
