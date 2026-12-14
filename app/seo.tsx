@@ -19,7 +19,7 @@ export const pages = {
   "/": {
     name: "Home",
     title: "Collective Savings & Investment in Bangladesh",
-    description: "OIKKO (ঐক্য) brings member savings together to support businesses in Bangladesh. Learn how contributions work, what members can track and what risks to consider.",
+    description: "Explore collective savings in Bangladesh with OIKKO (ঐক্য). Learn about monthly contributions, business investments and risks.",
     images: ["member-overview", "chart"],
     type: "WebPage",
   },

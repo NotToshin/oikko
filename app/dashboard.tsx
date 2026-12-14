@@ -91,7 +91,7 @@ export default function Dashboard() {
               : "Join OIKKO today to track your savings, follow your investments and view your statements in one place."}
           </p>
           <a className="btn" href={membership}>
-            {bn ? "সদস্য হোন" : "Become a Member"}
+            {bn ? "নিজের ড্যাশবোর্ড পেতে আবেদন করুন" : "Apply for dashboard access"}
             <ArrowUpRight />
           </a>
         </div>

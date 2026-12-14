@@ -114,7 +114,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     </p>
                     <div className="actions">
                       <Button href={membership}>
-                        <T>Become a Member</T>
+                        <T>Start your application</T>
                       </Button>
                       <Button href="/contact#inquiry" tone="white">
                         <T>Talk to Our Team</T>
@@ -138,7 +138,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                         src="/art/logo-header.svg"
                         width={174}
                         height={60}
-                        alt="OIKKO home"
+                        alt="Back to OIKKO home"
                       />
                     </Link>
                     <p>
@@ -155,19 +155,19 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                       <T>Platform</T>
                     </h3>
                     <Link href="/how-it-works">
-                      <T>How It Works</T>
+                      <T>Membership steps</T>
                     </Link>
                     <Link href="/investments">
-                      <T>Investments</T>
+                      <T>Investment model</T>
                     </Link>
                     <Link href="/resources">
-                      <T>Resources</T>
+                      <T>Investor guides</T>
                     </Link>
                     <Link href="/resources/biniyog">
                       <T>Biniyog in Bangladesh</T>
                     </Link>
                     <a href={membership}>
-                      <T>Become a Member</T>
+                      <T>Join OIKKO</T>
                     </a>
                   </div>
                   <div>
@@ -175,10 +175,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                       <T>Company</T>
                     </h3>
                     <Link href="/about">
-                      <T>About Us</T>
+                      <T>About OIKKO</T>
                     </Link>
                     <Link href="/career">
-                      <T>Career</T>
+                      <T>Job openings</T>
                     </Link>
                     <h3>
                       <T>Legal</T>
@@ -200,7 +200,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     <a href={phoneHref}>{phone}</a>
                     <a href={"mailto:" + email}>{email}</a>
                     <Link href="/contact">
-                      <T>Contact Us</T>
+                      <T>Send an inquiry</T>
                     </Link>
                     <SocialIcons />
                   </div>

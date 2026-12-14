@@ -14,9 +14,7 @@ export default function Home() {
         accent="Collective Savings"
       >
         <T>
-          OIKKO is a member-based initiative focused on organizing individual
-          savings into collective capital to support productive business
-          enterprises and long-term economic growth.
+          OIKKO members are building greater opportunities for businesses in Bangladesh through collective savings.
         </T>
       </Hero>
       <section className="wrap introduction">
@@ -59,11 +57,10 @@ export default function Home() {
             <h3>
               <T>Built on Trust</T>
             </h3>
-            <Image src="/art/trust.webp" width={185} height={57} alt="" />
+            <Image src="/art/trust.webp" width={185} height={57} alt="Check mark, handshake and group of members" />
             <strong>
               <T>
-                “Collective growth begins with transparency, responsible
-                business, and trust among members.”
+                “We grow together through trust and transparency.”
               </T>
             </strong>
           </article>
@@ -79,7 +76,7 @@ export default function Home() {
               </T>
             </p>
             <Button tone="green" href="/contact">
-              <T>Contact Us</T>
+              <T>Get in touch</T>
             </Button>
           </article>
         </div>

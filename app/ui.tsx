@@ -67,7 +67,7 @@ export function Hero({
           <>
             <div className="actions justify-center">
               <Button href={membership}>
-                <T>Become a Member</T>
+                <T>Apply for membership</T>
               </Button>
               <Button href="/how-it-works" tone="white">
                 <T>Discover How It Works</T>
@@ -130,26 +130,29 @@ export function Model() {
       {[
         [
           "pool",
+          "Savings icon with interlocking circles",
           "Save & Pool",
           "Start with a monthly contribution of ৳1,000 and combine your savings with others to build collective capital.",
         ],
         [
           "invest",
+          "Banknote representing pooled business capital",
           "Invest Together",
           "Pooled capital is intended for investment in carefully selected, lawful and productive business opportunities.",
         ],
         [
           "grow",
+          "Line chart illustrating changes in investment value",
           "Grow & Reinvest",
           "Participate in collective business growth and create new opportunities by reinvesting earned profits.",
         ],
-      ].map(([img, title, body]) => (
+      ].map(([img, alt, title, body]) => (
         <article key={img}>
           <Image
             width={414}
             height={252}
             src={"/art/" + img + ".webp"}
-            alt=""
+            alt={alt}
           />
           <h3>
             <T>{title}</T>
