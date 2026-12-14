@@ -14,6 +14,9 @@ export default function Nav() {
     [open, set] = useState(false);
   const expanded = useRef(false);
   const [compact, setCompact] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [keyboardFocus, setKeyboardFocus] = useState(false);
+  const collapsed = compact && !hovered && !keyboardFocus;
   const header = useRef<HTMLElement>(null);
   useEffect(() => {
     const node = header.current!;
@@ -26,8 +29,8 @@ export default function Nav() {
       if (scrollY <= 32) expanded.current = false;
       const compact =
         !expanded.current &&
-        scrollY > (node.classList.contains("compact") ? 32 : 90);
-      if (compact && !node.classList.contains("compact")) set(false);
+        scrollY > (node.hasAttribute("data-scrolled") ? 32 : 90);
+      if (compact && !node.hasAttribute("data-scrolled")) set(false);
       setCompact(compact);
     };
     const resize = new ResizeObserver(update);
@@ -59,9 +62,22 @@ export default function Nav() {
   return (
     <header
       ref={header}
-      className={compact ? "compact" : undefined}
+      className={collapsed ? "compact" : undefined}
+      data-scrolled={compact || undefined}
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse" && matchMedia("(min-width: 961px)").matches)
+          setHovered(true);
+      }}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={(event) => {
+        if (event.target.matches(":focus-visible") && matchMedia("(min-width: 961px)").matches)
+          setKeyboardFocus(true);
+      }}
       onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) set(false);
+        if (!e.currentTarget.contains(e.relatedTarget)) {
+          setKeyboardFocus(false);
+          set(false);
+        }
       }}
       onKeyDown={(e) => {
         if (e.key === "Escape" && open) {
@@ -74,9 +90,9 @@ export default function Nav() {
         <Link
           prefetch={false}
           href="/"
-          aria-label={compact ? translate("Toggle navigation") : undefined}
+          aria-label={collapsed ? translate("Toggle navigation") : undefined}
           onClick={(event) => {
-            if (compact) {
+            if (collapsed) {
               event.preventDefault();
               expanded.current = true;
               setCompact(false);

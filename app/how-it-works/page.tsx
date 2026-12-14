@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Button, Cards, Heading, Hero } from "../ui";
 import { membership, meta } from "../site";
 import Journey from "./journey";
+import Withdrawal from "./withdrawal";
 import styles from "./page.module.css";
 
 export const metadata = meta(
@@ -221,19 +222,7 @@ export default function HowItWorks() {
             .
           </div>
         </div>
-        <ol data-timeline="">
-          {[
-            "Submit Request",
-            "Review Eligibility",
-            "Process Request",
-            "Receive Funds",
-          ].map((step, i) => (
-            <li key={step}>
-              <T>{step}</T>
-              <span aria-hidden="true">{i + 1}</span>
-            </li>
-          ))}
-        </ol>
+        <Withdrawal />
       </section>
     </>
   );

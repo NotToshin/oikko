@@ -18,7 +18,6 @@ const targets = [
   ".mission > img",
   ".questions",
   "[data-journey] > div",
-  "[data-timeline] > li",
   "[data-illustration]",
   "aside h2",
   "aside p",

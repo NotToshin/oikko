@@ -42,8 +42,19 @@ header {
   pointer-events: none;
   transition: top 0.65s var(--ease-out);
 }
-header.compact {
+header[data-scrolled] {
   top: 10px;
+}
+/* Bridge the small gap between the expanded bar and the language switch. */
+@media (min-width: 961px) {
+  header[data-scrolled]:not(.compact) nav::after {
+    content: "";
+    position: absolute;
+    left: 100%;
+    top: 0;
+    width: 12px;
+    height: 100%;
+  }
 }
 header nav.wrap {
   margin: 0;

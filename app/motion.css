@@ -182,11 +182,6 @@ form [data-success="true"]:not(:empty) {
     opacity: 0.7;
   }
 }
-@keyframes draw {
-  from {
-    scale: 0 1;
-  }
-}
 @keyframes draw-down {
   from {
     scale: 1 0;
@@ -248,10 +243,6 @@ form [data-success="true"]:not(:empty) {
   [data-journey] button[aria-expanded="true"]::after {
     transform-origin: top;
     animation: draw-down var(--reveal) var(--ease-out);
-  }
-  [data-timeline] li[data-enter]::before {
-    transform-origin: left;
-    animation: draw var(--reveal) var(--ease-out) var(--delay) backwards;
   }
   [data-journey] button span {
     transition:
@@ -375,12 +366,6 @@ form [data-success="true"]:not(:empty) {
   }
   #links.open a:nth-child(6) {
     animation-delay: 250ms;
-  }
-}
-@media (prefers-reduced-motion: no-preference) and (max-width: 740px) {
-  [data-timeline] li[data-enter]::before {
-    transform-origin: top;
-    animation-name: draw-down;
   }
 }
 .home {
