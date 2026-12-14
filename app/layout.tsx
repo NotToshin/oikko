@@ -5,6 +5,7 @@ import { Language, T } from "./language";
 import localFont from "next/font/local";
 import Link from "next/link";
 import Image from "next/image";
+import Script from "next/script";
 import Nav from "./nav";
 import { StoreBadges, SocialIcons } from "./footer-channels";
 import { JsonLd } from "./seo";
@@ -22,6 +23,7 @@ import "./globals.css";
 import "./motion.css";
 import "./effects.css";
 import Motion from "./motion";
+const containerId = "GTM-P6WSTK8Z";
 const inter = localFont({
   src: "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
   weight: "100 900",
@@ -46,6 +48,26 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     >
       {/* Extensions can inject body attributes. Descendants still hydrate normally. */}
       <body suppressHydrationWarning>
+        <noscript>
+          <iframe
+            title="Google Tag Manager"
+            src={`https://www.googletagmanager.com/ns.html?id=${containerId}`}
+            height="0"
+            width="0"
+            hidden
+          />
+        </noscript>
+        <Script id="gtm-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+            window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+          `}
+        </Script>
+        <Script
+          src={`https://www.googletagmanager.com/gtm.js?id=${containerId}`}
+          strategy="afterInteractive"
+        />
         <JsonLd
           data={{
             "@context": "https://schema.org",

@@ -18,6 +18,10 @@ const sections = [
     "Local storage remembers your choice of Bangla or English between visits. Session storage helps the introductory animation play only once per tab session. Clearing site data in your browser resets these preferences.",
   ],
   [
+    "Google Tag Manager",
+    "We use Google Tag Manager to load tags on this site. Your browser contacts Google when the container loads. Depending on their settings, tags may use cookies and collect information about page visits and interactions.",
+  ],
+  [
     "Hosting and email providers",
     "Our hosting provider may process technical details such as your IP address, browser and requested pages to deliver and secure the site. Email providers process message contents and contact details to deliver and store correspondence.",
   ],
