@@ -1,4 +1,8 @@
 {
+  "Download the app": "অ্যাপ ডাউনলোড করুন",
+  "Social media": "সামাজিক যোগাযোগমাধ্যম",
+  "Biniyog in Bangladesh": "বাংলাদেশে বিনিয়োগ",
+  "Read the investment guide": "বিনিয়োগ নির্দেশিকা পড়ুন",
   "Become a Member": "সদস্য হোন",
   "About Us": "আমাদের সম্পর্কে",
   "Investments": "বিনিয়োগ",
@@ -348,5 +352,16 @@
   "A potential customer is not a confirmed sale. When reviewing a project, ask about repeat orders, delivery costs and how much revenue comes from its largest buyer.": "সম্ভাব্য ক্রেতা থাকলেই বিক্রি নিশ্চিত হয় না। প্রকল্প যাচাইয়ের সময় পুনরায় অর্ডার, সরবরাহ ব্যয় ও বৃহত্তম ক্রেতা থেকে আসা আয়ের পরিমাণ জানতে চান।",
   "Director": "পরিচালক",
   "Profile coming soon": "পরিচিতি শিগগিরই প্রকাশ করা হবে",
-  "Read more": "আরও পড়ুন"
+  "Read more": "আরও পড়ুন",
+  "Garment workers sewing fabric on a factory floor": "পোশাক কারখানায় মেশিনে কাপড় সেলাই করছেন কর্মীরা",
+  "Farmers tending rows of vegetables": "সবজির খেতে কাজ করছেন কৃষকেরা",
+  "Cookware and tableware displayed in a household goods store": "গৃহস্থালি পণ্যের দোকানে সাজানো রান্না ও খাবারের বাসন",
+  "Software developers working together in an office": "অফিসে একসঙ্গে কাজ করছেন সফটওয়্যার ডেভেলপাররা",
+  "Assorted tablets and capsules": "বিভিন্ন ধরনের ট্যাবলেট ও ক্যাপসুল",
+  "Membership registration form": "ঐক্যের সদস্য নিবন্ধন ফর্ম",
+  "Review of membership registration details": "নিবন্ধনের তথ্য পর্যালোচনা",
+  "Contribution form": "মাসিক জমার ফর্ম",
+  "Deposit allocation and investment progress": "জমার অর্থ বণ্টন ও বিনিয়োগের অগ্রগতি",
+  "Financial performance dashboard": "বিনিয়োগের আর্থিক ফলাফলের ড্যাশবোর্ড",
+  "Withdrawal eligibility and request history": "উত্তোলনের যোগ্যতা ও আগের আবেদনের তালিকা"
 }

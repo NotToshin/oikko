@@ -1,20 +1,18 @@
+import { meta, PageSchema } from "../seo";
 import { T } from "../language";
 import Image from "next/image";
 import { Button, Cards, Heading, Hero } from "../ui";
-import { membership, meta } from "../site";
+import { membership } from "../site";
 import Journey from "./journey";
 import Withdrawal from "./withdrawal";
 import styles from "./page.module.css";
 
-export const metadata = meta(
-  "/how-it-works",
-  "How Membership and Monthly Contributions Work",
-  "Explore OIKKO’s proposed membership process, monthly contributions, investment allocation, profit and loss sharing and withdrawal requests.",
-);
+export const metadata = meta("/how-it-works");
 
 export default function HowItWorks() {
   return (
     <>
+      <PageSchema path="/how-it-works" />
       <Hero title="Your Journey Towards" accent="Collective Growth.">
         <T>
           Understand how OIKKO’s proposed membership model brings regular

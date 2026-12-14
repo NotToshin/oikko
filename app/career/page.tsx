@@ -1,15 +1,12 @@
+import { meta, PageSchema } from "../seo";
 import { T } from "../language";
 import { MapPin, Clock } from "lucide-react";
 import { Button, Heading, Hero } from "../ui";
-import { meta } from "../site";
-export const metadata = meta(
-  "/career",
-  "Careers in Finance and Business Development in Dhaka",
-  "Explore roles in investment, business development, marketing and member support in Dhaka.",
-);
+export const metadata = meta("/career");
 export default function Career() {
   return (
     <>
+      <PageSchema path="/career" />
       <Hero title="Build Your Career." accent="Be Part of Something Greater.">
         <T>
           Join a purpose-driven team working to transform individual

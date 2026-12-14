@@ -1,15 +1,12 @@
+import { meta, PageSchema } from "../seo";
 import { T } from "../language";
 import Image from "next/image";
 import { Button, Cards, Heading, Hero } from "../ui";
-import { meta } from "../site";
-export const metadata = meta(
-  "/about",
-  "About OIKKO and Our Collective Savings Model",
-  "Learn about OIKKO’s mission, values, leadership and collective savings targets.",
-);
+export const metadata = meta("/about");
 export default function About() {
   return (
     <>
+      <PageSchema path="/about" />
       <Hero title="United by Purpose." accent="Growing Together.">
         <T>
           OIKKO brings individuals, collective capital and business
@@ -92,7 +89,7 @@ export default function About() {
           src="/art/mission.webp"
           width={367}
           height={392}
-          alt="OIKKO mobile preview"
+          alt="OIKKO mobile dashboard showing sample balances, invested capital and withdrawals"
         />
         <div>
           <details open name="mission">

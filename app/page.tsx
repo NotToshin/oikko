@@ -1,16 +1,13 @@
+import { meta, PageSchema } from "./seo";
 import { T } from "./language";
 import { Introduction } from "./motion";
 import { Hero, Heading, FAQ, Button, Model } from "./ui";
 import Image from "next/image";
-import { meta } from "./site";
-export const metadata = meta(
-  "/",
-  "Collective Savings in Bangladesh",
-  "Discover how OIKKO brings individual savings together to support productive businesses in Bangladesh.",
-);
+export const metadata = meta("/");
 export default function Home() {
   return (
     <>
+      <PageSchema path="/" />
       <Hero
         home
         title="Building Greater Opportunities"
@@ -116,7 +113,8 @@ export default function Home() {
             src="/art/chart.webp"
             width={710}
             height={435}
-            alt="Monthly investment and project reporting preview"
+            sizes="(max-width: 740px) 89vw, 710px"
+            alt="OIKKO monthly investment chart and sample project report"
           />
           {/* Masks follow the original chart grid, below the overlapping report. */}
           {[53, 48.5, 45, 39, 62, 63].map((top, i) => (
@@ -135,7 +133,7 @@ export default function Home() {
             width={1440}
             height={1222}
             alt="OIKKO member dashboard on desktop and mobile"
-            unoptimized
+            sizes="(max-width: 740px) 75vw, 500px"
           />
         </div>
         <div>

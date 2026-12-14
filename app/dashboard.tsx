@@ -43,7 +43,7 @@ export default function Dashboard() {
             width={1440}
             height={1222}
             alt={
-              bn ? "ঐক্যের সদস্যের হিসাবের নমুনা" : "OIKKO sample account overview"
+              bn ? "ঐক্যের নমুনা ড্যাশবোর্ডে সদস্যের জমা, বিনিয়োগ ও অপেক্ষমাণ কাজ" : "OIKKO sample dashboard with contributions, investment balances and pending actions"
             }
             unoptimized
             loading="eager"

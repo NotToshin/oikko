@@ -1,0 +1,47 @@
+.guide {
+  max-width: 760px;
+  margin: auto;
+  width: 89%;
+  padding-block: 40px;
+}
+.example {
+  padding: clamp(18px, 4vw, 34px);
+  background: var(--pale);
+  text-align: center;
+  border-radius: var(--radius);
+}
+.example strong {
+  display: block;
+  color: var(--green);
+  font-size: clamp(20px, 5vw, 36px);
+  margin-block: 8px;
+}
+.guide section {
+  padding-block: 36px;
+}
+.guide section + section {
+  border-top: 1px solid var(--line);
+}
+.guide h3 {
+  margin-top: 32px;
+  font-size: clamp(20px, 2vw, 25px);
+}
+.guide p {
+  line-height: 1.75;
+  font-size: 18px;
+  margin-top: 10px;
+}
+.bangla,
+.guide :lang(bn) {
+  font-family: "Noto Sans Bengali Variable", sans-serif;
+  line-height: 1.6;
+  letter-spacing: normal;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  color: var(--green);
+  text-decoration: underline;
+  margin-top: 30px;
+}

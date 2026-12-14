@@ -1,14 +1,12 @@
+import Link from "next/link";
+import { meta, PageSchema } from "../seo";
 import { T } from "../language";
 import { Cards, Heading, Hero, FAQ } from "../ui";
-import { meta } from "../site";
-export const metadata = meta(
-  "/resources",
-  "Investor Guide and Collective Savings FAQs",
-  "Read the investor guide and answers to common questions about OIKKO membership, contributions and risk.",
-);
+export const metadata = meta("/resources");
 export default function Resources() {
   return (
     <>
+      <PageSchema path="/resources" />
       <Hero wide title="Knowledge Builds Confidence." accent="Stay Informed.">
         <T>
           Explore helpful guides, answers to frequently asked questions and
@@ -41,6 +39,11 @@ export default function Resources() {
             </T>
           </p>
         </div>
+        <p>
+          <Link className="underline" href="/resources/biniyog">
+            <T>Read the investment guide</T>
+          </Link>
+        </p>
         <Cards
           items={[
             [

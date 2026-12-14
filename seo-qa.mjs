@@ -17,7 +17,17 @@ const sitemap = await get("/sitemap.xml");
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
   (match) => match[1],
 );
-const routes = ["/", ...links.map(([, route]) => route)];
+const routes = ["/", ...links.map(([, route]) => route), "/resources/biniyog"];
+const imageUrls = new Set(
+  [...sitemap.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map((m) => m[1]),
+);
+assert.ok(imageUrls.has(domain + "/art/member-overview.webp"));
+for (const url of imageUrls) {
+  assert.ok(url.startsWith(domain + "/art/"));
+  const image = await fetch(new URL(new URL(url).pathname, origin), { method: "HEAD" });
+  assert.equal(image.status, 200, url);
+  assert.match(image.headers.get("content-type") ?? "", /^image\//);
+}
 assert.deepEqual(urls.sort(), routes.map((path) => domain + path).sort());
 assert.ok(
   (await get("/robots.txt")).includes("Sitemap: " + domain + "/sitemap.xml"),
@@ -43,9 +53,26 @@ for (const path of routes) {
     path,
   );
   assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/);
-  const graph = JSON.parse(
-    html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1],
-  )["@graph"];
+  const scripts = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
+    .map((match) => JSON.parse(match[1]));
+  const graph = scripts.find((item) => item["@graph"])["@graph"];
+  const page = scripts.find((item) => item["@id"] === domain + path + "#page");
+  assert.equal(page?.url, domain + path);
+  if (path !== "/") {
+    assert.equal(page.breadcrumb.itemListElement.at(-1).item, page.url);
+  }
+  if (path === "/resources/biniyog") {
+    assert.equal(page["@type"], "FAQPage");
+    assert.equal(page.mainEntity.length, 14);
+    for (const question of page.mainEntity) {
+      assert.ok(html.includes("<h3>" + question.name + "</h3>"));
+      assert.ok(html.includes("<p>" + question.acceptedAnswer.text + "</p>"));
+    }
+  }
+  assert.doesNotMatch(html, /<a\b[^>]* href="(?:#)?"/);
+  for (const icon of ["LinkedIn", "Facebook", "Instagram", "YouTube", "WhatsApp"]) {
+    assert.ok(html.includes('aria-label="' + icon + '"'));
+  }
   const org = graph.find((node) => node["@type"] === "Organization");
   assert.equal(org.telephone, internationalPhone);
   assert.equal(org.email, email);

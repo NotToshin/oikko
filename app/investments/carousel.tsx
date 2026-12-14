@@ -8,20 +8,31 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 gsap.registerPlugin(Flip);
 const sectors = [
-  ["Garments & Textiles", "Exploring textile production and manufacturing."],
+  [
+    "Garments & Textiles",
+    "Exploring textile production and manufacturing.",
+    "Garment workers sewing fabric on a factory floor",
+  ],
   [
     "Agriculture & Agricultural Products",
     "Supporting agricultural production, processing and market development.",
+    "Farmers tending rows of vegetables",
   ],
   [
     "Household Products",
     "Developing and distributing practical products for everyday household needs.",
+    "Cookware and tableware displayed in a household goods store",
   ],
   [
     "Digital Services & Technology",
     "Exploring digital platforms, technology-enabled businesses and service solutions.",
+    "Software developers working together in an office",
   ],
-  ["Healthcare Essentials", "Exploring opportunities in healthcare products."],
+  [
+    "Healthcare Essentials",
+    "Exploring opportunities in healthcare products.",
+    "Assorted tablets and capsules",
+  ],
 ];
 export default function Carousel() {
   const translate = useTranslate();
@@ -75,8 +86,8 @@ export default function Carousel() {
               <Image
                 src={"/art/sector" + (i + 1) + ".webp"}
                 fill
-                sizes="420px"
-                alt=""
+                sizes="(max-width: 740px) 89vw, 420px"
+                alt={translate(sectors[i][2])}
               />
               <h3>
                 <T>{sectors[i][0]}</T>

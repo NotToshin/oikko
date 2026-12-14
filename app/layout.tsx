@@ -6,9 +6,12 @@ import localFont from "next/font/local";
 import Link from "next/link";
 import Image from "next/image";
 import Nav from "./nav";
+import FooterChannels from "./footer-channels";
+import { JsonLd } from "./seo";
 import { Button } from "./ui";
 import {
   address,
+  streetAddress,
   email,
   links,
   membership,
@@ -43,36 +46,46 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       data-scroll-behavior="smooth"
       className={inter.variable + " " + play.variable}
     >
-      <body>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@graph": [
-                {
-                  "@type": "Organization",
-                  "@id": domain + "/#organization",
-                  name: "OIKKO",
-                  alternateName: "ঐক্য",
-                  url: domain + "/",
-                  logo: domain + "/art/logo.webp",
-                  email,
-                  telephone: internationalPhone,
-                  address,
-                },
-                {
-                  "@type": "WebSite",
-                  "@id": domain + "/#website",
-                  name: "OIKKO",
-                  url: domain + "/",
-                  publisher: { "@id": domain + "/#organization" },
-                },
-              ],
-            }).replace(/</g, "\u003c"),
-          }}
-        />
-
+      {/* Extensions can inject body attributes. Descendants still hydrate normally. */}
+      <body suppressHydrationWarning>
+        <JsonLd data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": domain + "/#organization",
+              name: "OIKKO",
+              alternateName: "ঐক্য",
+              url: domain + "/",
+              logo: domain + "/art/logo.webp",
+              email,
+              telephone: internationalPhone,
+              address: {
+                "@type": "PostalAddress",
+                streetAddress,
+                addressLocality: "Dhaka",
+                postalCode: "1216",
+                addressCountry: "BD",
+              },
+              contactPoint: {
+                "@type": "ContactPoint",
+                contactType: "Member support",
+                telephone: internationalPhone,
+                email,
+                availableLanguage: ["Bengali", "English"],
+              },
+            },
+            {
+              "@type": "WebSite",
+              "@id": domain + "/#website",
+              name: "OIKKO",
+              alternateName: "ঐক্য",
+              url: domain + "/",
+              inLanguage: ["en", "bn-BD"],
+              publisher: { "@id": domain + "/#organization" },
+            },
+          ],
+        }} />
         <Language>
           <Loader />
           <Nav />
@@ -111,6 +124,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     src="/art/banner.webp"
                     width={770}
                     height={477}
+                    sizes="(max-width: 740px) 89vw, 50vw"
                     alt="OIKKO member reporting preview"
                   />
                 </div>
@@ -143,6 +157,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                         <T>{label}</T>
                       </Link>
                     ))}
+                    <Link href="/resources/biniyog" prefetch={false}>
+                      <T>Biniyog in Bangladesh</T>
+                    </Link>
                   </div>
                   <div>
                     <h3>
@@ -152,6 +169,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     <a href={phoneHref}>{phone}</a>
                     <a href={"mailto:" + email}>{email}</a>
                   </div>
+                  <FooterChannels />
                 </div>
               </footer>
             </div>

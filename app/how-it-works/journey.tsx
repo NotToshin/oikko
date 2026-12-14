@@ -1,5 +1,5 @@
 "use client";
-import { T } from "../language";
+import { T, useTranslate } from "../language";
 
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
@@ -66,6 +66,7 @@ const steps = [
   },
 ];
 export default function Journey() {
+  const translate = useTranslate();
   const [current, setCurrent] = useState(0);
   const list = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -103,13 +104,13 @@ export default function Journey() {
           data-framed={framed}
           tabIndex={0}
           role="region"
-          aria-label={alt + " preview"}
+          aria-label={translate(steps[current].title)}
         >
           {current < 2 && <div className={styles.appBar} aria-hidden="true" />}
           <Image
             className={current === 1 ? styles.review : undefined}
             src={src}
-            alt={alt}
+            alt={translate(alt)}
             width={width}
             height={height}
             sizes="(max-width: 740px) 50vw, (max-width: 960px) 35vw, 350px"

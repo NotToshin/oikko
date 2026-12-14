@@ -1,17 +1,15 @@
+import { meta, PageSchema } from "../seo";
 import { T } from "../language";
 import { Suspense } from "react";
 import { Heading, Hero } from "../ui";
-import { meta, phone, phoneHref, address, email } from "../site";
+import { phone, phoneHref, address, email } from "../site";
 import Form, { InquiryFields } from "./form";
 import { CardArt } from "../card-art";
-export const metadata = meta(
-  "/contact",
-  "Contact Our Membership Team in Mirpur Dhaka",
-  "Contact the OIKKO team in Mirpur, Dhaka about membership, investments or career opportunities.",
-);
+export const metadata = meta("/contact");
 export default function Contact() {
   return (
     <>
+      <PageSchema path="/contact" />
       <Hero title="Let’s Connect." accent="Let’s Grow Together.">
         <T>
           Have questions about OIKKO, membership or collective investment

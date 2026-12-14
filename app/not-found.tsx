@@ -2,6 +2,12 @@ import { PageMotion } from "./motion";
 import { T } from "./language";
 import { Button } from "./ui";
 import { Mark } from "./mark";
+export const metadata = {
+  title: "Page not found | OIKKO",
+  robots: { index: false, follow: true },
+};
+
+
 export default function NotFound() {
   return (
     <section className="hero missing">

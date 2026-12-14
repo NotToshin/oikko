@@ -1,15 +1,13 @@
+import Link from "next/link";
+import { meta, PageSchema } from "../seo";
 import { T } from "../language";
 import { Cards, Heading, Hero, Model } from "../ui";
-import { meta } from "../site";
 import Carousel from "./carousel";
-export const metadata = meta(
-  "/investments",
-  "Collective Investment Opportunities and Risks",
-  "Explore OIKKO’s proposed investment model, business sectors, potential benefits and risk of capital loss.",
-);
+export const metadata = meta("/investments");
 export default function Investments() {
   return (
     <>
+      <PageSchema path="/investments" />
       <Hero
         wide
         prefix="Create "
@@ -46,6 +44,11 @@ export default function Investments() {
             <br /> <T>Business Opportunities.</T>
           </em>
         </Heading>
+        <p>
+          <Link className="underline" href="/resources/biniyog">
+            <T>Read the investment guide</T>
+          </Link>
+        </p>
         <Cards
           items={[
             [

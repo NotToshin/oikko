@@ -1,0 +1,57 @@
+.channels {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 26px;
+  padding-top: 28px;
+  border-top: 1px solid #c9ded6;
+}
+.stores,
+.social {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 148px;
+  height: 48px;
+  background: #080a09;
+  border: 1px solid #606861;
+  border-radius: 8px;
+  color: white;
+  font: 500 18px/1.1 var(--inter), sans-serif;
+  letter-spacing: -0.03em;
+}
+.badge svg {
+  width: 26px;
+}
+.badge small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.015em;
+  margin-bottom: 2px;
+}
+.social span {
+  display: grid;
+  place-items: center;
+  background: var(--dark);
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.social svg {
+  width: 23px;
+}
+@media (max-width: 360px) {
+  .badge {
+    width: 136px;
+    font-size: 16px;
+  }
+}
