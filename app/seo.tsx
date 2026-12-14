@@ -2,6 +2,20 @@ import type { Metadata } from "next";
 import { domain } from "./site";
 
 export const pages = {
+  "/privacy-policy": {
+    name: "Privacy Policy",
+    title: "Privacy Policy",
+    description: "Learn what information OIKKO receives through its website, how inquiries are handled and how to contact the team about your personal data.",
+    images: [],
+    type: "WebPage",
+  },
+  "/terms-and-conditions": {
+    name: "Terms and Conditions",
+    title: "Terms and Conditions",
+    description: "Review OIKKO website terms, membership applications, proposed contributions, investment risks and withdrawal conditions in Bangladesh.",
+    images: [],
+    type: "WebPage",
+  },
   "/": {
     name: "Home",
     title: "Collective Savings & Investment in Bangladesh",
@@ -26,7 +40,7 @@ export const pages = {
   "/how-it-works": {
     name: "How It Works",
     title: "OIKKO Membership, Contributions & Withdrawals",
-    description: "Follow the steps to apply for OIKKO membership, understand the proposed ৳5,000 monthly contribution, track investments and request a withdrawal.",
+    description: "Follow the steps to apply for OIKKO membership, understand the proposed ৳1,000 monthly contribution, track investments and request a withdrawal.",
     images: ["contribute", "deposits", "register", "registration-review", "allocation", "track", "withdrawals"],
     type: "WebPage",
   },

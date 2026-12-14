@@ -59,9 +59,9 @@ export default function About() {
           <div className="stats">
             {[
               ["5,000", "Target Members"],
-              ["5,000", "Monthly Contribution"],
-              ["৳2.5 Cr.", "Potential Monthly Capital"],
-              ["৳30 Cr.", "Potential Annual Capital"],
+              ["৳1,000", "Monthly Contribution"],
+              ["৳50 Lakh", "Potential Monthly Capital"],
+              ["৳6 Cr.", "Potential Annual Capital"],
             ].map(([n, t]) => (
               <div key={t}>
                 <strong>

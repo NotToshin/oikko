@@ -99,7 +99,7 @@ export default function Resources() {
               "Financial Education",
               "The Power of Small Savings: Building Collective Capital",
               "Discover how consistent individual contributions can help create meaningful collective financial resources.",
-              "At the proposed monthly minimum of ৳5,000, twelve payments add up to ৳60,000. This is the amount contributed before any profit or loss. Ask for the withdrawal terms before committing funds.",
+              "At the proposed monthly minimum of ৳1,000, twelve payments add up to ৳12,000. This is the amount contributed before any profit or loss. Ask for the withdrawal terms before committing funds.",
             ],
             [
               "Ethical Investment",

@@ -131,7 +131,7 @@ export function Model() {
         [
           "pool",
           "Save & Pool",
-          "Start with a monthly contribution of ৳5,000 and combine your savings with others to build collective capital.",
+          "Start with a monthly contribution of ৳1,000 and combine your savings with others to build collective capital.",
         ],
         [
           "invest",

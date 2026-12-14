@@ -170,6 +170,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     <a href={"mailto:" + email}>{email}</a>
                   </div>
                   <FooterChannels />
+                  <div className="legal-links">
+                    <Link href="/privacy-policy"><T>Privacy Policy</T></Link>
+                    <Link href="/terms-and-conditions"><T>Terms and Conditions</T></Link>
+                  </div>
                 </div>
               </footer>
             </div>

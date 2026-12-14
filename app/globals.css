@@ -1034,3 +1034,17 @@ footer a {
     grid-template-columns: 1fr;
   }
 }
+
+footer .legal-links {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  padding-top: 20px;
+  border-top: 1px solid #c9ded6;
+  font-size: 14px;
+  color: var(--teal);
+}
+footer .legal-links a {
+  margin-top: 0;
+}

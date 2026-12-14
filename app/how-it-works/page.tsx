@@ -106,7 +106,7 @@ export default function HowItWorks() {
           <p>
             <T>
               OIKKO’s proposed model encourages members to develop a consistent
-              savings habit through a minimum monthly contribution of ৳5,000.
+              savings habit through a minimum monthly contribution of ৳1,000.
             </T>
             <br />
             <T>
@@ -123,11 +123,11 @@ export default function HowItWorks() {
           </p>
           <div className={styles.figures}>
             <div>
-              <strong>5,000</strong>
+              <strong><T>৳1,000</T></strong>
               <T>Proposed minimum contribution</T>
             </div>
             <div>
-              <strong>৳60,000</strong>
+              <strong><T>৳12,000</T></strong>
               <T>Individual annual contribution</T>
             </div>
           </div>

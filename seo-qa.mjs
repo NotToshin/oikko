@@ -17,14 +17,22 @@ const sitemap = await get("/sitemap.xml");
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
   (match) => match[1],
 );
-const routes = ["/", ...links.map(([, route]) => route), "/resources/biniyog"];
+const routes = [
+  "/",
+  ...links.map(([, route]) => route),
+  "/resources/biniyog",
+  "/privacy-policy",
+  "/terms-and-conditions",
+];
 const imageUrls = new Set(
   [...sitemap.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map((m) => m[1]),
 );
 assert.ok(imageUrls.has(domain + "/art/member-overview.webp"));
 for (const url of imageUrls) {
   assert.ok(url.startsWith(domain + "/art/"));
-  const image = await fetch(new URL(new URL(url).pathname, origin), { method: "HEAD" });
+  const image = await fetch(new URL(new URL(url).pathname, origin), {
+    method: "HEAD",
+  });
   assert.equal(image.status, 200, url);
   assert.match(image.headers.get("content-type") ?? "", /^image\//);
 }
@@ -36,6 +44,24 @@ const titles = new Set(),
   descriptions = new Set();
 for (const path of routes) {
   const html = await get(path);
+  const footer = html.match(/<footer[^>]*>([\s\S]*?)<\/footer>/)?.[1] ?? "";
+  for (const route of ["/privacy-policy", "/terms-and-conditions"]) {
+    assert.ok(
+      footer.includes('href="' + route + '"'),
+      path + " footer " + route,
+    );
+  }
+  assert.doesNotMatch(html, /৳5,000|৳60,000|৫,০০০ টাকা|৬০,০০০ টাকা/);
+  if (
+    [
+      "/terms-and-conditions",
+      "/how-it-works",
+      "/resources",
+      "/resources/biniyog",
+    ].includes(path)
+  ) {
+    assert.ok(html.includes("৳1,000") && html.includes("৳12,000"), path);
+  }
   const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
   const description = html.match(
     /<meta name="description" content="([^"]+)"/,
@@ -53,8 +79,9 @@ for (const path of routes) {
     path,
   );
   assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/);
-  const scripts = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
-    .map((match) => JSON.parse(match[1]));
+  const scripts = [
+    ...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g),
+  ].map((match) => JSON.parse(match[1]));
   const graph = scripts.find((item) => item["@graph"])["@graph"];
   const page = scripts.find((item) => item["@id"] === domain + path + "#page");
   assert.equal(page?.url, domain + path);
@@ -70,7 +97,13 @@ for (const path of routes) {
     }
   }
   assert.doesNotMatch(html, /<a\b[^>]* href="(?:#)?"/);
-  for (const icon of ["LinkedIn", "Facebook", "Instagram", "YouTube", "WhatsApp"]) {
+  for (const icon of [
+    "LinkedIn",
+    "Facebook",
+    "Instagram",
+    "YouTube",
+    "WhatsApp",
+  ]) {
     assert.ok(html.includes('aria-label="' + icon + '"'));
   }
   const org = graph.find((node) => node["@type"] === "Organization");
@@ -79,7 +112,11 @@ for (const path of routes) {
   for (const href of [phoneHref, "mailto:" + email]) {
     assert.equal(
       html.split('href="' + href + '"').length - 1,
-      path === "/contact" ? 2 : 1,
+      path === "/contact" ||
+        (href === "mailto:" + email &&
+          ["/privacy-policy", "/terms-and-conditions"].includes(path))
+        ? 2
+        : 1,
       path + " " + href,
     );
   }

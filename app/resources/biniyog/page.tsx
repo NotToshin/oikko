@@ -19,8 +19,8 @@ const answers = [
   },
   {
     language: "bn",
-    question: "ঐক্যে মাসে ৫,০০০ টাকা জমা দিলে এক বছরে কত হয়?",
-    answer: "প্রস্তাবিত মাসিক ন্যূনতম জমা ৫,০০০ টাকা। টানা ১২ মাস এই পরিমাণ জমা দিলে মোট অবদান ৬০,০০০ টাকা। এটি শুধু জমার হিসাব। লাভ, ক্ষতি বা উত্তোলনযোগ্য অর্থের পরিমাণ আলাদা হতে পারে।",
+    question: "ঐক্যে মাসে ১,০০০ টাকা জমা দিলে এক বছরে কত হয়?",
+    answer: "প্রস্তাবিত মাসিক ন্যূনতম জমা ১,০০০ টাকা। টানা ১২ মাস এই পরিমাণ জমা দিলে মোট অবদান ১২,০০০ টাকা। এটি শুধু জমার হিসাব। লাভ, ক্ষতি বা উত্তোলনযোগ্য অর্থের পরিমাণ আলাদা হতে পারে।",
   },
   {
     language: "bn",
@@ -54,8 +54,8 @@ const answers = [
   },
   {
     language: "en",
-    question: "How much would I contribute in a year at ৳5,000 a month?",
-    answer: "OIKKO proposes a minimum monthly contribution of ৳5,000. Twelve payments of ৳5,000 total ৳60,000. That figure measures contributions only. It does not predict earnings, account value or how much you can withdraw.",
+    question: "How much would I contribute in a year at ৳1,000 a month?",
+    answer: "OIKKO proposes a minimum monthly contribution of ৳1,000. Twelve payments of ৳1,000 total ৳12,000. That figure measures contributions only. It does not predict earnings, account value or how much you can withdraw.",
   },
   {
     language: "en",
@@ -100,7 +100,7 @@ export default function InvestmentGuide() {
       <div className={styles.guide}>
         <div className={styles.example}>
           <span lang="bn">১২ মাসে মোট জমার উদাহরণ</span>
-          <strong>৳5,000 × 12 = ৳60,000</strong>
+          <strong>৳1,000 × 12 = ৳12,000</strong>
           <span lang="en">Total contributions over 12 months, before gains or losses.</span>
         </div>
         {["bn", "en"].map((lang) => (

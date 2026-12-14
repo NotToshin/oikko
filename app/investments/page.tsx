@@ -23,7 +23,7 @@ export default function Investments() {
       <section className="wrap center">
         <Heading
           label="Our Investment Model"
-          desc="OIKKO’s model harnesses individual savings to build collective capital. With 5,000 members contributing ৳5,000 monthly, it aims to invest in lawful businesses. Returns are partnership-based, reflecting actual business performance."
+          desc="OIKKO’s model harnesses individual savings to build collective capital. With 5,000 members contributing ৳1,000 monthly, it aims to invest in lawful businesses. Returns are partnership-based, reflecting actual business performance."
         >
           <T>Small Contributions. Collective Capital.</T>
           <br />
