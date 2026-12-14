@@ -6,14 +6,13 @@ import localFont from "next/font/local";
 import Link from "next/link";
 import Image from "next/image";
 import Nav from "./nav";
-import FooterChannels from "./footer-channels";
+import { StoreBadges, SocialIcons } from "./footer-channels";
 import { JsonLd } from "./seo";
 import { Button } from "./ui";
 import {
   address,
   streetAddress,
   email,
-  links,
   membership,
   phone,
   phoneHref,
@@ -48,44 +47,46 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     >
       {/* Extensions can inject body attributes. Descendants still hydrate normally. */}
       <body suppressHydrationWarning>
-        <JsonLd data={{
-          "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": "Organization",
-              "@id": domain + "/#organization",
-              name: "OIKKO",
-              alternateName: "ঐক্য",
-              url: domain + "/",
-              logo: domain + "/art/logo.webp",
-              email,
-              telephone: internationalPhone,
-              address: {
-                "@type": "PostalAddress",
-                streetAddress,
-                addressLocality: "Dhaka",
-                postalCode: "1216",
-                addressCountry: "BD",
-              },
-              contactPoint: {
-                "@type": "ContactPoint",
-                contactType: "Member support",
-                telephone: internationalPhone,
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "Organization",
+                "@id": domain + "/#organization",
+                name: "OIKKO",
+                alternateName: "ঐক্য",
+                url: domain + "/",
+                logo: domain + "/art/logo.webp",
                 email,
-                availableLanguage: ["Bengali", "English"],
+                telephone: internationalPhone,
+                address: {
+                  "@type": "PostalAddress",
+                  streetAddress,
+                  addressLocality: "Dhaka",
+                  postalCode: "1216",
+                  addressCountry: "BD",
+                },
+                contactPoint: {
+                  "@type": "ContactPoint",
+                  contactType: "Member support",
+                  telephone: internationalPhone,
+                  email,
+                  availableLanguage: ["Bengali", "English"],
+                },
               },
-            },
-            {
-              "@type": "WebSite",
-              "@id": domain + "/#website",
-              name: "OIKKO",
-              alternateName: "ঐক্য",
-              url: domain + "/",
-              inLanguage: ["en", "bn-BD"],
-              publisher: { "@id": domain + "/#organization" },
-            },
-          ],
-        }} />
+              {
+                "@type": "WebSite",
+                "@id": domain + "/#website",
+                name: "OIKKO",
+                alternateName: "ঐক্য",
+                url: domain + "/",
+                inLanguage: ["en", "bn-BD"],
+                publisher: { "@id": domain + "/#organization" },
+              },
+            ],
+          }}
+        />
         <Language>
           <Loader />
           <Nav />
@@ -134,9 +135,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   <div>
                     <Link prefetch={false} href="/">
                       <Image
-                        src="/art/logo.svg"
-                        width={168}
-                        height={168}
+                        src="/art/logo-header.svg"
+                        width={174}
+                        height={60}
                         alt="OIKKO home"
                       />
                     </Link>
@@ -147,33 +148,65 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                         build a stronger economic future together.
                       </T>
                     </p>
+                    <StoreBadges />
                   </div>
                   <div>
                     <h3>
-                      <T>Quick Links</T>
+                      <T>Platform</T>
                     </h3>
-                    {links.map(([label, url]) => (
-                      <Link prefetch={false} key={url} href={url}>
-                        <T>{label}</T>
-                      </Link>
-                    ))}
-                    <Link href="/resources/biniyog" prefetch={false}>
+                    <Link href="/how-it-works">
+                      <T>How It Works</T>
+                    </Link>
+                    <Link href="/investments">
+                      <T>Investments</T>
+                    </Link>
+                    <Link href="/resources">
+                      <T>Resources</T>
+                    </Link>
+                    <Link href="/resources/biniyog">
                       <T>Biniyog in Bangladesh</T>
+                    </Link>
+                    <a href={membership}>
+                      <T>Become a Member</T>
+                    </a>
+                  </div>
+                  <div>
+                    <h3>
+                      <T>Company</T>
+                    </h3>
+                    <Link href="/about">
+                      <T>About Us</T>
+                    </Link>
+                    <Link href="/career">
+                      <T>Career</T>
+                    </Link>
+                    <h3>
+                      <T>Legal</T>
+                    </h3>
+                    <Link href="/privacy-policy">
+                      <T>Privacy Policy</T>
+                    </Link>
+                    <Link href="/terms-and-conditions">
+                      <T>Terms and Conditions</T>
                     </Link>
                   </div>
                   <div>
                     <h3>
                       <T>Contact</T>
                     </h3>
-                    <T>{address}</T>
+                    <address>
+                      <T>{address}</T>
+                    </address>
                     <a href={phoneHref}>{phone}</a>
                     <a href={"mailto:" + email}>{email}</a>
+                    <Link href="/contact">
+                      <T>Contact Us</T>
+                    </Link>
+                    <SocialIcons />
                   </div>
-                  <FooterChannels />
-                  <div className="legal-links">
-                    <Link href="/privacy-policy"><T>Privacy Policy</T></Link>
-                    <Link href="/terms-and-conditions"><T>Terms and Conditions</T></Link>
-                  </div>
+                  <small>
+                    © 2026 OIKKO. <T>All rights reserved.</T>
+                  </small>
                 </div>
               </footer>
             </div>
