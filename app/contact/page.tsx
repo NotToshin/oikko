@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { Heading, Hero } from "../ui";
 import { meta, phone, phoneHref, address, email } from "../site";
 import Form, { InquiryFields } from "./form";
-import { Save } from "lucide-react";
+import { CardArt } from "../card-art";
 export const metadata = meta(
   "/contact",
   "Contact Our Membership Team in Mirpur Dhaka",
@@ -51,10 +51,8 @@ export default function Contact() {
             ],
             ["Office Hours", "9 am – 7 pm"],
           ].map(([label, content], i) => (
-            <article key={i}>
-              <span className="icon">
-                <Save />
-              </span>
+            <article className="photo-card" key={i}>
+              <CardArt title={String(label)} />
               <h3>
                 <T>{label}</T>
               </h3>

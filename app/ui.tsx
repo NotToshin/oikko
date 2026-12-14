@@ -3,7 +3,8 @@ import { PageMotion } from "./motion";
 import { T } from "./language";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Save } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { CardArt } from "./card-art";
 import { membership } from "./site";
 type Node = React.ReactNode;
 export function Button({
@@ -110,10 +111,8 @@ export function Cards({ items }: { items: string[][] }) {
       }
     >
       {items.map(([title, body]) => (
-        <article key={title}>
-          <span className="icon">
-            <Save size={30} />
-          </span>
+        <article className="photo-card" key={title}>
+          <CardArt title={title} />
           <h3>
             <T>{title}</T>
           </h3>

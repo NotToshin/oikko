@@ -172,6 +172,18 @@ export default function About() {
             <T>Driven by Responsibility.</T>
           </em>
         </Heading>
+        <div className="directors">
+          {[1, 2, 3].map((slot) => (
+            <article key={slot}>
+              <svg viewBox="0 0 240 180" aria-hidden="true">
+                <circle cx="120" cy="65" r="40" />
+                <path d="M22 180Q24 122 92 111L120 139L148 111Q216 122 218 180Z" />
+              </svg>
+              <h3><T>Director</T></h3>
+              <p><T>Profile coming soon</T></p>
+            </article>
+          ))}
+        </div>
       </section>
     </>
   );

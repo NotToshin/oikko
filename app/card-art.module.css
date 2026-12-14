@@ -1,0 +1,28 @@
+/* Consume only the space previously taken by the icon's auto margin. */
+.space {
+  position: relative;
+  align-self: stretch;
+  flex: 1 0 0px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.photo {
+  position: absolute;
+  inset: -92px -24px -32px;
+  overflow: hidden;
+  container-type: size;
+  mask-image: linear-gradient(black 44%, transparent 100%);
+}
+
+:global(.contact) .photo {
+  inset-block: -72px -22px;
+}
+
+.photo img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: none;
+  height: auto;
+}

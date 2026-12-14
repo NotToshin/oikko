@@ -42,7 +42,7 @@ export function meta(path: string, title: string, description: string) {
 export const address =
   "Khan Plaza, 8th Floor, Plot No. 6, Road No. 1, Mirpur 10, Dhaka-1216, Bangladesh.";
 export const email = "info@bdoikko.com";
-export const phone = "01332541019";
-export const internationalPhone = "+880" + phone.slice(1);
+export const phone = "+880 1332-541019";
+export const internationalPhone = phone.replace(/[ -]/g, "");
 export const phoneHref = "tel:" + internationalPhone;
 export const types = ["Membership", "Investment", "Career", "General inquiry"];

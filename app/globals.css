@@ -257,6 +257,10 @@ form {
   flex-direction: column;
   align-items: flex-start;
 }
+.photo-card {
+  isolation: isolate;
+  overflow: hidden;
+}
 .icon {
   width: 68px;
   height: 68px;
@@ -347,6 +351,28 @@ li:before {
   left: 0;
   font-size: 30px;
   line-height: 24px;
+}
+.directors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+  gap: var(--gap);
+  margin: 48px auto 0;
+  max-width: 1030px;
+}
+.directors article {
+  background: linear-gradient(140deg, #d9efe6, var(--pale));
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.directors svg {
+  width: min(100%, 240px);
+  margin-inline: auto;
+  fill: var(--green);
+  mask-image: linear-gradient(black 35%, transparent);
+}
+.directors h3,
+.directors p {
+  margin-top: 8px;
 }
 .introduction {
   padding-block: 80px 60px;
