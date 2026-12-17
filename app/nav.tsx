@@ -137,7 +137,6 @@ export default function Nav() {
           <LanguageSwitch />
         </div>
       </nav>
-      <LanguageSwitch />
       <div className="progress" aria-hidden="true" />
     </header>
   );
