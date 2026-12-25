@@ -1,8 +1,6 @@
 import { LegalPage } from "../legal";
-import { meta } from "../seo";
 
 const path = "/terms-and-conditions";
-export const metadata = meta(path);
 
 const sections = [
   [

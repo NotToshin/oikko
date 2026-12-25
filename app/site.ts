@@ -1,4 +1,5 @@
 export const domain = "https://bdoikko.com";
+export const businessProfile = "https://share.google/KDciAlE6158VVwa33";
 export const membership = "/contact?topic=membership#inquiry";
 export const links = [
   ["About Us", "/about"],

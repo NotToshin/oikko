@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "./link";
 import Image from "next/image";
 import { useRef } from "react";
 import { X, ArrowUpRight } from "lucide-react";
@@ -91,10 +92,10 @@ export default function Dashboard() {
               ? "এখানে দেখানো তথ্য উদাহরণ মাত্র। বর্তমানে কোন সেবা চালু আছে তা জানতে আমাদের সঙ্গে যোগাযোগ করুন।"
               : "These figures are illustrative. Ask our team which services are currently available."}
           </p>
-          <a className="btn" href={membership}>
+          <Link className="btn" href={membership}>
             {bn ? "সদস্যপদ সম্পর্কে জানুন" : "Ask about membership"}
             <ArrowUpRight />
-          </a>
+          </Link>
         </div>
       </dialog>
     </div>

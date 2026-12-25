@@ -1,10 +1,9 @@
-import Link from "next/link";
-import { meta, PageSchema } from "../../seo";
+import Link from "../../link";
+import { PageSchema } from "../../seo";
 import { PageMotion } from "../../motion";
 import styles from "./guide.module.css";
 
 const path = "/resources/biniyog";
-export const metadata = meta(path);
 
 const answers = [
   {

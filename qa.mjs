@@ -10,6 +10,7 @@ const browser = await chromium.launch(
 const errors = new Set();
 try {
   const page = await browser.newPage({ reducedMotion: "reduce" });
+  await page.route("https://www.googletagmanager.com/**",r=>r.fulfill({body:""}));
   page.on("pageerror", (e) => errors.add(String(e)));
   page.on("console", (m) => {
     if (m.type() === "error" && !m.location().url.includes("/api/inquiry"))
@@ -23,6 +24,8 @@ try {
     "resources",
     "career",
     "resources/biniyog",
+    "resources/contributions",
+    "resources/withdrawals",
     "privacy-policy",
     "terms-and-conditions",
     "contact",
@@ -30,7 +33,7 @@ try {
   for (const width of [1920, 1440, 1280, 1024, 768, 430, 390, 360, 375, 320]) {
     await page.setViewportSize({ width, height: 900 });
     for (const path of routes) {
-      assert.equal((await page.goto(base + "/" + path)).status(), 200);
+      assert.equal((await page.goto(base + "/" + path, {waitUntil:"domcontentloaded"})).status(), 200);
       if (path === "contact") await page.waitForSelector("form:not([inert])");
       const check = await page.evaluate(async () => {
         await Promise.all(
@@ -67,13 +70,20 @@ try {
         errors.add(check[2].join());
       for (const link of check[3])
         if (
-          link.startsWith("/") &&
+          link.startsWith("/") && link !== "/membership.pdf" &&
           !routes.includes(link.slice(1).split(/[?#]/)[0])
         )
           errors.add(link);
-      if (width === 1440 || width === 375) {
+      if (process.env.QA_SCREENSHOTS !== '0' && (width === 1440 || width === 375)) {
         console.log(width, path, check[0], check[4].join(","));
-        await sharp(await page.screenshot({ fullPage: true }))
+        // Capture long pages in strips to avoid Chromium bitmap size limits.
+        const tiles = [];
+        for (let y = 0; y < check[0]; y += 800) {
+          const input = await page.screenshot({clip: {x:0, y, width, height: Math.min(800, check[0]-y)}, fullPage:true});
+          tiles.push({input, top:y, left:0});
+        }
+        const joined = await sharp({create:{width,height:check[0],channels:3,background:"white"}}).composite(tiles).png().toBuffer();
+        await sharp(joined)
           .resize(width === 1440 ? 330 : 140)
           .png()
           .toFile(

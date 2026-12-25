@@ -1,11 +1,10 @@
-import { meta, PageSchema } from "../seo";
+import { PageSchema } from "../seo";
 import { T } from "../language";
 import { Suspense } from "react";
 import { Heading, Hero, OfficeAddress } from "../ui";
 import { phone, phoneHref, email } from "../site";
 import Form, { InquiryFields } from "./form";
 import { CardArt } from "../card-art";
-export const metadata = meta("/contact");
 export default function Contact() {
   return (
     <>

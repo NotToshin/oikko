@@ -1,8 +1,8 @@
-import { meta, PageSchema } from "../seo";
+import Publications from "../publications";
+import { PageSchema } from "../seo";
 import { T } from "../language";
 import Image from "next/image";
 import { Button, Cards, Heading, Hero } from "../ui";
-export const metadata = meta("/about");
 export default function About() {
   return (
     <>
@@ -159,6 +159,8 @@ export default function About() {
           ]}
         />
       </section>
+      <Publications section="leadership" />
+      <Publications section="governance" />
     </>
   );
 }

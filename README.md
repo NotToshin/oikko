@@ -1,16 +1,18 @@
 # OIKKO (ঐক্য)
 
-Ten public pages for bdoikko.com. See [design and asset map](DESIGN.md), [deployment](HOSTINGER_DEPLOYMENT.md) and [test report](TESTING.md).
+Twelve pages in English and Bangla (24 URLs) for bdoikko.com. See [design and asset map](DESIGN.md), [deployment](HOSTINGER_DEPLOYMENT.md) and [test report](TESTING.md).
 
 [বাংলা SEO অডিট ও ৯০ দিনের পরিকল্পনা](docs/audit/OIKKO-SEO.pdf) · [Editable Word version](docs/audit/OIKKO-SEO.docx)
 
 The official contact details are 01332541019 and info@bdoikko.com. Set INQUIRY_TO explicitly on the host. An existing environment override takes precedence over the server default. Keep credentials outside the repository.
 
+See [operations](OPERATIONS.md) for deployment, alerts, recovery and Google verification. The English and Bangla route layouts share view components.
+
 ## Local use
 
 Use Node 24 and npm. Run `npm ci`, then `npm run dev`. Open http://localhost:3000. The repository already includes the optimized art in public/art. The large original docs exports are reference material only.
 
-- app/layout.tsx, nav.tsx and ui.tsx provide shared navigation, banner, footer, model, FAQ and page headings.
+- app/shell.tsx, nav.tsx and ui.tsx provide shared navigation, banner, footer, model, FAQ and page headings.
 - app/site.ts holds public contact details, the membership destination, routes and SEO settings. Confirm public details before launch.
 - app/globals.css contains Tailwind and responsive styles. Inter and Playfair Display are licensed local Fontsource variable files bundled by next/font/local for reproducible offline builds. Keep their OFL license files with redistributed fonts.
 - app/contact/form.tsx posts JSON to app/api/inquiry/route.ts. Copy .env.example to .env.local and configure all six values for delivery. Restart after edits. No database or submission storage. The recipient is controlled on the server. SMTP acceptance does not confirm inbox delivery.

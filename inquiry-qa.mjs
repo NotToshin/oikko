@@ -39,6 +39,7 @@ try {
     await button.click();
     await p.waitForSelector('html[lang="' + lang + '"]');
     if (width <= 960) {
+      await p.locator("button.menu").click();
       await p.keyboard.press("Escape");
       await p.waitForSelector("button.menu[aria-expanded=false]");
       assert.ok(await p.locator("button.menu:focus").count());

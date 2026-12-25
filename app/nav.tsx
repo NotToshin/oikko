@@ -1,7 +1,7 @@
 "use client";
 import { T, LanguageSwitch, useTranslate } from "./language";
 
-import Link from "next/link";
+import Link from "./link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -10,7 +10,7 @@ import { links, membership } from "./site";
 export default function Nav() {
   const translate = useTranslate();
   const toggle = useRef<HTMLButtonElement>(null);
-  const path = usePathname(),
+  const path = usePathname().replace(/^\/bn(?=\/|$)/, "") || "/",
     [open, set] = useState(false);
   const expanded = useRef(false);
   const [compact, setCompact] = useState(false);
@@ -108,9 +108,9 @@ export default function Nav() {
             preload
           />
         </Link>
-        <a className="btn" href={membership}>
+        <Link className="btn" href={membership}>
           <T>Membership</T> <ArrowUpRight />
-        </a>
+        </Link>
         <button
           ref={toggle}
           className="menu"
@@ -123,6 +123,7 @@ export default function Nav() {
           <X />
         </button>
         <div id="links" className={open ? "open" : ""}>
+          <LanguageSwitch />
           {links.map(([label, url]) => (
             <Link
               prefetch={false}
@@ -134,7 +135,6 @@ export default function Nav() {
               <T>{label}</T>
             </Link>
           ))}
-          <LanguageSwitch />
         </div>
       </nav>
       <LanguageSwitch />

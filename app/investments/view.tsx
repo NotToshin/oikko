@@ -1,9 +1,9 @@
-import Link from "next/link";
-import { meta, PageSchema } from "../seo";
+import Publications from "../publications";
+import Link from "../link";
+import { PageSchema } from "../seo";
 import { T } from "../language";
 import { Cards, Heading, Hero, Model } from "../ui";
 import Carousel from "./carousel";
-export const metadata = meta("/investments");
 export default function Investments() {
   return (
     <>
@@ -149,6 +149,7 @@ export default function Investments() {
           ))}
         </div>
       </section>
+      <Publications section="projects" />
     </>
   );
 }

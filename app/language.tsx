@@ -2,36 +2,14 @@
 import {
   createContext,
   useContext,
-  useLayoutEffect,
-  useSyncExternalStore,
   type ReactNode,
 } from "react";
 import bn from "./bn.json";
 
 const Bengali = createContext(false);
 const translations: Record<string, string> = bn;
-const change = "oikko-language";
-let preference: boolean | undefined;
-function read() {
-  if (preference === undefined) {
-    try {
-      preference = localStorage.getItem(change) === "bn";
-    } catch {
-      preference = false;
-    }
-  }
-  return preference;
-}
-function subscribe(listener: () => void) {
-  window.addEventListener(change, listener);
-  return () => window.removeEventListener(change, listener);
-}
-export function Language({ children }: { children: ReactNode }) {
-  const bengali = useSyncExternalStore(subscribe, read, () => false);
-  useLayoutEffect(() => {
-    document.documentElement.lang = bengali ? "bn" : "en";
-  }, [bengali]);
-  return <Bengali.Provider value={bengali}>{children}</Bengali.Provider>;
+export function Language({ children, bn }: { children: ReactNode; bn: boolean }) {
+  return <Bengali.Provider value={bn}>{children}</Bengali.Provider>;
 }
 export function useBengali() {
   return useContext(Bengali);
@@ -44,13 +22,9 @@ export function LanguageSwitch() {
       lang={bengali ? "en" : "bn"}
       aria-label={bengali ? "Switch to English" : "বাংলায় দেখুন"}
       onClick={() => {
-        preference = !bengali;
-        try {
-          localStorage.setItem(change, preference ? "bn" : "en");
-        } catch {
-          /* In-memory preference still works. */
-        }
-        window.dispatchEvent(new Event(change));
+        const { pathname, search, hash } = window.location;
+        const path = bengali ? pathname.slice(3) || "/" : "/bn" + (pathname === "/" ? "" : pathname);
+        window.location.assign(window.location.origin + path + search + hash);
       }}
     >
       {bengali ? "EN" : "বাংলা"}

@@ -1,0 +1,30 @@
+name: Source backup
+on:
+  schedule:
+    - cron: "23 2 * * 0"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify restorable history
+        run: |
+          git bundle create oikko.bundle HEAD refs/heads/main
+          git bundle verify oikko.bundle
+          git clone --quiet -b main oikko.bundle ../restore
+          test "$(git rev-parse main)" = "$(git -C ../restore rev-parse HEAD)"
+          sha256sum oikko.bundle > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oikko-${{ github.sha }}
+          path: |
+            oikko.bundle
+            SHA256SUMS
+          retention-days: 30

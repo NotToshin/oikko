@@ -1,17 +1,18 @@
+import {SearchQuestions} from "./tools";
 import Dashboard from "./dashboard";
 import { PageMotion } from "./motion";
 import { T } from "./language";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "./link";
 import { ArrowUpRight } from "lucide-react";
 import { CardArt } from "./card-art";
-import { address, membership } from "./site";
+import { address, businessProfile, membership } from "./site";
 type Node = React.ReactNode;
 
 export function OfficeAddress() {
   return (
     <a
-      href="https://share.google/KDciAlE6158VVwa33"
+      href={businessProfile}
       target="_blank"
       rel="noopener noreferrer"
       className="underline underline-offset-4"
@@ -192,19 +193,14 @@ export function FAQ() {
           <T>About OIKKO.</T>
         </em>
       </Heading>
-      <div className="questions">
-        {[
+      <SearchQuestions items={[
           [
             "What is OIKKO and how does it work?",
             "OIKKO is a member-based initiative designed to combine individual savings into collective capital. This capital is intended to support lawful business investments, entrepreneurship and long-term economic opportunities for its members.",
           ],
           [
             "How can I become an OIKKO member?",
-            <>
-              <a href={membership}>
-                <T>Ask about eligibility and registration</T>
-              </a>
-            </>,
+            "Ask about eligibility and registration",
           ],
           [
             "How does OIKKO use collective savings?",
@@ -220,25 +216,9 @@ export function FAQ() {
           ],
           [
             "Can I pay for someone else’s investment on OIKKO?",
-            <>
-              <T>Please</T>{" "}
-              <Link prefetch={false} href="/contact#inquiry">
-                <T>check with our team</T>
-              </Link>{" "}
-              <T>before making a contribution on behalf of another person.</T>
-            </>,
+            "Please check with our team before making a contribution on behalf of another person.",
           ],
-        ].map(([q, a], i) => (
-          <details key={i} name="faq" open={!i}>
-            <summary>
-              0{i + 1}. <T>{q}</T>
-            </summary>
-            <p>
-              <T>{a}</T>
-            </p>
-          </details>
-        ))}
-      </div>
+        ]} />
     </section>
   );
 }

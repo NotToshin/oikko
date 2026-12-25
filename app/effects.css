@@ -230,6 +230,8 @@ header .language:hover {
     margin-right: 0;
   }
   #links .language {
+    display: block;
+    order: -1;
     margin: 0;
     min-height: 44px;
   }
