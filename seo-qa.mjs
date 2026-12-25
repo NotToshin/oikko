@@ -88,6 +88,7 @@ for (const path of routes) {
   assert.ok(description.length >= 70 && description.length <= 160,path);
   assert.ok(footer.includes('href="'+(path===bn?en:bn)+'"'),path);
   assert.ok(sitemap.includes('hreflang="bn-BD" href="'+domain+bn+'"'),path);
+  assert.ok(title.replaceAll("&amp;", "&").length <= 60, path + " title length");
   titles.add(title);
   descriptions.add(description);
   assert.equal((html.match(/<h1\b/g) || []).length, 1, path);

@@ -64,7 +64,7 @@ export const pages = {
   },
   "/resources/biniyog": {
     name: "Biniyog guide",
-    title: "Biniyog in Bangladesh | Investment questions answered",
+    title: "Biniyog in Bangladesh | Investment FAQs",
     description: "What does biniyog mean? Read answers about collective investment, monthly contributions, risk sharing and withdrawal terms in Bangladesh.",
     images: [],
     type: "FAQPage",
