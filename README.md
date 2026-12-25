@@ -1,6 +1,6 @@
 # OIKKO (ঐক্য)
 
-Seven public pages for bdoikko.com. See [design and asset map](DESIGN.md), [deployment](HOSTINGER_DEPLOYMENT.md) and [test report](TESTING.md).
+Ten public pages for bdoikko.com. See [design and asset map](DESIGN.md), [deployment](HOSTINGER_DEPLOYMENT.md) and [test report](TESTING.md).
 
 [বাংলা SEO অডিট ও ৯০ দিনের পরিকল্পনা](docs/audit/OIKKO-SEO.pdf) · [Editable Word version](docs/audit/OIKKO-SEO.docx)
 
@@ -14,7 +14,7 @@ Use Node 24 and npm. Run `npm ci`, then `npm run dev`. Open http://localhost:300
 - app/site.ts holds public contact details, the membership destination, routes and SEO settings. Confirm public details before launch.
 - app/globals.css contains Tailwind and responsive styles. Inter and Playfair Display are licensed local Fontsource variable files bundled by next/font/local for reproducible offline builds. Keep their OFL license files with redistributed fonts.
 - app/contact/form.tsx posts JSON to app/api/inquiry/route.ts. Copy .env.example to .env.local and configure all six values for delivery. Restart after edits. No database or submission storage. The recipient is controlled on the server. SMTP acceptance does not confirm inbox delivery.
-- Career links prefill an inquiry. Membership opens the separate application. Publish named leaders only after verification. The resources page contains short educational notes. Social links are omitted until URLs are supplied.
+- Career links prefill an inquiry. Membership links open a prefilled inquiry while the portal is unavailable. See RELEASE.md before enabling registration. Publish named leaders only after verification. The resources page contains short educational notes. Social links are omitted until URLs are supplied.
 
 ## Verification
 

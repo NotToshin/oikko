@@ -22,6 +22,9 @@ try {
     "how-it-works",
     "resources",
     "career",
+    "resources/biniyog",
+    "privacy-policy",
+    "terms-and-conditions",
     "contact",
   ];
   for (const width of [1920, 1440, 1280, 1024, 768, 430, 390, 360, 375, 320]) {
@@ -76,7 +79,7 @@ try {
           .toFile(
             ".next/" +
               (process.env.QA_PREFIX || "") +
-              (path || "home") +
+              (path || "home").replaceAll("/", "-") +
               width +
               ".png",
           );

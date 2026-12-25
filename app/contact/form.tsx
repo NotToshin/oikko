@@ -4,17 +4,21 @@ import { T, useTranslate } from "../language";
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
-import { types, email } from "../site";
+import { phonePattern, types, email } from "../site";
 export default function Form() {
-  const job = useSearchParams().get("job")?.slice(0, 100);
-  return <InquiryFields job={job} />;
+  const params = useSearchParams();
+  const job = params.get("job")?.slice(0, 100);
+  const membership = !job && params.get("topic") === "membership";
+  return <InquiryFields key={JSON.stringify([job, membership])} job={job} membership={membership} />;
 }
 
 export function InquiryFields({
   job,
+  membership = false,
   loading = false,
 }: {
   job?: string;
+  membership?: boolean;
   loading?: boolean;
 }) {
   const translate = useTranslate();
@@ -22,7 +26,6 @@ export function InquiryFields({
     [notice, setNotice] = useState("");
   return (
     <form
-      key={job}
       aria-busy={busy || loading}
       inert={loading}
       onInvalid={() => setNotice("")}
@@ -56,6 +59,12 @@ export function InquiryFields({
         }
       }}
     >
+      {membership && (
+        <div className="full text-sm">
+          <T>An inquiry does not register you. Ask about eligibility, fees and withdrawal rules before joining.</T>{" "}
+          <a className="underline" href="/terms-and-conditions"><T>Terms and Conditions</T></a>
+        </div>
+      )}
       <label className="full">
         <T>Full name</T>
         <input
@@ -86,13 +95,17 @@ export function InquiryFields({
           type="tel"
           autoComplete="tel"
           placeholder={translate("Enter your mobile number")}
-          pattern="[+]?[0-9 ]{7,20}"
-          title={translate("Use 7–20 digits or spaces with optional leading +")}
+          pattern={phonePattern}
+          maxLength={21}
+          aria-describedby="phone-help"
         />
+        <span id="phone-help" className="block mt-1">
+          <T>Use 7–15 digits. Spaces and a leading + are optional.</T>
+        </span>
       </label>
       <label>
         <T>Inquiry Type</T>
-        <select name="type" required defaultValue={job ? "Career" : ""}>
+        <select name="type" required defaultValue={job ? "Career" : membership ? "Membership" : ""}>
           <option disabled value="">
             <T>Select inquiry type</T>
           </option>
@@ -110,7 +123,7 @@ export function InquiryFields({
           name="subject"
           maxLength={150}
           placeholder={translate("Enter your subject")}
-          defaultValue={job ? "Application for " + job : ""}
+          defaultValue={job ? translate("Career inquiry") + " — " + job : membership ? translate("Membership inquiry") : ""}
         />
       </label>
       <label className="full">
@@ -122,6 +135,11 @@ export function InquiryFields({
           placeholder={translate("Tell us how we can help...")}
         />
       </label>
+      <div className="full text-sm">
+        <T>Do not send ID documents or banking details.</T>{" "}
+        <a className="underline" href="/privacy-policy"><T>Privacy Policy</T></a>
+        {" · "}<a className="underline" href={"mailto:" + email}>{email}</a>
+      </div>
       <button className="btn green" disabled={busy || loading}>
         <span className="submit-label">
           <span aria-hidden="true">
@@ -133,7 +151,7 @@ export function InquiryFields({
         </span>
         <ArrowUpRight />
       </button>
-      <div role="status" data-success={notice.startsWith("Your inquiry")}>
+      <div className="full" role="status" data-success={notice.startsWith("Your inquiry")}>
         <T>{notice}</T>
       </div>
     </form>

@@ -32,6 +32,7 @@ export default function Dashboard() {
   const dialog = useRef<HTMLDialogElement>(null);
   return (
     <div className={styles.preview}>
+      <div className="pb-2 text-sm text-white">{bn ? "নমুনা ড্যাশবোর্ড" : "Sample dashboard"}</div>
       <div
         className={styles.frame}
         role="region"
@@ -83,15 +84,15 @@ export default function Dashboard() {
           </button>
           <span aria-hidden="true">😊</span>
           <h2 id="join-title">
-            {bn ? "নিজের ড্যাশবোর্ড চান?" : "Ready for your own dashboard?"}
+            {bn ? "নমুনা ড্যাশবোর্ড" : "Sample dashboard"}
           </h2>
           <p>
             {bn
-              ? "আজই ঐক্যের সদস্য হোন। আপনার সঞ্চয়, বিনিয়োগ ও স্টেটমেন্ট দেখুন এক জায়গায়।"
-              : "Join OIKKO today to track your savings, follow your investments and view your statements in one place."}
+              ? "এখানে দেখানো তথ্য উদাহরণ মাত্র। বর্তমানে কোন সেবা চালু আছে তা জানতে আমাদের সঙ্গে যোগাযোগ করুন।"
+              : "These figures are illustrative. Ask our team which services are currently available."}
           </p>
           <a className="btn" href={membership}>
-            {bn ? "নিজের ড্যাশবোর্ড পেতে আবেদন করুন" : "Apply for dashboard access"}
+            {bn ? "সদস্যপদ সম্পর্কে জানুন" : "Ask about membership"}
             <ArrowUpRight />
           </a>
         </div>

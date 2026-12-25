@@ -104,7 +104,7 @@ for (const path of routes) {
     "YouTube",
     "WhatsApp",
   ]) {
-    assert.ok(html.includes('aria-label="' + icon + '"'));
+    assert.ok(!footer.includes('aria-label="' + icon + '"'));
   }
   const org = graph.find((node) => node["@type"] === "Organization");
   assert.equal(org.telephone, internationalPhone);
@@ -112,11 +112,13 @@ for (const path of routes) {
   for (const href of [phoneHref, "mailto:" + email]) {
     assert.equal(
       html.split('href="' + href + '"').length - 1,
-      path === "/contact" ||
-        (href === "mailto:" + email &&
-          ["/privacy-policy", "/terms-and-conditions"].includes(path))
-        ? 2
-        : 1,
+      path === "/contact" && href === "mailto:" + email
+        ? 3
+        : path === "/contact" ||
+            (href === "mailto:" + email &&
+              ["/privacy-policy", "/terms-and-conditions"].includes(path))
+          ? 2
+          : 1,
       path + " " + href,
     );
   }
