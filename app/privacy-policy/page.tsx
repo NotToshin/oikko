@@ -30,8 +30,8 @@ const sections = [
     "Messages may remain in email records after a reply. Contact us to ask about retention or deletion of a specific inquiry. Never send passwords, verification codes, PINs, full bank details or identity documents through the public inquiry form.",
   ],
   [
-    "Member portal and external sites",
-    "The membership link opens members.bdoikko.com. Review the privacy notices and terms there before submitting registration, verification or payment information. Other linked services may handle your data differently.",
+    "Membership inquiries and external sites",
+    "Membership inquiries use the contact form and are sent by email. Other linked services may handle your data differently.",
   ],
   [
     "Questions and privacy requests",

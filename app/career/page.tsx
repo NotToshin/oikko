@@ -16,8 +16,8 @@ export default function Career() {
       </Hero>
       <section className="wrap center narrow">
         <Heading
-          label="Current Opportunities"
-          desc="Explore available positions and take the next step towards building your career with OIKKO."
+          label="Career inquiries"
+          desc="Ask whether a role is open and confirm the duties, requirements and deadline before sending a CV."
         >
           <T>Find Your Next</T>
           <br />
@@ -46,7 +46,7 @@ export default function Career() {
                 tone="green"
                 href={"/contact?job=" + encodeURIComponent(title) + "#inquiry"}
               >
-                <T>Apply</T>
+                <T>Ask about this role</T>
               </Button>
             </article>
           ))}

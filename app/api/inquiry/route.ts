@@ -1,5 +1,5 @@
 import nodemailer from "nodemailer";
-import { types, email as publicEmail } from "../../site";
+import { phonePattern, types, email as publicEmail } from "../../site";
 export async function POST(request: Request) {
   const error = (status: number) => new Response(null, { status });
   if (!request.headers.get("content-type")?.startsWith("application/json"))
@@ -27,7 +27,7 @@ export async function POST(request: Request) {
   const { name, email, phone, type, subject, message } = data;
   if (
     !types.includes(type) ||
-    !/^\+?\d{7,15}$/.test(phone.replaceAll(" ", "")) ||
+    !new RegExp("^" + phonePattern + "$").test(phone) ||
     !/^[-a-z0-9._+%]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email)
   )
     return error(400);

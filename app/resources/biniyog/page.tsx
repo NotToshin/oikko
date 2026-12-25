@@ -113,6 +113,7 @@ export default function InvestmentGuide() {
               </div>
             ))}
             <div className={styles.links}>
+              <Link href="/terms-and-conditions">{lang === "bn" ? "শর্তাবলি" : "Terms and conditions"}</Link>
               <Link href="/investments">{lang === "bn" ? "বিনিয়োগ ও ঝুঁকি" : "Investment model and risks"}</Link>
               <Link href="/how-it-works">{lang === "bn" ? "সদস্যপদ ও উত্তোলন" : "Membership and withdrawals"}</Link>
               <Link href="/contact#inquiry">{lang === "bn" ? "ঐক্যকে প্রশ্ন করুন" : "Ask OIKKO a question"}</Link>

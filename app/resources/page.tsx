@@ -129,6 +129,7 @@ export default function Resources() {
                   <T>Read more</T>
                 </summary>
                 <T>{explanation}</T>
+                <Link className="block underline" href="/resources/biniyog"><T>Read the investment guide</T></Link>
               </details>
             </div>
           ))}

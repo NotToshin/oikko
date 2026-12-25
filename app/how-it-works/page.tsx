@@ -44,7 +44,7 @@ export default function HowItWorks() {
             </Heading>
             <div className="actions">
               <Button href={membership}>
-                <T>Open an Account</T>
+                <T>Ask about membership</T>
               </Button>
             </div>
           </div>

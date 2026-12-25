@@ -56,6 +56,7 @@ export default function About() {
               </T>
             </div>
           </div>
+          <p><T>These projections assume all 5,000 target members contribute ৳1,000 each month.</T></p>
           <div className="stats">
             {[
               ["5,000", "Target Members"],
@@ -157,30 +158,6 @@ export default function About() {
             ],
           ]}
         />
-      </section>
-      <section className="wrap center">
-        <Heading
-          label="Our Leadership"
-          desc="OIKKO leadership philosophy is built on responsible governance, ethical decision-making and long-term value creation. Our vision is to bring experienced professionals and business leaders together to guide the platform towards sustainable collective growth."
-        >
-          <T>Guided by Experience.</T>
-          <br />
-          <em>
-            <T>Driven by Responsibility.</T>
-          </em>
-        </Heading>
-        <div className="directors">
-          {[1, 2, 3].map((slot) => (
-            <article key={slot}>
-              <svg viewBox="0 0 240 180" aria-hidden="true">
-                <circle cx="120" cy="65" r="40" />
-                <path d="M22 180Q24 122 92 111L120 139L148 111Q216 122 218 180Z" />
-              </svg>
-              <h3><T>Director</T></h3>
-              <p><T>Profile coming soon</T></p>
-            </article>
-          ))}
-        </div>
       </section>
     </>
   );

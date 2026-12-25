@@ -14,7 +14,7 @@ export default function Home() {
         accent="Collective Savings"
       >
         <T>
-          OIKKO members are building greater opportunities for businesses in Bangladesh through collective savings.
+          Explore how OIKKO proposes to pool savings to support businesses in Bangladesh.
         </T>
       </Hero>
       <section className="wrap introduction">
@@ -40,12 +40,11 @@ export default function Home() {
           <article>
             <div>
               <h2>
-                <T>50+</T>
+                <T>5,000</T>
               </h2>
               <p>
                 <T>
-                  Already onboard, growing together through collective
-                  opportunities.
+                  Target Members
                 </T>
               </p>
             </div>

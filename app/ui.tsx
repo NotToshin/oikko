@@ -81,7 +81,7 @@ export function Hero({
           <>
             <div className="actions justify-center">
               <Button href={membership}>
-                <T>Apply for membership</T>
+                <T>Ask about membership</T>
               </Button>
               <Button href="/how-it-works" tone="white">
                 <T>Discover How It Works</T>
@@ -201,11 +201,9 @@ export function FAQ() {
           [
             "How can I become an OIKKO member?",
             <>
-              <T>Use the</T>{" "}
               <a href={membership}>
-                <T>membership application</T>
-              </a>{" "}
-              <T>or contact our team for help with eligibility.</T>
+                <T>Ask about eligibility and registration</T>
+              </a>
             </>,
           ],
           [

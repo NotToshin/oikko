@@ -95,6 +95,7 @@ export default function Investments() {
             </T>
           </p>
         </div>
+        <p><T>These sectors are examples under consideration. They do not indicate active projects.</T></p>
         <Carousel />
       </section>
       <section className="wrap center">

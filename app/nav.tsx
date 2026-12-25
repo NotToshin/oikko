@@ -109,7 +109,7 @@ export default function Nav() {
           />
         </Link>
         <a className="btn" href={membership}>
-          <T>Become a Member</T> <ArrowUpRight />
+          <T>Membership</T> <ArrowUpRight />
         </a>
         <button
           ref={toggle}
@@ -134,6 +134,7 @@ export default function Nav() {
               <T>{label}</T>
             </Link>
           ))}
+          <LanguageSwitch />
         </div>
       </nav>
       <LanguageSwitch />

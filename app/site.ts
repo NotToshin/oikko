@@ -1,5 +1,5 @@
 export const domain = "https://bdoikko.com";
-export const membership = "https://members.bdoikko.com";
+export const membership = "/contact?topic=membership#inquiry";
 export const links = [
   ["About Us", "/about"],
   ["Investments", "/investments"],
@@ -14,4 +14,6 @@ export const email = "info@bdoikko.com";
 export const phone = "+880 1332-541019";
 export const internationalPhone = phone.replace(/[ -]/g, "");
 export const phoneHref = "tel:" + internationalPhone;
+// Match 7–15 digits with optional spaces and a single leading plus.
+export const phonePattern = String.raw`[+]?(?: *[0-9]){7,15} *`;
 export const types = ["Membership", "Investment", "Career", "General inquiry"];

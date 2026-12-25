@@ -40,7 +40,7 @@ export const pages = {
   "/how-it-works": {
     name: "How It Works",
     title: "OIKKO Membership, Contributions & Withdrawals",
-    description: "Follow the steps to apply for OIKKO membership, understand the proposed ৳1,000 monthly contribution, track investments and request a withdrawal.",
+    description: "Explore proposed OIKKO membership steps, monthly contributions of ৳1,000, investment reporting and withdrawal conditions in Bangladesh.",
     images: ["contribute", "deposits", "register", "registration-review", "allocation", "track", "withdrawals"],
     type: "WebPage",
   },
@@ -68,7 +68,7 @@ export const pages = {
   "/career": {
     name: "Careers",
     title: "Finance & Business Development Careers in Dhaka",
-    description: "Explore roles in investment, business development, marketing and member support at OIKKO in Dhaka, Bangladesh. Review the role descriptions and how to apply.",
+    description: "Explore roles in investment, business development, marketing and member support at OIKKO in Dhaka, Bangladesh. Ask about vacancies and how to apply.",
     images: [],
     type: "CollectionPage",
   },

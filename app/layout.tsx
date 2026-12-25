@@ -7,7 +7,6 @@ import Link from "next/link";
 import Image from "next/image";
 import Script from "next/script";
 import Nav from "./nav";
-import { StoreBadges, SocialIcons } from "./footer-channels";
 import { JsonLd } from "./seo";
 import { Button, OfficeAddress } from "./ui";
 import {
@@ -128,14 +127,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     </h2>
                     <p>
                       <T>
-                        Become part of a community that believes in organized
-                        savings, collective strength, and productive business
-                        opportunities.
+                        Proposed monthly contribution: ৳1,000. Capital is at risk and withdrawals are subject to review.
                       </T>
                     </p>
+                    <Link className="underline" href="/terms-and-conditions"><T>Terms and Conditions</T></Link>
                     <div className="actions">
                       <Button href={membership}>
-                        <T>Start your application</T>
+                        <T>Ask about membership</T>
                       </Button>
                       <Button href="/contact#inquiry" tone="white">
                         <T>Talk to Our Team</T>
@@ -169,7 +167,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                         build a stronger economic future together.
                       </T>
                     </p>
-                    <StoreBadges />
                   </div>
                   <div>
                     <h3>
@@ -188,7 +185,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                       <T>Biniyog in Bangladesh</T>
                     </Link>
                     <a href={membership}>
-                      <T>Join OIKKO</T>
+                      <T>Ask about membership</T>
                     </a>
                   </div>
                   <div>
@@ -199,7 +196,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                       <T>About OIKKO</T>
                     </Link>
                     <Link href="/career">
-                      <T>Job openings</T>
+                      <T>Career inquiries</T>
                     </Link>
                     <h3>
                       <T>Legal</T>
@@ -223,7 +220,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     <Link href="/contact">
                       <T>Send an inquiry</T>
                     </Link>
-                    <SocialIcons />
                   </div>
                   <small>
                     © 2026 OIKKO. <T>All rights reserved.</T>
