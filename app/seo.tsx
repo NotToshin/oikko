@@ -44,7 +44,7 @@ export const pages = {
   "/investments": {
     name: "Investments",
     title: "Biniyog in Bangladesh | Investment Model & Risks",
-    description: "Explore OIKKO’s proposed collective investment model in Bangladesh, from textiles and agriculture to digital services. See how profit sharing and capital risk work.",
+    description: "Explore OIKKO’s proposed investments in Bangladesh, from textiles to agriculture. Learn how profit sharing works and why capital is at risk.",
     images: ["sector1", "sector2", "sector3", "sector4", "sector5"],
     type: "WebPage",
   },
@@ -64,8 +64,8 @@ export const pages = {
   },
   "/resources/biniyog": {
     name: "Biniyog guide",
-    title: "বিনিয়োগ কী? | Biniyog in Bangladesh",
-    description: "বাংলাদেশে সম্মিলিত বিনিয়োগ, মাসিক জমা, লাভ-ক্ষতি ও টাকা তোলার শর্ত জানুন। Read the English and Bangla guide to OIKKO’s proposed investment model.",
+    title: "Biniyog in Bangladesh | Investment questions answered",
+    description: "What does biniyog mean? Read answers about collective investment, monthly contributions, risk sharing and withdrawal terms in Bangladesh.",
     images: [],
     type: "FAQPage",
   },
@@ -93,21 +93,24 @@ export function imageUrl(name: string) {
 }
 
 const bangla: Record<Path, [string,string]> = {
- "/":["বাংলাদেশে সম্মিলিত সঞ্চয় ও বিনিয়োগ","ঐক্যের প্রস্তাবিত সঞ্চয় মডেল, মাসিক জমা ও বিনিয়োগের ঝুঁকি জানুন।"],
- "/contact":["যোগাযোগ করুন","মিরপুরে ঐক্যের ঠিকানা, ফোন, ইমেইল ও প্রশ্ন পাঠানোর ফরম দেখুন।"],
- "/about":["ঐক্য সম্পর্কে","ঐক্যের লক্ষ্য, মূল্যবোধ ও সম্মিলিত সঞ্চয়ের পরিকল্পনা জানুন।"],
- "/investments":["বিনিয়োগের ধরন ও ঝুঁকি","সম্ভাব্য খাত, লাভ ও ক্ষতির ভাগ এবং মূলধনের ঝুঁকি বুঝুন।"],
- "/how-it-works":["সদস্যপদ ও মাসিক জমা","সদস্যপদের যোগ্যতা, প্রস্তাবিত মাসিক জমা ও উত্তোলনের প্রক্রিয়া জানুন।"],
- "/career":["কর্মজীবন","ঢাকায় ঐক্যের বিভিন্ন পদ ও নিয়োগ সম্পর্কে প্রশ্ন করুন।"],
- "/privacy-policy":["গোপনীয়তা নীতি","ঐক্য কীভাবে তথ্য সংগ্রহ, ব্যবহার ও সংরক্ষণ করে তা জানুন।"],
- "/terms-and-conditions":["শর্তাবলি","সদস্যপদ, অবদান, বিনিয়োগ ও উত্তোলনের শর্তাবলি পড়ুন।"],
- "/resources":["সঞ্চয় ও বিনিয়োগ নির্দেশিকা","বিনিয়োগবিষয়ক নিবন্ধ ও সাধারণ প্রশ্নের উত্তর পড়ুন।"],
- "/resources/biniyog":["বিনিয়োগ কী","সম্মিলিত বিনিয়োগ সম্পর্কে বাংলা ও ইংরেজিতে প্রশ্নোত্তর পড়ুন।"],
- "/resources/contributions":["মাসিক জমার হিসাব মেলাবেন যেভাবে","রসিদ দেখে জমা, উত্তোলন ও খরচ মেলানোর উদাহরণ পড়ুন।"],
- "/resources/withdrawals":["উত্তোলনের আগে যে প্রশ্নগুলো করবেন","নোটিশ, খরচ, অনুমোদন ও টাকা পাওয়ার সময় যাচাই করুন।"],
+ "/":["বাংলাদেশে সম্মিলিত সঞ্চয় ও বিনিয়োগ","বাংলাদেশে ঐক্যের প্রস্তাবিত সম্মিলিত সঞ্চয় মডেল কীভাবে কাজ করে, মাসে কত টাকা জমা দেওয়ার প্রস্তাব আছে এবং বিনিয়োগে কী ঝুঁকি রয়েছে তা জানুন।"],
+ "/contact":["যোগাযোগ করুন","মিরপুরে ঐক্যের অফিসের ঠিকানা, ফোন নম্বর ও ইমেইল দেখুন। সদস্যপদ, বিনিয়োগ বা চাকরি সম্পর্কে জানতে যোগাযোগ ফরমে প্রশ্ন পাঠান।"],
+ "/about":["ঐক্য সম্পর্কে","ঐক্যের লক্ষ্য, মূল্যবোধ এবং বাংলাদেশের উৎপাদনশীল ব্যবসায় সম্মিলিত সঞ্চয় ব্যবহারের প্রস্তাবিত পরিকল্পনা সম্পর্কে জানুন।"],
+ "/investments":["বিনিয়োগের ধরন ও ঝুঁকি","ঐক্য কোন কোন ব্যবসায় বিনিয়োগের কথা বিবেচনা করছে, কীভাবে লাভ ও ক্ষতি ভাগ হতে পারে এবং মূলধন হারানোর ঝুঁকি কী তা জানুন।"],
+ "/how-it-works":["সদস্যপদ ও মাসিক জমা","সদস্যপদের প্রস্তুতি যাচাই করুন, মাসিক সঞ্চয়ের হিসাব করুন এবং টাকা জমা, বিনিয়োগ ও উত্তোলনের প্রস্তাবিত ধাপগুলো দেখুন।"],
+ "/career":["কর্মজীবন","ঢাকায় ঐক্যের অর্থায়ন, বিপণন ও সদস্যসেবা দলের বিভিন্ন পদ দেখুন। শূন্যপদ, যোগ্যতা ও আবেদনের সময়সীমা সম্পর্কে জানতে প্রশ্ন করুন।"],
+ "/privacy-policy":["গোপনীয়তা নীতি","যোগাযোগ ফরমের তথ্য কীভাবে ইমেইলে পৌঁছায়, ব্রাউজারে কী থাকে এবং তথ্য মুছে ফেলার অনুরোধ কীভাবে করবেন তা জানুন।"],
+ "/terms-and-conditions":["শর্তাবলি","ঐক্যের ওয়েবসাইট ব্যবহারের শর্ত, প্রস্তাবিত সদস্যপদ, মাসিক জমা, বিনিয়োগে ক্ষতির ঝুঁকি এবং টাকা উত্তোলনের সীমাবদ্ধতা পড়ুন।"],
+ "/resources":["সঞ্চয় ও বিনিয়োগ নির্দেশিকা","সম্মিলিত সঞ্চয় ও বিনিয়োগ নিয়ে সাধারণ প্রশ্নের উত্তর খুঁজুন। মাসিক জমার হিসাব মেলানো ও টাকা উত্তোলনের নির্দেশিকা পড়ুন।"],
+ "/resources/biniyog":["বিনিয়োগ কী","বিনিয়োগ কী এবং কোন ঝুঁকিগুলো আগে যাচাই করবেন? ঐক্যের প্রস্তাবিত সম্মিলিত বিনিয়োগ, লাভ-ক্ষতি ও উত্তোলন নিয়ে প্রশ্নের উত্তর পড়ুন।"],
+ "/resources/contributions":["মাসিক জমার হিসাব মেলাবেন যেভাবে","মাসিক সঞ্চয়ের রসিদ ও বিবরণী মিলিয়ে জমা, উত্তোলন ও ফি যাচাই করুন। হিসাব না মিললে কীভাবে কারণ খুঁজবেন তা উদাহরণসহ দেখুন।"],
+ "/resources/withdrawals":["উত্তোলনের আগে যে প্রশ্নগুলো করবেন","উত্তোলনের আগে নোটিশের সময়, ফি, অনুমোদন ও টাকা পাওয়ার তারিখ সম্পর্কে কী প্রশ্ন করবেন এবং কোন নথি রাখবেন তা জানুন।"],
 };
 export function localized(path:string,bn:boolean) {
  return bn ? "/bn" + (path === "/" ? "" : path) : path;
+}
+export function alternateUrls(path: string) {
+  return {"en-BD":domain+path, "bn-BD":domain+localized(path,true), "x-default":domain+path};
 }
 export function meta(path: Path,bn=false): Metadata {
   const page = bn ? {title:bangla[path][0],description:bangla[path][1]} : pages[path];
@@ -125,7 +128,7 @@ export function meta(path: Path,bn=false): Metadata {
     title,
     description: page.description,
     verification: {google: process.env.GOOGLE_SITE_VERIFICATION},
-    alternates: { canonical: url, languages: { "en-BD": domain+path, "bn-BD":domain+localized(path,true), "x-default":domain+path } },
+    alternates: { canonical: url, languages: alternateUrls(path) },
     robots: {
       index: true,
       follow: true,
@@ -135,7 +138,7 @@ export function meta(path: Path,bn=false): Metadata {
       title,
       description: page.description,
       url,
-      type: "website",
+      type: pages[path].type === "Article" ? "article" : "website",
       locale: bn ? "bn_BD" : "en_BD",
       siteName: "OIKKO",
       images: [image],
@@ -186,12 +189,17 @@ function Schema({path,answers,bn}:{path:Path;answers?:Answer[];bn:boolean}) {
       url,
       name: bn ? bangla[path][0] : page.title,
       description: bn ? bangla[path][1] : page.description,
-      inLanguage: answers ? ["bn-BD", "en"] : bn ? "bn-BD" : "en",
+      inLanguage: bn ? "bn-BD" : "en",
+      ...(page.type === "Article" ? {
+        headline: bn ? bangla[path][0] : page.title,
+        author: { "@id": domain + "/#organization" },
+        mainEntityOfPage: url,
+      } : {}),
       isPartOf: { "@id": domain + "/#website" },
       publisher: { "@id": domain + "/#organization" },
       image: page.images.length ? page.images.map(imageUrl) : undefined,
       breadcrumb,
-      mainEntity: answers?.map(({ question, answer, language }) => ({
+      mainEntity: answers?.filter(a=>a.language===(bn?"bn":"en")).map(({ question, answer, language }) => ({
         "@type": "Question",
         name: question,
         inLanguage: language,

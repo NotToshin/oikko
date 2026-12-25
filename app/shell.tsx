@@ -2,7 +2,7 @@ import { ViewTransition } from "react";
 import Observer from "./observer";
 import Loader from "./loader";
 
-import { Language, T } from "./language";
+import { Language, LanguageLink, T } from "./language";
 import localFont from "next/font/local";
 import Link from "./link";
 import Image from "next/image";
@@ -184,6 +184,7 @@ export default function Layout({ children, bn = false }: { children: React.React
                     <h3>
                       <T>Platform</T>
                     </h3>
+                    <LanguageLink />
                     <Link href="/how-it-works">
                       <T>Membership steps</T>
                     </Link>

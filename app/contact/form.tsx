@@ -6,6 +6,26 @@ import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { phonePattern, types, email } from "../site";
+// Use the Google tag installed by GTM. Never pass form fields or query strings.
+function trackMembershipInquiry() {
+  try {
+    const w = window as Window & {
+      gtag?: (...args: unknown[]) => void;
+      dataLayer?: unknown[];
+    };
+    const tag = w.gtag ?? function (...args: unknown[]) {
+      // eslint-disable-next-line prefer-rest-params -- Google tag consumes Arguments objects, not arrays.
+      if (args.length) (w.dataLayer ??= []).push(arguments);
+    };
+    tag("event", "membership_inquiry_accepted", {
+      send_to: "G-4228GDQ0VW",
+      page_location: location.origin + location.pathname,
+      site_language: document.documentElement.lang,
+    });
+  } catch {
+    // A blocked tag must never turn accepted mail into a retry.
+  }
+}
 export default function Form() {
   const params = useSearchParams();
   const job = params.get("job")?.slice(0, 100);
@@ -44,10 +64,7 @@ export function InquiryFields({
             body: JSON.stringify(Object.fromEntries(fields)),
           });
           if (res.status===204) {
-            if(fields.get("type")==="Membership"){
-              const w=window as Window & {dataLayer?:unknown[]};
-              (w.dataLayer??=[]).push({event:"membership_inquiry_accepted",language:document.documentElement.lang});
-            }
+            if (fields.get("type") === "Membership") trackMembershipInquiry();
             form.reset();
             setNotice("Your inquiry was accepted for delivery.");
           } else
