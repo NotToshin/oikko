@@ -1,4 +1,5 @@
 "use client";
+import Link from "../link";
 import { T, useTranslate } from "../language";
 
 import { useState } from "react";
@@ -36,17 +37,22 @@ export function InquiryFields({
         setBusy(true);
         setNotice("");
         try {
+          const fields = new FormData(form);
           const res = await fetch("/api/inquiry", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(Object.fromEntries(new FormData(form))),
+            body: JSON.stringify(Object.fromEntries(fields)),
           });
-          if (res.ok) {
+          if (res.status===204) {
+            if(fields.get("type")==="Membership"){
+              const w=window as Window & {dataLayer?:unknown[]};
+              (w.dataLayer??=[]).push({event:"membership_inquiry_accepted",language:document.documentElement.lang});
+            }
             form.reset();
             setNotice("Your inquiry was accepted for delivery.");
           } else
             setNotice(
-              res.status === 400
+              res.status === 429 ? "Too many inquiries. Please try again later." : res.status === 400
                 ? "Check your details and try again."
                 : "Unable to send your inquiry. Please email " +
                     email +
@@ -59,10 +65,11 @@ export function InquiryFields({
         }
       }}
     >
+      <div hidden aria-hidden="true"><input name="website" tabIndex={-1} autoComplete="off" /></div>
       {membership && (
         <div className="full text-sm">
           <T>An inquiry does not register you. Ask about eligibility, fees and withdrawal rules before joining.</T>{" "}
-          <a className="underline" href="/terms-and-conditions"><T>Terms and Conditions</T></a>
+          <Link className="underline" href="/terms-and-conditions"><T>Terms and Conditions</T></Link>
         </div>
       )}
       <label className="full">
@@ -137,7 +144,7 @@ export function InquiryFields({
       </label>
       <div className="full text-sm">
         <T>Do not send ID documents or banking details.</T>{" "}
-        <a className="underline" href="/privacy-policy"><T>Privacy Policy</T></a>
+        <Link className="underline" href="/privacy-policy"><T>Privacy Policy</T></Link>
         {" · "}<a className="underline" href={"mailto:" + email}>{email}</a>
       </div>
       <button className="btn green" disabled={busy || loading}>

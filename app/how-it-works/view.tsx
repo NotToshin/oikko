@@ -1,4 +1,7 @@
-import { meta, PageSchema } from "../seo";
+import Publications from "../publications";
+import Link from "../link";
+import {Checklist,Savings} from "../tools";
+import { PageSchema } from "../seo";
 import { T } from "../language";
 import Image from "next/image";
 import { Button, Cards, Heading, Hero } from "../ui";
@@ -7,7 +10,6 @@ import Journey from "./journey";
 import Withdrawal from "./withdrawal";
 import styles from "./page.module.css";
 
-export const metadata = meta("/how-it-works");
 
 export default function HowItWorks() {
   return (
@@ -214,14 +216,17 @@ export default function HowItWorks() {
               cancellation policies before committing capital. For details on
               eligibility and procedures,
             </T>{" "}
-            <a className="underline" href="/contact#inquiry">
+            <Link className="underline" href="/contact#inquiry">
               <T>contact the OIKKO support team</T>
-            </a>
+            </Link>
             .
           </div>
         </div>
         <Withdrawal />
       </section>
+      <Savings />
+      <Checklist />
+      <Publications section="policies" />
     </>
   );
 }

@@ -1,8 +1,7 @@
-import { meta, PageSchema } from "../seo";
+import { PageSchema } from "../seo";
 import { T } from "../language";
 import { MapPin, Clock } from "lucide-react";
 import { Button, Heading, Hero } from "../ui";
-export const metadata = meta("/career");
 export default function Career() {
   return (
     <>

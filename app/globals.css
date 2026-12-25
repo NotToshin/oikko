@@ -1094,3 +1094,19 @@ footer .wrap > small {
     grid-template-columns: 1fr;
   }
 }
+
+.skip-link {position:fixed;left:1rem;top:1rem;padding:1rem;background:white;color:var(--dark);z-index:100;transform:translateY(-180%)}
+.skip-link:focus{transform:none}
+:focus-visible{outline:3px solid var(--green);outline-offset:4px;box-shadow:0 0 0 4px white}
+.reading{width:min(88%,740px);margin:4rem auto;line-height:1.75}
+.reading h2{font-size:clamp(1.5rem,4vw,2.2rem);margin:2rem 0 1rem;line-height:1.3}
+.reading p{margin:1rem 0}
+.check-row{display:flex;align-items:center;gap:1rem;padding:1rem 0;font-size:1rem;border-bottom:1px solid var(--line)}
+.check-row input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--green)}
+.questions input{max-width:100%;width:100%}
+html[lang=bn] :is(h1,h2,h3,summary){line-height:1.35}
+
+.calc{background:#edf5ef;color:var(--dark);border-radius:20px;padding:clamp(18px,4vw,40px)}
+.calc h2{margin-top:0}
+.calc label{font-size:1rem}
+.calc input{width:100%;background:white}

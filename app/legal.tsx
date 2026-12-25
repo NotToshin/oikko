@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "./link";
 import { T } from "./language";
 import { PageMotion } from "./motion";
 import { PageSchema, pages } from "./seo";

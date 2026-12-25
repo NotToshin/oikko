@@ -1,9 +1,8 @@
-import { meta, PageSchema } from "./seo";
+import { PageSchema } from "./seo";
 import { T } from "./language";
 import { Introduction } from "./motion";
 import { Hero, Heading, FAQ, Button, Model } from "./ui";
 import Image from "next/image";
-export const metadata = meta("/");
 export default function Home() {
   return (
     <>

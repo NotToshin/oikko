@@ -1,9 +1,10 @@
 import { ViewTransition } from "react";
+import Observer from "./observer";
 import Loader from "./loader";
 
 import { Language, T } from "./language";
 import localFont from "next/font/local";
-import Link from "next/link";
+import Link from "./link";
 import Image from "next/image";
 import Script from "next/script";
 import Nav from "./nav";
@@ -11,6 +12,7 @@ import { JsonLd } from "./seo";
 import { Button, OfficeAddress } from "./ui";
 import {
   streetAddress,
+  businessProfile,
   email,
   membership,
   phone,
@@ -38,10 +40,17 @@ const play = localFont({
   ],
   variable: "--play",
 });
-export default function Layout({ children }: { children: React.ReactNode }) {
+export default function Layout({ children, bn = false }: { children: React.ReactNode; bn?: boolean }) {
+  const whatsapp=process.env.VERIFIED_WHATSAPP_NUMBER;
+  const social = [
+    ["Facebook",process.env.OIKKO_FACEBOOK,"facebook.com"],
+    ["LinkedIn",process.env.OIKKO_LINKEDIN,"linkedin.com"],
+    ["YouTube",process.env.OIKKO_YOUTUBE,"youtube.com"],
+    ["Instagram",process.env.OIKKO_INSTAGRAM,"instagram.com"],
+  ].filter(([,url,domain])=> url && domain && (url.startsWith("https://"+domain+"/")||url.startsWith("https://www."+domain+"/")));
   return (
     <html
-      lang="en"
+      lang={bn ? "bn" : "en"}
       data-scroll-behavior="smooth"
       className={inter.variable + " " + play.variable}
     >
@@ -80,6 +89,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 logo: domain + "/art/logo.webp",
                 email,
                 telephone: internationalPhone,
+                sameAs: [businessProfile,...social.map(([,url])=>url)],
                 address: {
                   "@type": "PostalAddress",
                   streetAddress,
@@ -107,14 +117,16 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             ],
           }}
         />
-        <Language>
+        <Language bn={bn}>
+          <a className="skip-link" href="#main">{bn ? "মূল বিষয়বস্তুতে যান" : "Skip to content"}</a>
+          <Observer />
           <Loader />
           <Nav />
           <Motion />
           <div id="smooth-wrapper">
             <div id="smooth-content">
               <ViewTransition name="page">
-                <main>{children}</main>
+                <main id="main" tabIndex={-1}>{children}</main>
               </ViewTransition>
               <aside>
                 <div className="wrap">
@@ -184,9 +196,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     <Link href="/resources/biniyog">
                       <T>Biniyog in Bangladesh</T>
                     </Link>
-                    <a href={membership}>
+                    <Link href={membership}>
                       <T>Ask about membership</T>
-                    </a>
+                    </Link>
                   </div>
                   <div>
                     <h3>
@@ -214,9 +226,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     </h3>
                     <address>
                       <OfficeAddress />
+                      <a href={businessProfile} className="underline">{bn ? "গুগলে ঐক্য দেখুন" : "View OIKKO on Google"}</a>
                     </address>
                     <a href={phoneHref}>{phone}</a>
                     <a href={"mailto:" + email}>{email}</a>
+                    {whatsapp && /^[1-9][0-9]{6,14}$/.test(whatsapp) &&
+                      <a href={"https://wa.me/"+whatsapp}>WhatsApp</a>}
+                    {social.map(([name,url])=><a key={name} href={url}>{name}</a>)}
                     <Link href="/contact">
                       <T>Send an inquiry</T>
                     </Link>

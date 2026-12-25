@@ -1,8 +1,6 @@
 import { LegalPage } from "../legal";
-import { meta } from "../seo";
 
 const path = "/privacy-policy";
-export const metadata = meta(path);
 
 const sections = [
   [
@@ -15,11 +13,11 @@ const sections = [
   ],
   [
     "Storage in your browser",
-    "Local storage remembers your choice of Bangla or English between visits. Session storage helps the introductory animation play only once per tab session. Clearing site data in your browser resets these preferences.",
+    "The URL determines the page language. Session storage limits the introduction to once per tab.",
   ],
   [
     "Google Tag Manager",
-    "We use Google Tag Manager to load tags on this site. Your browser contacts Google when the container loads. Depending on their settings, tags may use cookies and collect information about page visits and interactions.",
+    "We use Google Tag Manager to load tags on this site. Your browser contacts Google when the container loads. Tags may use cookies and measure page visits. When the mail server accepts a membership inquiry, we signal the event and language without sending form fields to the data layer.",
   ],
   [
     "Hosting and email providers",
@@ -27,7 +25,7 @@ const sections = [
   ],
   [
     "Retention and sensitive information",
-    "Messages may remain in email records after a reply. Contact us to ask about retention or deletion of a specific inquiry. Never send passwords, verification codes, PINs, full bank details or identity documents through the public inquiry form.",
+    "We temporarily count inquiry attempts to limit spam. Messages may remain in email records after a reply. Contact us to ask about retention or deletion of a specific inquiry. Never send passwords, verification codes, PINs, full bank details or identity documents through the public inquiry form.",
   ],
   [
     "Membership inquiries and external sites",

@@ -21,6 +21,8 @@ const routes = [
   "/",
   ...links.map(([, route]) => route),
   "/resources/biniyog",
+  "/resources/contributions",
+  "/resources/withdrawals",
   "/privacy-policy",
   "/terms-and-conditions",
 ];
@@ -36,6 +38,8 @@ for (const url of imageUrls) {
   assert.equal(image.status, 200, url);
   assert.match(image.headers.get("content-type") ?? "", /^image\//);
 }
+const english = [...routes];
+for(const route of english) routes.push(route === "/" ? "/bn" : "/bn"+route);
 assert.deepEqual(urls.sort(), routes.map((path) => domain + path).sort());
 assert.ok(
   (await get("/robots.txt")).includes("Sitemap: " + domain + "/sitemap.xml"),
@@ -44,14 +48,24 @@ const titles = new Set(),
   descriptions = new Set();
 for (const path of routes) {
   const html = await get(path);
+  const en=path.replace(/^\/bn(?=\/|$)/,"") || "/";
+  const bn=en==="/" ? "/bn" : "/bn"+en;
+  for(const [language,target] of [["en-BD",en],["bn-BD",bn],["x-default",en]])
+    assert.ok(html.includes('hrefLang="'+language+'" href="'+domain+target+'"'),path);
+  assert.ok(html.includes('<html lang="'+(path===bn?"bn":"en")+'"'),path);
+  const card=html.match(/property="og:image" content="([^"]+)"/)?.[1];
+  assert.equal(card,domain+"/social/"+(en.slice(1).replaceAll("/","-")||"home"));
+  const preview=await fetch(new URL(new URL(card).pathname,origin));
+  assert.equal(preview.status,200);
+  assert.match(preview.headers.get("content-type"),/^image\/png/);
   const footer = html.match(/<footer[^>]*>([\s\S]*?)<\/footer>/)?.[1] ?? "";
   for (const route of ["/privacy-policy", "/terms-and-conditions"]) {
     assert.ok(
-      footer.includes('href="' + route + '"'),
+      footer.includes('href="' + (path===bn?'/bn':'') + route + '"'),
       path + " footer " + route,
     );
   }
-  assert.doesNotMatch(html, /৳5,000|৳60,000|৫,০০০ টাকা|৬০,০০০ টাকা/);
+  if(en!=="/resources/contributions") assert.doesNotMatch(html, /৳5,000|৳60,000|৫,০০০ টাকা|৬০,০০০ টাকা/);
   if (
     [
       "/terms-and-conditions",
@@ -85,7 +99,7 @@ for (const path of routes) {
   const graph = scripts.find((item) => item["@graph"])["@graph"];
   const page = scripts.find((item) => item["@id"] === domain + path + "#page");
   assert.equal(page?.url, domain + path);
-  if (path !== "/") {
+  if (en !== "/") {
     assert.equal(page.breadcrumb.itemListElement.at(-1).item, page.url);
   }
   if (path === "/resources/biniyog") {
@@ -112,11 +126,11 @@ for (const path of routes) {
   for (const href of [phoneHref, "mailto:" + email]) {
     assert.equal(
       html.split('href="' + href + '"').length - 1,
-      path === "/contact" && href === "mailto:" + email
+      en === "/contact" && href === "mailto:" + email
         ? 3
-        : path === "/contact" ||
+        : en === "/contact" ||
             (href === "mailto:" + email &&
-              ["/privacy-policy", "/terms-and-conditions"].includes(path))
+              ["/privacy-policy", "/terms-and-conditions"].includes(en))
           ? 2
           : 1,
       path + " " + href,

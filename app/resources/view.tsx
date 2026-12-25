@@ -1,8 +1,8 @@
-import Link from "next/link";
-import { meta, PageSchema } from "../seo";
+import Publications from "../publications";
+import Link from "../link";
+import { PageSchema } from "../seo";
 import { T } from "../language";
 import { Cards, Heading, Hero, FAQ } from "../ui";
-export const metadata = meta("/resources");
 export default function Resources() {
   return (
     <>
@@ -81,6 +81,11 @@ export default function Resources() {
           ]}
         />
       </section>
+      <section className="reading">
+        <h2><T>Practical guides</T></h2>
+        <p><Link className="underline" href="/resources/contributions"><T>How to check a monthly savings statement</T></Link></p>
+        <p><Link className="underline" href="/resources/withdrawals"><T>Before requesting a withdrawal</T></Link></p>
+      </section>
       <FAQ />
       <section className="wrap center">
         <Heading
@@ -135,6 +140,7 @@ export default function Resources() {
           ))}
         </div>
       </section>
+      <Publications section="news" />
     </>
   );
 }

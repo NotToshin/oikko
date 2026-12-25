@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
     }];
   },
   experimental: {
+    globalNotFound: true,
     agentFeedback: true,
   },
   cacheComponents: true,

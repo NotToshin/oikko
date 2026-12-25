@@ -1,7 +1,18 @@
+import SchemaLanguage from "./schema-language";
 import type { Metadata } from "next";
 import { domain } from "./site";
 
 export const pages = {
+  "/resources/contributions": {
+    name:"Contribution records", title:"How to check a monthly savings statement",
+    description:"Use a simple example to reconcile monthly contributions, withdrawals and fees against receipts and identify missing entries.",
+    images:["deposits"], type:"Article",
+  },
+  "/resources/withdrawals": {
+    name:"Withdrawal guide", title:"Questions to ask before requesting a withdrawal",
+    description:"Learn how to check notice periods, charges, approval dates and payment timing before committing savings to a project.",
+    images:["withdrawals"], type:"Article",
+  },
   "/privacy-policy": {
     name: "Privacy Policy",
     title: "Privacy Policy",
@@ -74,29 +85,47 @@ export const pages = {
   },
 };
 
-type Path = keyof typeof pages;
+export type Path = keyof typeof pages;
 type Answer = { question: string; answer: string; language: string };
 
 export function imageUrl(name: string) {
   return domain + "/art/" + name + ".webp";
 }
 
-export function meta(path: Path): Metadata {
-  const page = pages[path];
+const bangla: Record<Path, [string,string]> = {
+ "/":["বাংলাদেশে সম্মিলিত সঞ্চয় ও বিনিয়োগ","ঐক্যের প্রস্তাবিত সঞ্চয় মডেল, মাসিক জমা ও বিনিয়োগের ঝুঁকি জানুন।"],
+ "/contact":["যোগাযোগ করুন","মিরপুরে ঐক্যের ঠিকানা, ফোন, ইমেইল ও প্রশ্ন পাঠানোর ফরম দেখুন।"],
+ "/about":["ঐক্য সম্পর্কে","ঐক্যের লক্ষ্য, মূল্যবোধ ও সম্মিলিত সঞ্চয়ের পরিকল্পনা জানুন।"],
+ "/investments":["বিনিয়োগের ধরন ও ঝুঁকি","সম্ভাব্য খাত, লাভ ও ক্ষতির ভাগ এবং মূলধনের ঝুঁকি বুঝুন।"],
+ "/how-it-works":["সদস্যপদ ও মাসিক জমা","সদস্যপদের যোগ্যতা, প্রস্তাবিত মাসিক জমা ও উত্তোলনের প্রক্রিয়া জানুন।"],
+ "/career":["কর্মজীবন","ঢাকায় ঐক্যের বিভিন্ন পদ ও নিয়োগ সম্পর্কে প্রশ্ন করুন।"],
+ "/privacy-policy":["গোপনীয়তা নীতি","ঐক্য কীভাবে তথ্য সংগ্রহ, ব্যবহার ও সংরক্ষণ করে তা জানুন।"],
+ "/terms-and-conditions":["শর্তাবলি","সদস্যপদ, অবদান, বিনিয়োগ ও উত্তোলনের শর্তাবলি পড়ুন।"],
+ "/resources":["সঞ্চয় ও বিনিয়োগ নির্দেশিকা","বিনিয়োগবিষয়ক নিবন্ধ ও সাধারণ প্রশ্নের উত্তর পড়ুন।"],
+ "/resources/biniyog":["বিনিয়োগ কী","সম্মিলিত বিনিয়োগ সম্পর্কে বাংলা ও ইংরেজিতে প্রশ্নোত্তর পড়ুন।"],
+ "/resources/contributions":["মাসিক জমার হিসাব মেলাবেন যেভাবে","রসিদ দেখে জমা, উত্তোলন ও খরচ মেলানোর উদাহরণ পড়ুন।"],
+ "/resources/withdrawals":["উত্তোলনের আগে যে প্রশ্নগুলো করবেন","নোটিশ, খরচ, অনুমোদন ও টাকা পাওয়ার সময় যাচাই করুন।"],
+};
+export function localized(path:string,bn:boolean) {
+ return bn ? "/bn" + (path === "/" ? "" : path) : path;
+}
+export function meta(path: Path,bn=false): Metadata {
+  const page = bn ? {title:bangla[path][0],description:bangla[path][1]} : pages[path];
   const title = page.title.includes("OIKKO")
     ? page.title
     : page.title + " | OIKKO";
-  const url = domain + path;
+  const url = domain + localized(path,bn);
   const image = {
-    url: domain + "/art/oikko-social.jpg",
+    url: domain + "/social/" + (path.slice(1).replaceAll("/", "-") || "home"),
     width: 1200,
     height: 630,
-    alt: "ঐক্য Oikko — ঐক্যের শক্তিতে সমৃদ্ধির পথে",
+    alt: "OIKKO | " + pages[path].name,
   };
   return {
     title,
     description: page.description,
-    alternates: { canonical: url },
+    verification: {google: process.env.GOOGLE_SITE_VERIFICATION},
+    alternates: { canonical: url, languages: { "en-BD": domain+path, "bn-BD":domain+localized(path,true), "x-default":domain+path } },
     robots: {
       index: true,
       follow: true,
@@ -107,7 +136,7 @@ export function meta(path: Path): Metadata {
       description: page.description,
       url,
       type: "website",
-      locale: path === "/resources/biniyog" ? "bn_BD" : "en_BD",
+      locale: bn ? "bn_BD" : "en_BD",
       siteName: "OIKKO",
       images: [image],
     },
@@ -132,9 +161,12 @@ export function JsonLd({ data }: { data: object }) {
 }
 
 export function PageSchema({ path, answers }: { path: Path; answers?: Answer[] }) {
+ return <SchemaLanguage english={<Schema path={path} answers={answers} bn={false}/>} bengali={<Schema path={path} answers={answers} bn/>}/>;
+}
+function Schema({path,answers,bn}:{path:Path;answers?:Answer[];bn:boolean}) {
   const page = pages[path];
-  const url = domain + path;
-  const trail: Path[] = path === "/resources/biniyog"
+  const url = domain + localized(path,bn);
+  const trail: Path[] = path.startsWith("/resources/")
     ? ["/", "/resources", path]
     : ["/", path];
   const breadcrumb = path === "/" ? undefined : {
@@ -142,8 +174,8 @@ export function PageSchema({ path, answers }: { path: Path; answers?: Answer[] }
     itemListElement: trail.map((part, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      name: pages[part].name,
-      item: domain + part,
+      name: bn ? bangla[part][0] : pages[part].name,
+      item: domain + localized(part,bn),
     })),
   };
   return (
@@ -152,9 +184,9 @@ export function PageSchema({ path, answers }: { path: Path; answers?: Answer[] }
       "@type": page.type,
       "@id": url + "#page",
       url,
-      name: page.title,
-      description: page.description,
-      inLanguage: answers ? ["bn-BD", "en"] : "en",
+      name: bn ? bangla[path][0] : page.title,
+      description: bn ? bangla[path][1] : page.description,
+      inLanguage: answers ? ["bn-BD", "en"] : bn ? "bn-BD" : "en",
       isPartOf: { "@id": domain + "/#website" },
       publisher: { "@id": domain + "/#organization" },
       image: page.images.length ? page.images.map(imageUrl) : undefined,
