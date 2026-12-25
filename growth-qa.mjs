@@ -14,7 +14,7 @@ try{
   for(const route of routes.filter(s=>s.startsWith("/bn"))){
    await p.goto(base+route,{waitUntil:"domcontentloaded"});
    await p.evaluate(()=>document.fonts.ready);
-   const result=await p.evaluate(()=>[document.documentElement.scrollWidth,document.querySelector("h1").innerText,[...document.links].map(a=>a.getAttribute("href")).filter(h=>h.startsWith("/")&&!h.startsWith("/bn")&&h!=="/membership.pdf")]);
+   const result=await p.evaluate(()=>[document.documentElement.scrollWidth,document.querySelector("h1").innerText,[...document.links].filter(a=>!a.hasAttribute("hreflang")).map(a=>a.getAttribute("href")).filter(h=>h.startsWith("/")&&!h.startsWith("/bn")&&h!=="/membership.pdf")]);
    if(result[0]>width||!/[অ-হ]/.test(result[1])||result[2].length) errors.push([width,route,result]);
   }
   console.log("Checked",width,errors.length);
@@ -39,13 +39,20 @@ try{
  assert.ok(await p.getByRole("checkbox").first().isChecked());
  await p.goto(base+"/contact?topic=membership#inquiry");
  await p.waitForSelector("form:not([inert])");
- for(const [name,value] of Object.entries({name:"QA",email:"sample@example.invalid",phone:"0123456789",message:"Test only"}))await p.locator('[name="'+name+'"]').fill(value);
- for(const status of [502,204]){
+ const eventName = "membership_inquiry_accepted";
+ const expected = [];
+ for (const [type,status] of [["Membership",502],["Membership",429],["General inquiry",204],["Membership",204]]) {
+  await p.locator("[name=type]").selectOption(type);
+  for(const [name,value] of Object.entries({name:"QA",email:"sample@example.invalid",phone:"0123456789",message:"Test only",subject:"Test"}))
+   await p.locator('[name="'+name+'"]').fill(value);
   await p.route("**/api/inquiry",r=>r.fulfill({status}),{times:1});
+  const done=p.waitForResponse(r=>r.url().endsWith("/api/inquiry"));
   await p.locator("form button").click();
+  await done;
   await p.waitForSelector('form[aria-busy=false] [role=status]:not(:empty)');
-  const events=await p.evaluate(()=>window.dataLayer.filter(e=>e.event==="membership_inquiry_accepted"));
-  assert.deepEqual(events,status===204?[{event:"membership_inquiry_accepted",language:"en"}]:[]);
+  const events=await p.evaluate(name=>window.dataLayer.filter(e=>e[1]===name).map(e=>Array.from(e)),eventName);
+  if (status===204 && type==="Membership") expected.push(["event",eventName,{site_language:"en",send_to:"G-4228GDQ0VW",page_location:base+"/contact"}]);
+  assert.deepEqual(events,expected);
  }
  assert.deepEqual(errors,[]);
  console.log("Growth checks passed");

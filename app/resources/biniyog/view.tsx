@@ -78,7 +78,8 @@ const answers = [
   },
 ];
 
-export default function InvestmentGuide() {
+export default function InvestmentGuide({bn=false}:{bn?:boolean}) {
+  const lang=bn?"bn":"en";
   return (
     <>
       <PageMotion />
@@ -86,23 +87,17 @@ export default function InvestmentGuide() {
       <div className="hero">
         <div className="wrap">
           <h1>
-            <span lang="bn" className={styles.bangla}>বাংলাদেশে বিনিয়োগ</span>
-            <span lang="en">Biniyog in Bangladesh</span>
+            {bn ? <span lang="bn" className={styles.bangla}>বাংলাদেশে বিনিয়োগ</span> : <span>Biniyog in Bangladesh</span>}
           </h1>
-          <p>
-            <a className="underline" lang="bn" href="#bangla">বাংলা নির্দেশিকা</a>
-            {" · "}
-            <a className="underline" lang="en" href="#english">English guide</a>
-          </p>
+          <p><a className="underline" hrefLang={bn?"en-BD":"bn-BD"} href={bn?path:"/bn"+path}>{bn?"English guide":"বাংলা নির্দেশিকা"}</a></p>
         </div>
       </div>
       <div className={styles.guide}>
         <div className={styles.example}>
-          <span lang="bn">১২ মাসে মোট জমার উদাহরণ</span>
+          <span>{bn?"১২ মাসে মোট জমার উদাহরণ":"Example of 12 monthly deposits"}</span>
           <strong>৳1,000 × 12 = ৳12,000</strong>
-          <span lang="en">Total contributions over 12 months, before gains or losses.</span>
+          <span>{bn?"লাভ বা ক্ষতির আগে মোট জমা।":"Total contributions before gains or losses."}</span>
         </div>
-        {["bn", "en"].map((lang) => (
           <section key={lang} lang={lang} id={lang === "bn" ? "bangla" : "english"}>
             <h2>{lang === "bn" ? "ঐক্যের সম্মিলিত বিনিয়োগ নিয়ে প্রশ্ন ও উত্তর" : "Collective investment at OIKKO"}</h2>
             {answers.filter((item) => item.language === lang).map(({ question, answer }) => (
@@ -118,7 +113,6 @@ export default function InvestmentGuide() {
               <Link href="/contact#inquiry">{lang === "bn" ? "ঐক্যকে প্রশ্ন করুন" : "Ask OIKKO a question"}</Link>
             </div>
           </section>
-        ))}
       </div>
     </>
   );

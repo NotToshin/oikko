@@ -85,6 +85,9 @@ for (const path of routes) {
     description && !descriptions.has(description),
     path + " description",
   );
+  assert.ok(description.length >= 70 && description.length <= 160,path);
+  assert.ok(footer.includes('href="'+(path===bn?en:bn)+'"'),path);
+  assert.ok(sitemap.includes('hreflang="bn-BD" href="'+domain+bn+'"'),path);
   titles.add(title);
   descriptions.add(description);
   assert.equal((html.match(/<h1\b/g) || []).length, 1, path);
@@ -102,9 +105,9 @@ for (const path of routes) {
   if (en !== "/") {
     assert.equal(page.breadcrumb.itemListElement.at(-1).item, page.url);
   }
-  if (path === "/resources/biniyog") {
+  if (en === "/resources/biniyog") {
     assert.equal(page["@type"], "FAQPage");
-    assert.equal(page.mainEntity.length, 14);
+    assert.equal(page.mainEntity.length, 7);
     for (const question of page.mainEntity) {
       assert.ok(html.includes("<h3>" + question.name + "</h3>"));
       assert.ok(html.includes("<p>" + question.acceptedAnswer.text + "</p>"));
@@ -141,6 +144,18 @@ for (const path of routes) {
       html.includes('name="twitter:card"'),
   );
   console.log(path, title.length, description.length, title);
+}
+// Contact variants prefill a single form, so they share its localized canonical.
+for (const path of ["/contact", "/bn/contact"]) {
+  const contact = await get(path);
+  const description = contact.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  const jobLinks = [...(await get(path.replace("/contact", "/career"))).matchAll(/href="([^"]+\?job=[^"#]+)/g)];
+  assert.equal(jobLinks.length, 4);
+  for (const variant of [path + "?topic=membership", ...jobLinks.map(m => m[1])]) {
+    const variantHtml = await get(variant);
+    assert.ok(variantHtml.includes('rel="canonical" href="' + domain + path + '"'), variant);
+    assert.ok(variantHtml.includes('name="description" content="' + description + '"'), variant);
+  }
 }
 await get("/oikko-check-missing", 404);
 console.log("All public pages passed.");

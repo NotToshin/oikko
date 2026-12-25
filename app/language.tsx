@@ -4,6 +4,7 @@ import {
   useContext,
   type ReactNode,
 } from "react";
+import { usePathname } from "next/navigation";
 import bn from "./bn.json";
 
 const Bengali = createContext(false);
@@ -14,6 +15,18 @@ export function Language({ children, bn }: { children: ReactNode; bn: boolean })
 export function useBengali() {
   return useContext(Bengali);
 }
+function otherLanguage(path: string, bn: boolean) {
+  return bn ? path.slice(3) || "/" : "/bn" + (path === "/" ? "" : path);
+}
+
+// Provide an ordinary HTML link for readers without JavaScript and crawlers.
+export function LanguageLink() {
+  const bn = useBengali();
+  const pathname = usePathname();
+  return <a lang={bn ? "en" : "bn"} hrefLang={bn ? "en-BD" : "bn-BD"} href={otherLanguage(pathname, bn)}>
+    {bn ? "Read in English" : "বাংলায় পড়ুন"}
+  </a>;
+}
 export function LanguageSwitch() {
   const bengali = useBengali();
   return (
@@ -23,7 +36,7 @@ export function LanguageSwitch() {
       aria-label={bengali ? "Switch to English" : "বাংলায় দেখুন"}
       onClick={() => {
         const { pathname, search, hash } = window.location;
-        const path = bengali ? pathname.slice(3) || "/" : "/bn" + (pathname === "/" ? "" : pathname);
+        const path = otherLanguage(pathname, bengali);
         window.location.assign(window.location.origin + path + search + hash);
       }}
     >

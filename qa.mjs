@@ -70,7 +70,7 @@ try {
         errors.add(check[2].join());
       for (const link of check[3])
         if (
-          link.startsWith("/") && link !== "/membership.pdf" &&
+          link.startsWith("/") && link !== "/bn" && !link.startsWith("/bn/") && link !== "/membership.pdf" &&
           !routes.includes(link.slice(1).split(/[?#]/)[0])
         )
           errors.add(link);
